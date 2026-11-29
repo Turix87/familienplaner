@@ -89,6 +89,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .burst{position:fixed;inset:0;display:grid;place-items:center;z-index:35;pointer-events:none}
 .burst div{text-align:center;animation:bst 1.6s ease forwards}
 .burst em{font-style:normal;font-size:min(280px,40vh);display:block;line-height:1;filter:drop-shadow(0 8px 24px rgb(245 159 0/.5))}
+.burst[hidden]{display:none}
 .burst{background:radial-gradient(circle,rgb(255 212 59/.35),transparent 60%)}
 .burst .sp{position:absolute;left:50%;top:50%;font-size:46px;animation:fly 1.4s ease-out forwards}
 @keyframes fly{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(220deg);opacity:0}}
