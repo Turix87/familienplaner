@@ -208,13 +208,13 @@ async function initAuth(){
   const all=pca.getAllAccounts(),by=u=>u&&all.find(a=>a.username.toLowerCase()==u.toLowerCase());
   account=by(cfg.mainUser)||all.find(a=>a.username.toLowerCase()!=(cfg.calUser||'').toLowerCase())||null;
   calAcc=by(cfg.calUser)||account;if(account)pca.setActiveAccount(account)}catch(e){console.warn(e);toast('Anmeldung fehlgeschlagen: '+e.message)}}
-function login(){if(!pca){toast('Anmeldung nur auf turix87.github.io möglich');return}pca.loginRedirect({scopes:SCOPES,prompt:'select_account'})}
-function loginCal(){pca.loginRedirect({scopes:SCOPES,prompt:'select_account',loginHint:'jesa.ferrara@outlook.com',state:'cal'})}
+function login(){if(!pca){toast('Anmeldung nur auf turix87.github.io möglich');return}pca.loginRedirect({scopes:SCOPES,prompt:'select_account',domainHint:'consumers'})}
+function loginCal(){pca.loginRedirect({scopes:SCOPES,prompt:'select_account',loginHint:'jesa.ferrara@outlook.com',domainHint:'consumers',state:'cal'})}
 function logout(){cfg.calUser='';cfg.mainUser='';cfg.calId='';save('cfg',cfg);if(pca&&account)pca.logoutRedirect({account})}
 async function token(acc=account){
  try{return (await pca.acquireTokenSilent({scopes:SCOPES,account:acc})).accessToken}
  catch(e){/* iPad blockiert stille Erneuerung: einmal kurz zu Microsoft und zurück (ohne Passwort) */
-  const last=+load('reauth',0);if(Date.now()-last>10*60000&&!$('dlg').classList.contains('on')){save('reauth',Date.now());pca.acquireTokenRedirect({scopes:SCOPES,account:acc,state:acc!==account?'cal':''})}
+  const last=+load('reauth',0);if(Date.now()-last>10*60000&&!$('dlg').classList.contains('on')){save('reauth',Date.now());pca.acquireTokenRedirect({scopes:SCOPES,account:acc,domainHint:'consumers',state:acc!==account?'cal':''})}
   throw e}}
 async function graph(path,opt={},acc){const t=await token(acc||account);
  const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{...opt,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:`outlook.timezone="${TZ}"`}});
