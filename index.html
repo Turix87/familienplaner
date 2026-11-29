@@ -126,6 +126,16 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .sv-info .n{font-size:20px;font-weight:800;margin-top:8px;opacity:.95}
 .sv-tag{position:absolute;right:28px;top:24px;font-weight:800;font-size:13px;background:rgb(0 0 0/.25);padding:6px 12px;border-radius:20px}
 .demo{font-size:12px;color:var(--mute);font-weight:700}
+.conn{height:44px;padding:0 14px;border-radius:22px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;background:var(--fam);color:#fff}
+.conn.ok{background:none;color:var(--mute);padding:0 8px}
+.conn.ok i{width:10px;height:10px;border-radius:50%;background:#2fb344}
+.ad{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr));border-bottom:1px solid var(--line)}
+.ad:empty{display:none}
+.ad div{padding:4px;display:flex;flex-wrap:wrap;gap:4px;min-height:0}
+.ad button{font-size:13px;font-weight:800;border-radius:8px;padding:3px 8px;border-left:4px solid;text-align:left}
+.slide{background-size:cover;background-position:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22242a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:40;display:none}
+.toast.on{display:block}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}.pop{animation:none}}
 @media(max-width:820px){.app{grid-template-columns:64px 1fr}nav button{width:56px;font-size:10px}.chip span{display:none}.chip{padding:0 6px}.meal{grid-template-columns:repeat(4,minmax(0,1fr));overflow-y:auto}.lists,.rt{grid-template-columns:1fr;overflow-y:auto}.clock{font-size:26px}.wx{display:none}}
 </style>
@@ -137,19 +147,20 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
   <header>
    <div class="clock" id="clock">--:--</div>
    <div class="date" id="date"></div>
-   <div class="wx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/></svg>4° · bewölkt</div>
+   <div class="wx" id="wx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/></svg><span id="wxt">–</span></div>
+   <button class="conn" id="conn">Anmelden</button>
    <div class="who" id="who"></div>
   </header>
   <section class="view" id="v-kal">
-   <div class="bar"><button class="btn" id="prev" aria-label="Zurück">‹</button><button class="btn" id="tday">Heute</button><button class="btn" id="next" aria-label="Weiter">›</button><h2 id="range"></h2><span class="sp"></span><span class="demo">Testdaten</span><button class="btn pri" id="addEv">＋ Termin</button></div>
-   <div class="cal"><div class="dh" id="dh"></div><div class="grid" id="grid"></div></div>
+   <div class="bar"><button class="btn" id="prev" aria-label="Zurück">‹</button><button class="btn" id="tday">Heute</button><button class="btn" id="next" aria-label="Weiter">›</button><h2 id="range"></h2><span class="sp"></span><span class="demo" id="demoTag">Testdaten</span><button class="btn pri" id="addEv">＋ Termin</button></div>
+   <div class="cal"><div class="dh" id="dh"></div><div class="ad" id="ad"></div><div class="grid" id="grid"></div></div>
   </section>
   <section class="view" id="v-rou">
    <div class="bar"><h2>Routinen heute</h2><span class="sp"></span><span class="stars" id="stars"></span></div>
    <div class="rt" id="rt"></div>
   </section>
   <section class="view" id="v-ess">
-   <div class="bar"><h2>Essensplan</h2><span class="sp"></span><span class="demo">Beispiel-Aktionen · später automatisch jede Woche</span></div>
+   <div class="bar"><h2>Essensplan</h2><span class="sp"></span><span class="demo" id="akTag">Beispiel-Aktionen</span></div>
    <div class="deals" id="deals"></div>
    <div class="meal" id="meal"></div>
   </section>
@@ -160,9 +171,11 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
  </main>
 </div>
 
+<div class="toast" id="toast"></div>
 <div class="dlg" id="dlg"><form class="box" id="form"></form></div>
-<div class="saver" id="saver"><div class="sv-tag">Diashow · später Fotos aus OneDrive</div><div class="sv-info"><div class="c" id="svc"></div><div class="n" id="svn"></div></div></div>
+<div class="saver" id="saver"><div class="slide" id="sl0"></div><div class="slide" id="sl1"></div><div class="sv-tag" id="svtag">Diashow</div><div class="sv-info"><div class="c" id="svc"></div><div class="n" id="svn"></div></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.30.0/lib/msal-browser.min.js"></script>
 <script>
 {
 const P={papa:{n:'Papa',c:'var(--papa)',s:'var(--papa-s)',i:'P'},mama:{n:'Mama',c:'var(--mama)',s:'var(--mama-s)',i:'M'},kind:{n:'Kind',c:'var(--kind)',s:'var(--kind-s)',i:'K'}};
@@ -179,6 +192,79 @@ const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round(h%1*60)).padStart(2,'0');
 
 let filter=load('filter','alle'),view=load('view','kal'),start=0;
+
+/* ===== Microsoft-Anbindung ===== */
+const CLIENT_ID='d39a3569-e15c-4268-8cce-8edd07095919';
+const SCOPES=['User.Read','Calendars.ReadWrite','Calendars.ReadWrite.Shared','Tasks.ReadWrite','Files.Read'];
+const TZ='Europe/Zurich';
+let cfg=Object.assign({calId:'',listE:'',listP:'',photos:'Bilderrahmen',mainUser:'',calUser:''},load('cfg',{}));
+let pca=null,account=null,calAcc=null;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3500)};
+async function initAuth(){
+ if(!window.msal)return;
+ try{pca=new msal.PublicClientApplication({auth:{clientId:CLIENT_ID,authority:'https://login.microsoftonline.com/consumers',redirectUri:location.origin+location.pathname.replace(/index\.html$/,''),postLogoutRedirectUri:location.origin+location.pathname.replace(/index\.html$/,'')},cache:{cacheLocation:'localStorage'}});
+  await pca.initialize();const r=await pca.handleRedirectPromise();
+  if(r&&r.account){if(r.state==='cal'){cfg.calUser=r.account.username;cfg.calId=''}else cfg.mainUser=r.account.username;save('cfg',cfg)}
+  const all=pca.getAllAccounts(),by=u=>u&&all.find(a=>a.username.toLowerCase()==u.toLowerCase());
+  account=by(cfg.mainUser)||all.find(a=>a.username.toLowerCase()!=(cfg.calUser||'').toLowerCase())||null;
+  calAcc=by(cfg.calUser)||account;if(account)pca.setActiveAccount(account)}catch(e){console.warn(e);toast('Anmeldung fehlgeschlagen: '+e.message)}}
+function login(){if(!pca){toast('Anmeldung nur auf turix87.github.io möglich');return}pca.loginRedirect({scopes:SCOPES,prompt:'select_account'})}
+function loginCal(){pca.loginRedirect({scopes:SCOPES,prompt:'select_account',loginHint:'jesa.ferrara@outlook.com',state:'cal'})}
+function logout(){cfg.calUser='';cfg.mainUser='';cfg.calId='';save('cfg',cfg);if(pca&&account)pca.logoutRedirect({account})}
+async function token(acc=account){
+ try{return (await pca.acquireTokenSilent({scopes:SCOPES,account:acc})).accessToken}
+ catch(e){/* iPad blockiert stille Erneuerung: einmal kurz zu Microsoft und zurück (ohne Passwort) */
+  const last=+load('reauth',0);if(Date.now()-last>10*60000&&!$('dlg').classList.contains('on')){save('reauth',Date.now());pca.acquireTokenRedirect({scopes:SCOPES,account:acc,state:acc!==account?'cal':''})}
+  throw e}}
+async function graph(path,opt={},acc){const t=await token(acc||account);
+ const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{...opt,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:`outlook.timezone="${TZ}"`}});
+ if(r.status==204)return null;if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&(j.error.code+': '+j.error.message))||''}catch(x){}throw new Error(r.status+' '+m)}return r.json()}
+async function graphAll(path,acc){let out=[],u=path;while(u){const j=await graph(u,{},acc);out=out.concat(j.value||[]);u=j['@odata.nextLink']}return out}
+function renderConn(){const c=$('conn');if(account){c.className='conn ok';c.innerHTML='<i></i>'+esc((account.name||account.username||'').split(' ')[0])}else{c.className='conn';c.textContent='Anmelden'}
+ $('demoTag').style.display=account?'none':''}
+$('conn').onclick=()=>account?settingsDlg():login();
+
+/* Kalender-Daten aus Outlook */
+const PN={papa:'Papa',mama:'Mama',kind:'Kind'},PL={p:'papa',m:'mama',k:'kind'};
+let live=null,liveFrom=null,liveTo=null;
+const pd=s=>{const[d,t]=s.split('T'),[y,mo,da]=d.split('-').map(Number),[h,mi]=t.split(':').map(Number);return{d:new Date(y,mo-1,da),h:h+mi/60}};
+function mapEv(x){let t=x.subject||'(ohne Titel)',w=[];
+ const cats=(x.categories||[]).map(c=>c.toLowerCase());for(const k in PN)if(cats.includes(k))w.push(k);
+ const m=t.match(/^([PMK]{1,3}):\s*/i);if(m){if(!w.length)w=[...new Set(m[1].toLowerCase().split('').map(c=>PL[c]))];t=t.slice(m[0].length)}
+ if(!w.length)w=['papa','mama','kind'];
+ const a=pd(x.start.dateTime),b=pd(x.end.dateTime);
+ if(x.isAllDay){const out=[];for(let d=a.d;d<b.d;d=addD(d,1))out.push({id:x.id,d:key(d),s:0,e:24,t,w,all:1});return out}
+ const sameDay=key(a.d)==key(b.d);return[{id:x.id,d:key(a.d),s:a.h,e:sameDay?b.h:24,t,w}]}
+async function loadCal(force){if(!account)return;const t=today(),from=addD(t,start-7),to=addD(t,start+21);
+ if(!force&&live&&from>=liveFrom&&to<=liveTo)return;
+ const base=cfg.calId?`/me/calendars/${cfg.calId}`:'/me/calendar';
+ try{const v=await graphAll(`${base}/calendarView?startDateTime=${from.toISOString()}&endDateTime=${to.toISOString()}&$select=subject,start,end,categories,isAllDay&$top=250`,calAcc);
+  live=v.flatMap(mapEv);liveFrom=from;liveTo=to;lastErr='';if(view=='kal')renderCal();tick();if(force&&!v.length)toast('Kalender geladen, aber keine Termine im Zeitraum')}catch(e){lastErr='Kalender: '+e.message;toast(lastErr);console.warn(e)}}
+let lastErr='';
+const evList=()=>account?(live||[]):events;
+const iso=(dk,h)=>{const[y,m,d]=dk.split('-').map(Number);return`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}T${hm(h)}:00`};
+async function saveEv(old,ne){
+ if(!account){if(old)events[events.indexOf(old)]=ne;else events.push(ne);save('events',events);renderCal();return}
+ const body={subject:ne.t,start:{dateTime:iso(ne.d,ne.s),timeZone:TZ},end:{dateTime:iso(ne.d,ne.e),timeZone:TZ},categories:ne.w.length==3?['Papa','Mama','Kind']:ne.w.map(k=>PN[k])};
+ const base=cfg.calId?`/me/calendars/${cfg.calId}`:'/me/calendar';
+ try{if(old)await graph(`${base}/events/${old.id}`,{method:'PATCH',body:JSON.stringify(body)},calAcc);else await graph(`${base}/events`,{method:'POST',body:JSON.stringify(body)},calAcc);toast('Gespeichert in Outlook');await loadCal(true)}catch(e){toast('Speichern fehlgeschlagen')}}
+async function delEv(old){if(!account){events.splice(events.indexOf(old),1);save('events',events);renderCal();return}
+ const base=cfg.calId?`/me/calendars/${cfg.calId}`:'/me/calendar';try{await graph(`${base}/events/${old.id}`,{method:'DELETE'},calAcc);await loadCal(true)}catch(e){toast('Löschen fehlgeschlagen')}}
+
+/* Einstellungen */
+async function settingsDlg(){let cals=[],tl=[];
+ let err='';try{cals=await graphAll('/me/calendars?$select=id,name,owner,canEdit',calAcc)}catch(e){err+='Kalenderliste: '+e.message+' '}try{tl=await graphAll('/me/todo/lists')}catch(e){err+='To Do: '+e.message}
+ const opt=(arr,sel,nm)=>arr.map(x=>`<option value="${esc(x.id)}" ${x.id==sel?'selected':''}>${esc(x[nm])}</option>`).join('');
+ $('form').innerHTML=`<h3>Einstellungen</h3>
+ <div class="demo">Angemeldet als ${esc(account.username||'')} · ${cals.length} Kalender gefunden</div>${err||lastErr?`<div class="demo" style="color:#c92a2a">${esc(err+' '+lastErr)}</div>`:''}
+ <div class="row" style="align-items:center"><div class="demo" style="flex:2">Kalender aus: <b>${esc(calAcc.username)}</b></div><button type="button" class="btn" id="s_cacc">${calAcc===account?'Familienkonto verbinden':'Anderes Konto'}</button></div>
+ <label>Familienkalender<select id="s_cal"><option value="">Standardkalender</option>${cals.map(x=>`<option value="${esc(x.id)}" ${x.id==cfg.calId?'selected':''}>${esc(x.name)}${x.owner&&x.owner.address&&x.owner.address.toLowerCase()!=(calAcc.username||'').toLowerCase()?' ('+esc(x.owner.address)+')':''}</option>`).join('')}</select></label>
+ <label>Einkaufsliste (Microsoft To Do)<select id="s_le"><option value="">„Einkauf“ (wird angelegt)</option>${opt(tl,cfg.listE,'displayName')}</select></label>
+ <label>Erledigen-Liste (Microsoft To Do)<select id="s_lp"><option value="">„Erledigen“ (wird angelegt)</option>${opt(tl,cfg.listP,'displayName')}</select></label>
+ <label>OneDrive-Ordner für die Diashow<input id="s_ph" value="${esc(cfg.photos)}" autocomplete="off"></label>
+ <div class="row"><button type="button" class="btn" id="s_out">Abmelden</button><button type="button" class="btn" id="s_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
+ $('dlg').classList.add('on');$('s_x').onclick=closeDlg;$('s_out').onclick=logout;$('s_cacc').onclick=loginCal;
+ $('form').onsubmit=async ev=>{ev.preventDefault();Object.assign(cfg,{calId:$('s_cal').value,listE:$('s_le').value,listP:$('s_lp').value,photos:$('s_ph').value.trim()||'Bilderrahmen'});save('cfg',cfg);closeDlg();photos=null;await loadCal(true);await loadLists();render()}}
 
 /* Testdaten relativ zu heute */
 const seed=[[0,7.5,8,'🎒 Kita bringen',['papa','kind']],[0,9,12,'💼 Arbeit',['mama']],[0,12.5,13.5,'🦷 Zahnarzt',['papa']],[0,15,16.5,'🏊 Schwimmkurs',['kind','mama']],[0,18.5,19.5,'🍝 Znacht mit Nonna',['papa','mama','kind']],
@@ -231,7 +317,10 @@ let meals=load('meals2',null);
 if(!meals){const t=today(),plan=['polpette','minestrone','nuggets','chalet','bratwurst','carbonara','fondue'];
  meals={};plan.forEach((id,i)=>{meals[key(addD(t,i))]={Mittag:i%2?null:['🥪','Resten / Znüni'],Abend:[RID[id].e,RID[id].n,id]}});save('meals2',meals)}
 
-let lists=load('lists',{Einkauf:[['Milch',0],['Brot',0],['Bananen',1],['Kaffee',0],['Mozzarella',0]],Erledigen:[['Velo-Service buchen',0],['Geschenk für Mia',0],['Heizöl bestellen',1]]});
+const demoLists={Einkauf:[['Milch',0],['Brot',0],['Bananen',1],['Kaffee',0],['Mozzarella',0]],Erledigen:[['Velo-Service buchen',0],['Geschenk für Mia',0],['Heizöl bestellen',1]]};
+let dLists=load('lists2',null);if(!dLists){dLists={};for(const n in demoLists)dLists[n]=demoLists[n].map((x,j)=>({id:n+j,t:x[0],done:!!x[1]}));save('lists2',dLists)}
+let gLists=null,gIds={};
+const lists=()=>account&&gLists?gLists:dLists;
 
 /* Navigation */
 const ICON={kal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',rou:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',ess:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',lis:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'};
@@ -254,26 +343,29 @@ function renderCal(){const n=nDays(),t=today(),days=[...Array(n)].map((_,i)=>add
  $('dh').innerHTML='<div></div>'+days.map(d=>`<div class="${key(d)==key(t)?'today':''}"><span>${DAY[d.getDay()]}, ${d.getDate()}.</span></div>`).join('');
  const hrs='<div class="hrs">'+[...Array(H1-H0)].map((_,i)=>`<div>${i?hm(H0+i):''}</div>`).join('')+'</div>';
  const cols=days.map(d=>{const k=key(d);
-  const evs=events.map((e,i)=>({...e,i})).filter(e=>e.d==k&&(filter=='alle'||e.w.includes(filter))).sort((a,b)=>a.s-b.s||b.e-a.e);
+  const evs=evList().map((e,i)=>({...e,i})).filter(e=>!e.all&&e.d==k&&(filter=='alle'||e.w.includes(filter))).sort((a,b)=>a.s-b.s||b.e-a.e);
   let cl=[],end=-1;const fin=()=>{const n=Math.max(...cl.map(x=>x.l))+1;cl.forEach(x=>x.n=n);cl=[]};
   evs.forEach(e=>{if(e.s>=end&&cl.length)fin();const used=cl.filter(x=>x.e>e.s).map(x=>x.l);let l=0;while(used.includes(l))l++;e.l=l;cl.push(e);end=Math.max(end,e.e)});if(cl.length)fin();
-  const html=evs.map(e=>{const col=e.w.length>1?FAM:P[e.w[0]];
-   return `<button class="ev" data-i="${e.i}" style="left:calc(${e.l/e.n*100}% + 4px);right:auto;width:calc(${100/e.n}% - 8px);top:${(e.s-H0)*hh+2}px;height:${Math.max(26,(e.e-e.s)*hh-4)}px;background:${col.s};border-color:${col.c}">${esc(e.t)}${(e.e-e.s)*hh>46?`<small>${hm(e.s)} – ${hm(e.e)}</small>`:''}${(e.e-e.s)*hh>68?`<span class="dots">${e.w.map(w=>`<i style="background:${P[w].c}"></i>`).join('')}</span>`:''}</button>`}).join('');
+  const html=evs.map(e=>{const col=e.w.length>1?FAM:P[e.w[0]];const vs=Math.max(e.s,H0),ve=Math.min(Math.max(e.e,vs+.5),H1);
+   return `<button class="ev" data-i="${e.i}" style="left:calc(${e.l/e.n*100}% + 4px);right:auto;width:calc(${100/e.n}% - 8px);top:${(vs-H0)*hh+2}px;height:${Math.max(26,(ve-vs)*hh-4)}px;background:${col.s};border-color:${col.c}">${esc(e.t)}${(ve-vs)*hh>46?`<small>${hm(e.s)} – ${hm(e.e)}</small>`:''}${(ve-vs)*hh>68?`<span class="dots">${e.w.map(w=>`<i style="background:${P[w].c}"></i>`).join('')}</span>`:''}</button>`}).join('');
   let now='';if(k==key(t)){const h=new Date().getHours()+new Date().getMinutes()/60;if(h>=H0&&h<=H1)now=`<div class="now" style="top:${(h-H0)*hh}px"></div>`}
   return `<div class="col" data-d="${k}" style="height:${(H1-H0)*hh}px">${html}${now}</div>`}).join('');
+ const alls=days.map(d=>evList().map((e,i)=>({...e,i})).filter(e=>e.all&&e.d==key(d)&&(filter=='alle'||e.w.includes(filter))));
+ $('ad').innerHTML=alls.some(a=>a.length)?'<div></div>'+alls.map(a=>`<div>${a.map(e=>{const col=e.w.length>1?FAM:P[e.w[0]];return `<button class="ev-all" data-i="${e.i}" style="background:${col.s};border-color:${col.c}">${esc(e.t)}</button>`}).join('')}</div>`).join(''):'';
  g.innerHTML=`<div class="cols">${hrs}${cols}</div>`;
  if(!g.dataset.sc){g.scrollTop=Math.max(0,(new Date().getHours()-H0-1)*hh);g.dataset.sc=1}}
-$('prev').onclick=()=>{start-=nDays();renderCal()};$('next').onclick=()=>{start+=nDays();renderCal()};$('tday').onclick=()=>{start=0;renderCal()};
+$('prev').onclick=()=>{start-=nDays();renderCal();loadCal()};$('next').onclick=()=>{start+=nDays();renderCal();loadCal()};$('tday').onclick=()=>{start=0;renderCal()};
 let sx=null;$('grid').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('grid').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){start+=dx<0?nDays():-nDays();renderCal()}});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)evDialog(+b.dataset.i)});
-$('addEv').onclick=()=>evDialog(-1);
+$('grid').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){start+=dx<0?nDays():-nDays();renderCal();loadCal()}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)evDialog(evList()[+b.dataset.i])});
+$('ad').addEventListener('click',e=>{const b=e.target.closest('.ev-all');if(b)toast('Ganztägige Termine bitte in Outlook bearbeiten')});
+$('addEv').onclick=()=>evDialog(null);
 
 const EMO=['📅','🎒','💼','🦷','🏊','⚽','🎂','🛒','🍝','🎬','🚲','🏋️','🩰','🎣','✈️','🏠'];
-function evDialog(i){const e=i>=0?events[i]:{d:key(addD(today(),start)),s:10,e:11,t:'',w:[filter=='alle'?'papa':filter]};
- const m=e.t.match(/^(\p{Extended_Pictographic}\S*)\s(.*)$/u);let emo=m?m[1]:'📅',title=m?m[2]:e.t;
- const days=[...Array(14)].map((_,j)=>addD(today(),j-2));
- const opts=[];for(let h=6;h<=22;h+=.5)opts.push(h);
+function evDialog(old){const i=old?1:-1;const e=old||{d:key(addD(today(),start)),s:10,e:11,t:'',w:[filter=='alle'?'papa':filter]};
+ const m=e.t.match(/^(\p{Extended_Pictographic}\S*)\s(.*)$/u);let emo=m?m[1]:'',title=m?m[2]:e.t;
+ const days=[...Array(60)].map((_,j)=>addD(today(),j-7));
+ const opts=[];for(let h=0;h<=23.75;h+=.25)opts.push(h);if(!opts.includes(e.s))opts.push(e.s);if(!opts.includes(e.e))opts.push(e.e);opts.sort((a,b)=>a-b);
  $('form').innerHTML=`<h3>${i>=0?'Termin bearbeiten':'Neuer Termin'}</h3>
  <div class="emo">${EMO.map(x=>`<button type="button" class="${x==emo?'on':''}" data-e="${x}">${x}</button>`).join('')}</div>
  <label>Titel<input id="f_t" value="${esc(title)}" placeholder="z. B. Kinderarzt" autocomplete="off"></label>
@@ -283,13 +375,13 @@ function evDialog(i){const e=i>=0?events[i]:{d:key(addD(today(),start)),s:10,e:1
  <div class="row" id="f_w">${Object.entries(P).map(([k,p])=>`<button type="button" class="chip ${e.w.includes(k)?'on':''}" data-w="${k}" style="color:${p.c}"><i style="background:${p.c}">${p.i}</i><span style="color:var(--ink)">${p.n}</span></button>`).join('')}</div>
  <div class="row">${i>=0?'<button type="button" class="btn" id="f_del">Löschen</button>':''}<button type="button" class="btn" id="f_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
  $('dlg').classList.add('on');
- $('form').querySelector('.emo').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;emo=b.dataset.e;$('form').querySelectorAll('.emo button').forEach(x=>x.classList.toggle('on',x==b))};
+ $('form').querySelector('.emo').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;emo=emo==b.dataset.e?'':b.dataset.e;$('form').querySelectorAll('.emo button').forEach(x=>x.classList.toggle('on',x.dataset.e==emo))};
  $('f_w').onclick=ev=>{const b=ev.target.closest('.chip');if(b)b.classList.toggle('on')};
- $('f_x').onclick=closeDlg;if($('f_del'))$('f_del').onclick=()=>{events.splice(i,1);save('events',events);closeDlg();renderCal()};
+ $('f_x').onclick=closeDlg;if($('f_del'))$('f_del').onclick=()=>{closeDlg();delEv(old)};
  $('form').onsubmit=ev=>{ev.preventDefault();const w=[...$('f_w').querySelectorAll('.chip.on')].map(b=>b.dataset.w);
-  let s=+$('f_s').value,en=+$('f_e').value;if(en<=s)en=s+.5;
-  const ne={d:$('f_d').value,s,e:en,t:emo+' '+($('f_t').value.trim()||'Termin'),w:w.length?w:['papa']};
-  if(i>=0)events[i]=ne;else events.push(ne);save('events',events);closeDlg();renderCal()}}
+  let s=+$('f_s').value,en=+$('f_e').value;if(en<=s)en=s+.5;if(en>24)en=24;
+  const ne={d:$('f_d').value,s,e:en,t:(emo?emo+' ':'')+($('f_t').value.trim()||'Termin'),w:w.length?w:['papa']};
+  closeDlg();saveEv(old,ne)}}
 function closeDlg(){$('dlg').classList.remove('on');$('form').className='box'}
 $('dlg').addEventListener('click',e=>{if(e.target.id=='dlg')closeDlg()});
 
@@ -312,9 +404,9 @@ function renderEss(){const t=today();
  $('meal').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(t,i),k=key(d),m=meals[k]||{};
   return `<div class="md ${i==0?'today':''}"><h4>${i==0?'Heute':DAYL[d.getDay()]}<span>${d.getDate()}. ${MON[d.getMonth()]}</span></h4>${['Mittag','Abend'].map(s=>{const v=m[s],r=v&&v[2]&&RID[v[2]],h=r?hits(r):[];
    return v?`<button class="slot" data-k="${k}" data-s="${s}"><small>${s}</small><em>${v[0]}</em>${esc(v[1])}${h.length?`<span class="fire">🔥 ${h.length} Aktion${h.length>1?'en':''}</span>`:''}</button>`:`<button class="slot empty" data-k="${k}" data-s="${s}"><small>${s}</small>＋</button>`}).join('')}</div>`}).join('')}
-function addIngr(r){const L=lists.Einkauf,have=new Set(L.map(x=>x[0].split(' · ')[0].toLowerCase()));let n=0;
- r.z.forEach(z=>{if(have.has(z.toLowerCase()))return;const a=AK.find(a=>akFood(a)&&a.k.some(k=>z.toLowerCase().includes(k)));L.unshift([z+(a?` · Aktion ${a.s} −${a.r}%`:''),0]);n++});
- save('lists',lists);return n}
+async function addIngr(r){const L=lists().Einkauf||[],have=new Set(L.filter(x=>!x.done).map(x=>x.t.split(' · ')[0].toLowerCase()));
+ const todo=r.z.filter(z=>!have.has(z.toLowerCase())).map(z=>{const a=AK.find(a=>akFood(a)&&a.k.some(k=>z.toLowerCase().includes(k)));return z+(a?` · Aktion ${a.s} −${a.r}%`:'')});
+ for(const t of todo)await addItem('Einkauf',t);toast(todo.length+' Zutaten auf der Einkaufsliste')}
 function mealDlg(k,s,preId){const cur=(meals[k]||{})[s];let sel=preId||(cur&&cur[2])||null;let day=k,slot=s;
  const days=[...Array(7)].map((_,i)=>addD(today(),i));
  $('form').className='box wide';
@@ -337,36 +429,68 @@ $('meal').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)me
 $('deals').addEventListener('click',e=>{const b=e.target.closest('.deal[data-r]');if(!b)return;
  const t=today();let k=key(t);for(let i=0;i<7;i++){const kk=key(addD(t,i));if(!(meals[kk]||{}).Abend){k=kk;break}}mealDlg(k,'Abend',b.dataset.r)});
 
-/* Listen */
-function renderLis(){$('lists').innerHTML=Object.entries(lists).map(([n,items])=>`<div class="rcol"><h3>${n=='Einkauf'?'🛒':'✅'} ${esc(n)}</h3><div class="cnt">${items.filter(x=>!x[1]).length} offen</div>
+/* Listen (Microsoft To Do oder Demo) */
+async function ensureList(name,cfgKey){if(cfg[cfgKey])return cfg[cfgKey];
+ const all=await graphAll('/me/todo/lists');let l=all.find(x=>x.displayName.toLowerCase()==name.toLowerCase());
+ if(!l)l=await graph('/me/todo/lists',{method:'POST',body:JSON.stringify({displayName:name})});cfg[cfgKey]=l.id;save('cfg',cfg);return l.id}
+async function loadLists(){if(!account)return;
+ try{gIds={Einkauf:await ensureList('Einkauf','listE'),Erledigen:await ensureList('Erledigen','listP')};const out={};
+  const cut=Date.now()-2*864e5;
+  for(const n in gIds){const v=await graphAll(`/me/todo/lists/${gIds[n]}/tasks?$top=100`);
+   out[n]=v.filter(x=>x.status!='completed'||(x.completedDateTime&&Date.parse(x.completedDateTime.dateTime+'Z')>cut)).map(x=>({id:x.id,t:x.title,done:x.status=='completed'})).sort((a,b)=>a.done-b.done)}
+  gLists=out;if(view=='lis')renderLis()}catch(e){console.warn(e)}}
+async function addItem(n,t){if(account&&gIds[n]){try{const x=await graph(`/me/todo/lists/${gIds[n]}/tasks`,{method:'POST',body:JSON.stringify({title:t})});gLists[n].unshift({id:x.id,t,done:false})}catch(e){toast('Konnte nicht speichern')}}
+ else{dLists[n].unshift({id:'d'+Date.now()+Math.random(),t,done:false});save('lists2',dLists)}}
+async function toggleItem(n,it){it.done=!it.done;lists()[n].sort((a,b)=>a.done-b.done);renderLis();
+ if(account&&gIds[n]){try{await graph(`/me/todo/lists/${gIds[n]}/tasks/${it.id}`,{method:'PATCH',body:JSON.stringify({status:it.done?'completed':'notStarted'})})}catch(e){toast('Konnte nicht speichern')}}else save('lists2',dLists)}
+function renderLis(){$('lists').innerHTML=Object.entries(lists()).map(([n,items])=>`<div class="rcol"><h3>${n=='Einkauf'?'🛒':'✅'} ${esc(n)}</h3><div class="cnt">${items.filter(x=>!x.done).length} offen${account?' · Microsoft To Do':''}</div>
  <form class="add" data-l="${esc(n)}"><input placeholder="Neuer Eintrag…" autocomplete="off" enterkeyhint="done"><button class="btn pri" aria-label="Hinzufügen">＋</button></form>
- <div class="rlist">${items.map((x,j)=>`<button class="task ${x[1]?'done':''}" data-l="${esc(n)}" data-j="${j}" style="background:var(--bg);color:var(--fam)"><span class="t" style="color:var(--ink)">${esc(x[0])}</span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></button>`).join('')}</div></div>`).join('')}
-$('lists').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)return;const it=lists[b.dataset.l][+b.dataset.j];it[1]=it[1]?0:1;
- lists[b.dataset.l].sort((a,c)=>a[1]-c[1]);save('lists',lists);renderLis()});
-$('lists').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f.querySelector('input').value.trim();if(!v)return;lists[f.dataset.l].unshift([v,0]);save('lists',lists);renderLis();
+ <div class="rlist">${items.map((x,j)=>`<button class="task ${x.done?'done':''}" data-l="${esc(n)}" data-j="${j}" style="background:var(--bg);color:var(--fam)"><span class="t" style="color:var(--ink)">${esc(x.t)}</span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></button>`).join('')}</div></div>`).join('')}
+$('lists').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)return;toggleItem(b.dataset.l,lists()[b.dataset.l][+b.dataset.j])});
+$('lists').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,inp=f.querySelector('input'),v=inp.value.trim();if(!v)return;inp.value='';await addItem(f.dataset.l,v);renderLis();
  const ni=$('lists').querySelector(`form[data-l="${f.dataset.l}"] input`);if(ni)ni.focus()});
 
 /* Uhr */
 function tick(){const d=new Date();$('clock').textContent=hm(d.getHours()+d.getMinutes()/60);
  $('date').innerHTML=`<b>${DAYL[d.getDay()]}</b>${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`;$('svc').textContent=$('clock').textContent;
- const h=d.getHours()+d.getMinutes()/60,nx=events.filter(e=>e.d==key(today())&&e.s>h).sort((a,b)=>a.s-b.s)[0];
+ const h=d.getHours()+d.getMinutes()/60,nx=evList().filter(e=>!e.all&&e.d==key(today())&&e.s>h).sort((a,b)=>a.s-b.s)[0];
  $('svn').textContent=nx?'Als Nächstes: '+hm(nx.s)+' '+nx.t:DAYL[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]}
 setInterval(()=>{tick();if(view=='kal'&&!$('dlg').classList.contains('on'))renderCal()},30000);
+setInterval(()=>{if(account&&!$('dlg').classList.contains('on')){loadCal(true);loadLists()}},5*60000);
 
-/* Bildschirmschoner (Demo: Farbflächen statt Fotos) */
+/* Bildschirmschoner: Fotos aus OneDrive (verkleinerte Vorschaubilder), sonst Farbflächen */
 const GR=['linear-gradient(135deg,#f6a35c,#e8606a 55%,#7b4bb7)','linear-gradient(160deg,#2e9fd8,#1f9d63 70%,#cde77f)','linear-gradient(120deg,#9b5de5,#f15bb5 60%,#fee440)','linear-gradient(200deg,#0f2b4a,#3b82f6 60%,#a5d8ff)'];
-$('saver').insertAdjacentHTML('afterbegin',GR.map(g=>`<div class="slide" style="background:${g}"></div>`).join(''));
-let si=0,sT=null,idle=null;const IDLE=90000;
-function openSaver(){const s=$('saver');s.classList.add('on');const sl=s.querySelectorAll('.slide');sl.forEach((x,j)=>x.classList.toggle('on',j==si));
- clearInterval(sT);sT=setInterval(()=>{sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on')},8000)}
+let photos=null,photosAt=0,si=0,layer=0,sT=null,idle=null;const IDLE=90000;
+async function loadPhotos(){if(!account)return;if(photos&&Date.now()-photosAt<3600e3)return;
+ try{const v=await graphAll(`/me/drive/root:/${encodeURIComponent(cfg.photos)}:/children?$expand=thumbnails&$top=200`);
+  photos=v.filter(x=>(x.image||(x.file&&/^image/.test(x.file.mimeType)))&&x.thumbnails&&x.thumbnails[0]).map(x=>x.thumbnails[0].large.url).sort(()=>Math.random()-.5);photosAt=Date.now()}
+ catch(e){photos=[];console.warn(e)}}
+function nextSlide(){const L=[$('sl0'),$('sl1')],nx=L[1-layer];
+ const show=bg=>{nx.style.backgroundImage='';nx.style.background=bg;nx.style.backgroundSize='cover';nx.style.backgroundPosition='center';nx.classList.add('on');L[layer].classList.remove('on');layer=1-layer};
+ if(photos&&photos.length){const u=photos[si++%photos.length],im=new Image();im.onload=()=>show(`url("${u}")`);im.onerror=()=>{photosAt=0};im.src=u}
+ else show(GR[si++%GR.length])}
+async function openSaver(){$('saver').classList.add('on');await loadPhotos();
+ $('svtag').textContent=photos&&photos.length?photos.length+' Fotos · OneDrive/'+cfg.photos:account?'Keine Fotos im Ordner „'+cfg.photos+'“':'Diashow';
+ nextSlide();clearInterval(sT);sT=setInterval(nextSlide,10000)}
 function closeSaver(){$('saver').classList.remove('on');clearInterval(sT)}
 $('saver').addEventListener('click',()=>{closeSaver();resetIdle()});
 function resetIdle(){clearTimeout(idle);idle=setTimeout(openSaver,IDLE)}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,resetIdle,{passive:true}));
 
+/* Wetter (Open-Meteo, ohne Schlüssel) – Bassersdorf */
+const WX={0:['☀️','sonnig'],1:['🌤️','meist sonnig'],2:['⛅','teils bewölkt'],3:['☁️','bewölkt'],45:['🌫️','Nebel'],48:['🌫️','Nebel'],51:['🌦️','Niesel'],53:['🌦️','Niesel'],55:['🌦️','Niesel'],61:['🌧️','Regen'],63:['🌧️','Regen'],65:['🌧️','starker Regen'],71:['🌨️','Schnee'],73:['🌨️','Schnee'],75:['❄️','viel Schnee'],80:['🌦️','Schauer'],81:['🌧️','Schauer'],82:['⛈️','Schauer'],95:['⛈️','Gewitter']};
+async function loadWx(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.443&longitude=8.628&current=temperature_2m,weather_code&timezone=Europe%2FZurich');const j=await r.json();
+ const w=WX[j.current.weather_code]||['🌡️',''];$('wxt').textContent=w[0]+' '+Math.round(j.current.temperature_2m)+'° · '+w[1];$('wx').querySelector('svg').style.display='none'}catch(e){$('wxt').textContent='Wetter offline'}}
+setInterval(loadWx,30*60000);
+
+/* Aktionen aus aktionen.json (wöchentlich per GitHub-Workflow), sonst Beispiele */
+async function loadAk(){try{const r=await fetch('aktionen.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+ if(j.items&&j.items.length){AK.length=0;j.items.forEach(x=>AK.push(x));$('akTag').textContent='Aktionen Stand '+(j.stand||'');if(view=='ess')renderEss()}}catch(e){}}
+
 function render(){if(view=='kal')renderCal();if(view=='rou')renderRou();if(view=='ess')renderEss();if(view=='lis')renderLis()}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
-renderNav();renderWho();tick();requestAnimationFrame(render);resetIdle();
+renderNav();renderWho();tick();requestAnimationFrame(render);resetIdle();loadWx();loadAk();
+initAuth().then(async()=>{renderConn();if(account){await loadCal(true);await loadLists();render()}});
 }
 </script>
 </body>
