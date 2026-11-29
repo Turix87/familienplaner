@@ -416,9 +416,10 @@ function mealDlg(k,s,preId){const cur=(meals[k]||{})[s];let sel=preId||(cur&&cur
  <div class="rgrid" id="m_r">${R.map(r=>{const h=hits(r);return `<button type="button" class="rbtn ${r.id==sel?'on':''}" data-r="${r.id}"><em>${r.e}</em><span>${esc(r.n)}${h.length?`<small>🔥 ${h.map(a=>a.p).join(', ')}</small>`:''}</span></button>`}).join('')}</div>
  <label>Oder eigenes Gericht<input id="m_t" value="${cur&&!cur[2]?esc(cur[1]):''}" placeholder="z. B. Resten" autocomplete="off"></label>
  <label style="flex-direction:row;display:flex;align-items:center;gap:10px;color:var(--ink)"><input type="checkbox" id="m_shop" style="width:24px;height:24px" ${preId?'checked':''}>Zutaten auf die Einkaufsliste (mit Aktions-Hinweis)</label>
- <div class="row">${cur&&!preId?'<button type="button" class="btn" id="m_del">Leeren</button>':''}<button type="button" class="btn" id="m_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
+ <div class="row">${cur&&!preId?'<button type="button" class="btn" id="m_del">Leeren</button>':''}<a class="btn" id="m_bring" style="text-decoration:none;background:#e8f7ef;color:#1f9d63;border-color:transparent">🛒 In Bring!</a><button type="button" class="btn" id="m_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
  $('dlg').classList.add('on');
- $('m_r').onclick=e=>{const b=e.target.closest('.rbtn');if(!b)return;sel=sel==b.dataset.r?null:b.dataset.r;$('m_r').querySelectorAll('.rbtn').forEach(x=>x.classList.toggle('on',x.dataset.r==sel));if(sel)$('m_t').value=''};
+ const upB=()=>{const b=$('m_bring');b.style.display=sel?'':'none';if(sel)b.href='rezepte/'+sel+'.html'};upB();
+ $('m_r').onclick=e=>{const b=e.target.closest('.rbtn');if(!b)return;sel=sel==b.dataset.r?null:b.dataset.r;$('m_r').querySelectorAll('.rbtn').forEach(x=>x.classList.toggle('on',x.dataset.r==sel));if(sel)$('m_t').value='';upB()};
  if($('m_day'))$('m_day').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.k;$('m_day').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))};
  if($('m_slot'))$('m_slot').onclick=e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.s;$('m_slot').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))};
  $('m_x').onclick=closeDlg;if($('m_del'))$('m_del').onclick=()=>{meals[k][s]=null;save('meals2',meals);closeDlg();renderEss()};
