@@ -78,6 +78,25 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .ck svg{display:none;width:22px;height:22px;stroke:#fff}
 .stars{font-size:15px;font-weight:800;color:var(--kind);background:var(--kind-s);border-radius:12px;padding:8px 12px}
 .pop{animation:pop .35s ease}
+.task.kid.done{opacity:1;background:#fff6d6!important}.task.kid.done .t{text-decoration:none}
+.task.kid.done .ck{background:#ffd43b;border-color:#f5b800}
+.task .star{display:none;font-size:24px;line-height:1}.task.kid.done .star{display:block}.task.kid.done .ck svg{display:none}
+.bank{display:flex;align-items:center;gap:12px;background:#fff6d6;border-radius:18px;padding:10px 16px;margin-bottom:12px;flex:none}
+.bank .big{font-size:30px;font-weight:900;color:#e09f00;white-space:nowrap}
+.bank .goal{flex:1;min-width:0}.bank .goal b{font-size:15px}
+.meter{height:14px;border-radius:7px;background:#fff;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#f59f00);border-radius:7px;transition:width .4s}
+.today{font-size:22px;letter-spacing:2px;white-space:nowrap}
+.burst{position:fixed;inset:0;display:grid;place-items:center;z-index:35;pointer-events:none}
+.burst div{text-align:center;animation:bst 1.6s ease forwards}
+.burst em{font-style:normal;font-size:min(280px,40vh);display:block;line-height:1;filter:drop-shadow(0 8px 24px rgb(245 159 0/.5))}
+.burst{background:radial-gradient(circle,rgb(255 212 59/.35),transparent 60%)}
+.burst .sp{position:absolute;left:50%;top:50%;font-size:46px;animation:fly 1.4s ease-out forwards}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(220deg);opacity:0}}
+.burst b{font-size:40px;font-weight:900;color:#e09f00;background:#fff;padding:6px 20px;border-radius:20px}
+@keyframes bst{0%{transform:scale(.2) rotate(-30deg);opacity:0}25%{transform:scale(1.15) rotate(8deg);opacity:1}45%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(.6) translateY(-200px);opacity:0}}
+.rcol .addr{display:flex;gap:6px;margin-top:8px}.rcol .addr input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font:inherit;font-size:16px;font-weight:700}
+.rcol .addr select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit;font-weight:800;padding:0 6px}
+.task .del{width:36px;height:36px;border-radius:50%;background:#ffe3e3;color:#c92a2a;font-weight:900;display:grid;place-items:center;flex:none}
 @keyframes pop{50%{transform:scale(1.06)}}
 /* Essen */
 .meal{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;overflow:hidden}
@@ -157,7 +176,8 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
    <div class="cal"><div class="dh" id="dh"></div><div class="ad" id="ad"></div><div class="grid" id="grid"></div></div>
   </section>
   <section class="view" id="v-rou">
-   <div class="bar"><h2>Routinen heute</h2><span class="sp"></span><span class="stars" id="stars"></span></div>
+   <div class="bar"><h2>Routinen heute</h2><span class="sp"></span><button class="btn" id="rEdit">✏️ Bearbeiten</button></div>
+   <div class="bank" id="bank"></div>
    <div class="rt" id="rt"></div>
   </section>
   <section class="view" id="v-ess">
@@ -173,6 +193,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="burst" id="burst" hidden></div>
 <div class="dlg" id="dlg"><form class="box" id="form"></form></div>
 <div class="saver" id="saver"><div class="slide" id="sl0"></div><div class="slide" id="sl1"></div><div class="sv-tag" id="svtag">Diashow</div><div class="sv-info"><div class="c" id="svc"></div><div class="n" id="svn"></div></div></div>
 
@@ -281,7 +302,7 @@ const routines=load('routines',{
  kind:{Morgens:['🪥 Zähne putzen','👕 Anziehen','🛏️ Bett machen'],Tagsüber:['🧸 Spielzeug aufräumen','🌱 Blumen giessen'],Abends:['🛁 Baden','📖 Gute-Nacht-Geschichte']},
  mama:{Morgens:['🥣 Znüni packen'],Tagsüber:['🧺 Wäsche waschen','📬 Post holen'],Abends:['🍽️ Geschirrspüler']},
  papa:{Morgens:['🗑️ Abfall raus'],Tagsüber:['🌿 Rasen/Garten','🚗 Auto tanken'],Abends:['🔒 Haustür abschliessen','🏋️ Training']}});
-let done=load('done_'+key(today()),{});
+let done=load('done_'+key(today()),{}),doneDay=key(today());
 
 /* Rezepte: Thermomix-Favoriten + Familienklassiker */
 const R=[
@@ -386,15 +407,41 @@ function evDialog(old){const i=old?1:-1;const e=old||{d:key(addD(today(),start))
 function closeDlg(){$('dlg').classList.remove('on');$('form').className='box'}
 $('dlg').addEventListener('click',e=>{if(e.target.id=='dlg')closeDlg()});
 
-/* Routinen */
+/* Routinen mit Sternen fürs Kind */
 const RICON={Morgens:'☀️',Tagsüber:'📋',Abends:'🌙'};
+let rEdit=false,stars=load('stars',0),goal=load('goal',{n:20,t:'🍦 Glace essen'});
+const rid=(w,part,t)=>w+'|'+part+'|'+t;
+const saveR=()=>save('routines',routines);
+function kidToday(){return Object.keys(done).filter(k=>k.startsWith('kind|')&&done[k]).length}
+function kidTotalToday(){return Object.values(routines.kind||{}).reduce((n,a)=>n+a.length,0)}
+function renderBank(){const n=kidToday(),tot=kidTotalToday(),pct=Math.min(100,stars/goal.n*100);
+ $('bank').innerHTML=`<div class="big">⭐ ${stars}</div><div class="goal"><b>Ziel: ${esc(goal.t)} (${goal.n} Sterne)</b><div class="meter"><i style="width:${pct}%"></i></div></div>
+ <div class="today" title="heute">${'⭐'.repeat(n)}${'☆'.repeat(Math.max(0,tot-n))}</div>${stars>=goal.n?'<button class="btn pri" id="redeem">🎉 Einlösen</button>':''}<button class="btn" id="goalBtn" aria-label="Ziel ändern">🎯</button>`;
+ if($('redeem'))$('redeem').onclick=()=>{stars-=goal.n;save('stars',stars);burst('🎉','Belohnung: '+goal.t);renderBank()};
+ $('goalBtn').onclick=goalDlg}
+function goalDlg(){$('form').innerHTML=`<h3>Belohnung fürs Kind</h3><label>Belohnung<input id="g_t" value="${esc(goal.t)}" autocomplete="off"></label>
+ <label>Benötigte Sterne<input id="g_n" type="number" min="1" value="${goal.n}"></label><label>Aktueller Sternestand<input id="g_s" type="number" min="0" value="${stars}"></label>
+ <div class="row"><button type="button" class="btn" id="g_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
+ $('dlg').classList.add('on');$('g_x').onclick=closeDlg;
+ $('form').onsubmit=e=>{e.preventDefault();goal={t:$('g_t').value.trim()||'Belohnung',n:Math.max(1,+$('g_n').value||20)};stars=Math.max(0,+$('g_s').value||0);save('goal',goal);save('stars',stars);closeDlg();renderRou()}}
+function burst(e,t){const b=$('burst');const sp=[...Array(12)].map((_,i)=>{const a=i/12*2*Math.PI,r=260+Math.random()*120;return `<span class="sp" style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${.15+Math.random()*.2}s">${['✨','⭐','🌟'][i%3]}</span>`}).join('');b.innerHTML=`${sp}<div><em>${e}</em><b>${esc(t)}</b></div>`;b.hidden=false;clearTimeout(burst.t);burst.t=setTimeout(()=>b.hidden=true,1700)}
+const PRAISE=['Super gemacht!','Bravo!','Toll!','Wow, ein Stern!','Weiter so!','Spitze!'];
 function renderRou(){const who=filter=='alle'?Object.keys(P):[filter];
- $('rt').innerHTML=Object.keys(RICON).map(part=>{const items=who.flatMap(w=>(routines[w][part]||[]).map((t,j)=>({w,t,id:w+part+j})));
+ $('rEdit').textContent=rEdit?'✓ Fertig':'✏️ Bearbeiten';
+ $('rt').innerHTML=Object.keys(RICON).map(part=>{const items=who.flatMap(w=>(routines[w][part]||[]).map(t=>({w,t,id:rid(w,part,t)})));
   const n=items.filter(x=>done[x.id]).length;
-  return `<div class="rcol"><h3>${RICON[part]} ${part}</h3><div class="cnt">${n} von ${items.length} erledigt</div><div class="rlist">${items.map(x=>`<button class="task ${done[x.id]?'done':''}" data-id="${x.id}" style="background:${P[x.w].s};color:${P[x.w].c}"><span class="t" style="color:var(--ink)">${esc(x.t)}${filter=='alle'?`<small>${P[x.w].n}</small>`:''}</span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></button>`).join('')}</div></div>`}).join('');
- const ks=Object.keys(done).filter(k=>k.startsWith('kind')&&done[k]).length;$('stars').textContent='⭐ '+ks+' Sterne für Kind heute'}
-$('rt').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)return;const id=b.dataset.id;done[id]=!done[id];save('done_'+key(today()),done);renderRou();
- const nb=$('rt').querySelector(`[data-id="${id}"]`);if(nb&&done[id])nb.classList.add('pop')});
+  return `<div class="rcol"><h3>${RICON[part]} ${part}</h3><div class="cnt">${n} von ${items.length} erledigt</div><div class="rlist">${items.map(x=>`<button class="task ${x.w=='kind'?'kid':''} ${done[x.id]&&!rEdit?'done':''}" data-id="${esc(x.id)}" style="background:${P[x.w].s};color:${P[x.w].c}"><span class="t" style="color:var(--ink)">${esc(x.t)}${filter=='alle'?`<small>${P[x.w].n}</small>`:''}</span>${rEdit?'<span class="del">✕</span>':`<span class="ck"><span class="star">⭐</span><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>`}</button>`).join('')}</div>
+  ${rEdit?`<form class="addr" data-p="${part}"><select>${Object.entries(P).map(([k,p])=>`<option value="${k}" ${(filter==k||(filter=='alle'&&k=='kind'))?'selected':''}>${p.n}</option>`).join('')}</select><input placeholder="Neue Aufgabe…" autocomplete="off"><button class="btn pri" aria-label="Hinzufügen">＋</button></form>`:''}</div>`}).join('');
+ renderBank()}
+$('rEdit').onclick=()=>{rEdit=!rEdit;renderRou()};
+$('rt').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)return;const id=b.dataset.id,[w,part,t]=id.split('|');
+ if(rEdit){if(e.target.closest('.del')){routines[w][part]=routines[w][part].filter(x=>x!==t);saveR();delete done[id];save('done_'+key(today()),done);renderRou()}return}
+ done[id]=!done[id];save('done_'+key(today()),done);
+ if(w=='kind'){stars=Math.max(0,stars+(done[id]?1:-1));save('stars',stars);if(done[id])burst('🌟',PRAISE[Math.floor(Math.random()*PRAISE.length)])}
+ renderRou();const nb=$('rt').querySelector(`[data-id="${CSS.escape(id)}"]`);if(nb&&done[id])nb.classList.add('pop')});
+$('rt').addEventListener('submit',e=>{e.preventDefault();const f=e.target,w=f.querySelector('select').value,inp=f.querySelector('input'),t=inp.value.trim().replace(/\|/g,'/');if(!t)return;
+ routines[w]=routines[w]||{};routines[w][f.dataset.p]=routines[w][f.dataset.p]||[];if(!routines[w][f.dataset.p].includes(t))routines[w][f.dataset.p].push(t);saveR();renderRou();
+ const ni=$('rt').querySelector(`form[data-p="${f.dataset.p}"] input`);if(ni)ni.focus()});
 
 /* Essen */
 function renderEss(){const t=today();
@@ -453,7 +500,7 @@ $('lists').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
  const ni=$('lists').querySelector(`form[data-l="${f.dataset.l}"] input`);if(ni)ni.focus()});
 
 /* Uhr */
-function tick(){const d=new Date();$('clock').textContent=hm(d.getHours()+d.getMinutes()/60);
+function tick(){const d=new Date();if(key(today())!=doneDay){doneDay=key(today());done=load('done_'+doneDay,{});if(view=='rou')renderRou()}$('clock').textContent=hm(d.getHours()+d.getMinutes()/60);
  $('date').innerHTML=`<b>${DAYL[d.getDay()]}</b>${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`;$('svc').textContent=$('clock').textContent;
  const h=d.getHours()+d.getMinutes()/60,nx=evList().filter(e=>!e.all&&e.d==key(today())&&e.s>h).sort((a,b)=>a.s-b.s)[0];
  $('svn').textContent=nx?'Als Nächstes: '+hm(nx.s)+' '+nx.t:DAYL[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]}
