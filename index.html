@@ -474,7 +474,7 @@ function renderEss(){const t=today();
  const sug=R.map(r=>({r,h:hits(r),w:wineHit(r)})).filter(x=>x.h.length).sort((a,b)=>b.h.length-a.h.length||Math.max(...b.h.map(x=>x.r))-Math.max(...a.h.map(x=>x.r)));
  const wines=AK.filter(a=>a.wine);
  $('deals').innerHTML=sug.map(x=>`<button class="deal" data-r="${x.r.id}"><b><em>${x.r.e}</em>${esc(x.r.n)}</b><div>${x.h.map(tagH).join('')}${x.w?`<span class="tag coop">🍷 ${esc(x.w.p)} −${x.w.r}%</span>`:''}</div><small>${x.r.tm?'Thermomix · ':''}Tippen zum Einplanen</small></button>`).join('')
-  +`<div class="deal wine"><b><em>🍷</em>Wein & Spezielles bei Coop</b><div>${wines.concat(AK.filter(a=>a.s=='Coop'&&!a.wine)).map(tagH).join('')}</div></div>`;
+  +(AK.some(a=>a.s=='Coop')?`<div class="deal wine"><b><em>🍷</em>Wein & Spezielles bei Coop</b><div>${wines.concat(AK.filter(a=>a.s=='Coop'&&!a.wine)).map(tagH).join('')}</div></div>`:'');
  $('meal').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(t,i),k=key(d),m=meals[k]||{};
   return `<div class="md ${i==0?'today':''}"><h4>${i==0?'Heute':DAYL[d.getDay()]}<span>${d.getDate()}. ${MON[d.getMonth()]}</span></h4>${['Mittag','Abend'].map(s=>{const v=m[s],r=v&&v[2]&&RID[v[2]],h=r?hits(r):[];
    return v?`<button class="slot" data-k="${k}" data-s="${s}"><small>${s}</small><em>${v[0]}</em>${esc(v[1])}${h.length?`<span class="fire">🔥 ${h.length} Aktion${h.length>1?'en':''}</span>`:''}</button>`:`<button class="slot empty" data-k="${k}" data-s="${s}"><small>${s}</small>＋</button>`}).join('')}</div>`}).join('')}
