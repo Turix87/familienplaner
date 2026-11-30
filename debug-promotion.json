@@ -1,0 +1,1197 @@
+{
+ "endDate": "2026-12-02",
+ "filters": [
+  {
+   "count": 86,
+   "id": "new",
+   "label": "Neuheiten",
+   "type": "SINGLE"
+  },
+  {
+   "count": 46,
+   "id": "product_bio",
+   "label": "Bio",
+   "type": "SINGLE"
+  },
+  {
+   "count": 96,
+   "id": "product_of_switzerland",
+   "label": "Schweizer Produkt",
+   "type": "SINGLE"
+  },
+  {
+   "count": 68,
+   "id": "product_special_nutrition",
+   "label": "Spezifische Ernährung",
+   "options": [
+    {
+     "canonicalId": "VEGETARIAN",
+     "count": 44,
+     "id": "product_special_nutrition",
+     "label": "Vegetarisch",
+     "value": "vegetarisch"
+    },
+    {
+     "canonicalId": "VEGAN",
+     "count": 39,
+     "id": "product_special_nutrition",
+     "label": "Vegan",
+     "value": "vegan"
+    },
+    {
+     "canonicalId": "GLUTEN_FREE",
+     "count": 12,
+     "id": "product_special_nutrition",
+     "label": "Glutenfrei",
+     "value": "glutenfrei"
+    },
+    {
+     "canonicalId": "LACTOSE_FREE",
+     "count": 12,
+     "id": "product_special_nutrition",
+     "label": "Laktosefrei",
+     "value": "laktosefrei"
+    },
+    {
+     "count": 9,
+     "id": "product_special_nutrition",
+     "label": "Ohne Zuckerzusatz",
+     "value": "ohne-zuckerzusatz"
+    }
+   ],
+   "type": "GROUP_MULTI"
+  },
+  {
+   "count": 1300,
+   "id": "brand",
+   "label": "Marke",
+   "options": [
+    {
+     "count": 191,
+     "id": "brand",
+     "label": "Migros Kitchen & Co.",
+     "value": "migros-kitchen-co"
+    },
+    {
+     "count": 56,
+     "id": "brand",
+     "label": "Migros",
+     "value": "migros"
+    },
+    {
+     "count": 50,
+     "id": "brand",
+     "label": "Migros Essentials",
+     "value": "migros-essentials"
+    },
+    {
+     "count": 45,
+     "id": "brand",
+     "label": "Migros Home",
+     "value": "migros-home"
+    },
+    {
+     "count": 43,
+     "id": "brand",
+     "label": "Zoé",
+     "value": "zoe"
+    },
+    {
+     "count": 40,
+     "id": "brand",
+     "label": "Lindt",
+     "value": "lindt"
+    },
+    {
+     "count": 40,
+     "id": "brand",
+     "label": "Migros Kids & Co.",
+     "value": "migros-kids-co"
+    },
+    {
+     "count": 39,
+     "id": "brand",
+     "label": "L'Oréal",
+     "value": "loreal"
+    },
+    {
+     "count": 39,
+     "id": "brand",
+     "label": "Vital Balance",
+     "value": "vital-balance"
+    },
+    {
+     "count": 34,
+     "id": "brand",
+     "label": "Gliss",
+     "value": "gliss"
+    },
+    {
+     "count": 33,
+     "id": "brand",
+     "label": "Tetesept",
+     "value": "tetesept"
+    },
+    {
+     "count": 31,
+     "id": "brand",
+     "label": "Migros Paper & Co.",
+     "value": "migros-paper-co"
+    },
+    {
+     "count": 30,
+     "id": "brand",
+     "label": "Sushi Mania",
+     "value": "sushi-mania"
+    },
+    {
+     "count": 25,
+     "id": "brand",
+     "label": "Migros Baby",
+     "value": "migros-baby"
+    },
+    {
+     "count": 24,
+     "id": "brand",
+     "label": "Gourmet",
+     "value": "gourmet"
+    },
+    {
+     "count": 24,
+     "id": "brand",
+     "label": "Heinz",
+     "value": "heinz"
+    },
+    {
+     "count": 24,
+     "id": "brand",
+     "label": "Pampers",
+     "value": "pampers"
+    },
+    {
+     "count": 22,
+     "id": "brand",
+     "label": "Condy",
+     "value": "condy"
+    },
+    {
+     "count": 22,
+     "id": "brand",
+     "label": "Migros Bio",
+     "value": "migros-bio"
+    },
+    {
+     "count": 22,
+     "id": "brand",
+     "label": "Syoss",
+     "value": "syoss"
+    },
+    {
+     "count": 21,
+     "id": "brand",
+     "label": "Axe",
+     "value": "axe"
+    },
+    {
+     "count": 21,
+     "id": "brand",
+     "label": "I am",
+     "value": "i-am"
+    },
+    {
+     "count": 19,
+     "id": "brand",
+     "label": "Rexona",
+     "value": "rexona"
+    },
+    {
+     "count": 18,
+     "id": "brand",
+     "label": "Nivea",
+     "value": "nivea"
+    },
+    {
+     "count": 17,
+     "id": "brand",
+     "label": "Migros Clean",
+     "value": "migros-clean"
+    },
+    {
+     "count": 16,
+     "id": "brand",
+     "label": "Wilkinson",
+     "value": "wilkinson"
+    },
+    {
+     "count": 15,
+     "id": "brand",
+     "label": "Bulldog",
+     "value": "bulldog"
+    },
+    {
+     "count": 15,
+     "id": "brand",
+     "label": "Garofalo",
+     "value": "garofalo"
+    },
+    {
+     "count": 14,
+     "id": "brand",
+     "label": "Taft",
+     "value": "taft"
+    },
+    {
+     "count": 13,
+     "id": "brand",
+     "label": "Elmex",
+     "value": "elmex"
+    },
+    {
+     "count": 11,
+     "id": "brand",
+     "label": "Grand-Mère",
+     "value": "grand-mere"
+    },
+    {
+     "count": 11,
+     "id": "brand",
+     "label": "Persil",
+     "value": "persil"
+    },
+    {
+     "count": 11,
+     "id": "brand",
+     "label": "Rescue",
+     "value": "rescue"
+    },
+    {
+     "count": 11,
+     "id": "brand",
+     "label": "got2b",
+     "value": "got2b"
+    },
+    {
+     "count": 9,
+     "id": "brand",
+     "label": "Yvette",
+     "value": "yvette"
+    },
+    {
+     "count": 8,
+     "id": "brand",
+     "label": "Johnson's Baby",
+     "value": "johnsons-baby"
+    },
+    {
+     "count": 8,
+     "id": "brand",
+     "label": "Natural Cosmetics",
+     "value": "natural-cosmetics"
+    },
+    {
+     "count": 8,
+     "id": "brand",
+     "label": "Raccard",
+     "value": "raccard"
+    },
+    {
+     "count": 7,
+     "id": "brand",
+     "label": "Fisherman's Friend",
+     "value": "fishermans-friend"
+    },
+    {
+     "count": 7,
+     "id": "brand",
+     "label": "Meridol",
+     "value": "meridol"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "Alfredo",
+     "value": "alfredo"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "Bialetti",
+     "value": "bialetti"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "Calgon",
+     "value": "calgon"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "M-Classic",
+     "value": "m-classic"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "S. Pellegrino",
+     "value": "s-pellegrino"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "Tempo",
+     "value": "tempo"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Edgard & Cooper",
+     "value": "edgard-cooper"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Migros Beauty & Co.",
+     "value": "migros-beauty-co"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Orangina",
+     "value": "orangina"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Petit Bonheur",
+     "value": "petit-bonheur"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Vanish",
+     "value": "vanish"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Belle Journée",
+     "value": "belle-journee"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Cape Herbs & Spice",
+     "value": "cape-herbs-spice"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Farm Chips",
+     "value": "farm-chips"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Migros Electronics",
+     "value": "migros-electronics"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Migros Sélection",
+     "value": "migros-selection"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Parodontax",
+     "value": "parodontax"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Rohner",
+     "value": "rohner"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Scrub Daddy",
+     "value": "scrub-daddy"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Sensodyne",
+     "value": "sensodyne"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Valflora",
+     "value": "valflora"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Zweifel",
+     "value": "zweifel"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Dettol",
+     "value": "dettol"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Emmi Aktifit",
+     "value": "emmi-aktifit"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Emmi Caffè Latte",
+     "value": "emmi-caffe-latte"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Extra",
+     "value": "extra"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Frey",
+     "value": "frey"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Handy",
+     "value": "handy"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Le Petit Marseillais",
+     "value": "le-petit-marseillais"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Linsoft",
+     "value": "linsoft"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Mio Star",
+     "value": "mio-star"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Optigal",
+     "value": "optigal"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Oreo",
+     "value": "oreo"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Philips",
+     "value": "philips"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Plenty",
+     "value": "plenty"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Rivella",
+     "value": "rivella"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Sun Queen",
+     "value": "sun-queen"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "YourStarter",
+     "value": "yourstarter"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Alnatura",
+     "value": "alnatura"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Anna's Best",
+     "value": "annas-best"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Café Royal",
+     "value": "cafe-royal"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Coca-Cola",
+     "value": "coca-cola"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Denim",
+     "value": "denim"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Kiri",
+     "value": "kiri"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Kleenex",
+     "value": "kleenex"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Kägi",
+     "value": "kagi"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "No Cosmetics",
+     "value": "no-cosmetics"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Pelican",
+     "value": "pelican"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Pukka",
+     "value": "pukka"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Vitto",
+     "value": "vitto"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "pH balance",
+     "value": "ph-balance"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Adidas",
+     "value": "adidas"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Beurer",
+     "value": "beurer"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Boral",
+     "value": "boral"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Brita",
+     "value": "brita"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Caprice des Dieux",
+     "value": "caprice-des-dieux"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "CoffeeB",
+     "value": "coffeeb"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Delizio",
+     "value": "delizio"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Der starke Maxx",
+     "value": "der-starke-maxx"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Die Butter",
+     "value": "die-butter"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Don Pollo",
+     "value": "don-pollo"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Emmentaler",
+     "value": "emmentaler"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Emmi",
+     "value": "emmi"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Evian",
+     "value": "evian"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Gruyère",
+     "value": "gruyere"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Haribo",
+     "value": "haribo"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Kids",
+     "value": "kids"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Longobardi",
+     "value": "longobardi"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Poggio del Farro",
+     "value": "poggio-del-farro"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Sloggi",
+     "value": "sloggi"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Smile",
+     "value": "smile"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Spécialité Suisse",
+     "value": "specialite-suisse"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Tefal",
+     "value": "tefal"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Thomy",
+     "value": "thomy"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Tommy Hilfiger",
+     "value": "tommy-hilfiger"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Twist",
+     "value": "twist"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Vacuvin",
+     "value": "vacuvin"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "You",
+     "value": "you"
+    }
+   ],
+   "type": "GROUP_MULTI"
+  },
+  {
+   "count": 1333,
+   "id": "category",
+   "label": "Kategorien",
+   "options": [
+    {
+     "count": 17,
+     "id": "category",
+     "label": "Früchte & Gemüse",
+     "value": "7494732"
+    },
+    {
+     "count": 50,
+     "id": "category",
+     "label": "Fleisch & Fisch",
+     "value": "7494730"
+    },
+    {
+     "count": 69,
+     "id": "category",
+     "label": "Milchprodukte, Eier & frische Fertiggerichte",
+     "value": "7494731"
+    },
+    {
+     "count": 28,
+     "id": "category",
+     "label": "Brot, Backwaren & Frühstück",
+     "value": "7494733"
+    },
+    {
+     "count": 79,
+     "id": "category",
+     "label": "Pasta, Würzmittel & Konserven",
+     "value": "7494735"
+    },
+    {
+     "count": 91,
+     "id": "category",
+     "label": "Snacks & Süssigkeiten",
+     "value": "7494736"
+    },
+    {
+     "count": 16,
+     "id": "category",
+     "label": "Tiefkühlprodukte",
+     "value": "7494738"
+    },
+    {
+     "count": 33,
+     "id": "category",
+     "label": "Getränke, Kaffee & Tee",
+     "value": "7494734"
+    },
+    {
+     "count": 68,
+     "id": "category",
+     "label": "Tierbedarf",
+     "value": "7494739"
+    },
+    {
+     "count": 99,
+     "id": "category",
+     "label": "Baby & Kind",
+     "value": "30009000"
+    },
+    {
+     "count": 364,
+     "id": "category",
+     "label": "Beauty & Gesundheit",
+     "value": "30009136"
+    },
+    {
+     "count": 75,
+     "id": "category",
+     "label": "Reinigung, Wäschepflege & Haushalt",
+     "value": "30009301"
+    },
+    {
+     "count": 241,
+     "id": "category",
+     "label": "Küche & Wohnbereich",
+     "value": "30009386"
+    },
+    {
+     "count": 1,
+     "id": "category",
+     "label": "Papeterie, Büro & Elektronikzubehör",
+     "value": "30009509"
+    },
+    {
+     "count": 11,
+     "id": "category",
+     "label": "Garten & Aussenbereich",
+     "value": "30009561"
+    },
+    {
+     "count": 31,
+     "id": "category",
+     "label": "Spiele, Hobbys & Partybedarf",
+     "value": "30009595"
+    },
+    {
+     "count": 60,
+     "id": "category",
+     "label": "Bekleidung und Accessoires",
+     "value": "30009644"
+    }
+   ],
+   "type": "GROUP_SINGLE"
+  }
+ ],
+ "items": [
+  {
+   "id": 100055998,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100031945,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494732",
+   "id": "2379752",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100150360,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100103859,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100048522,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100204274,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100152841,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100170127,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100042922,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100063570,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100054885,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100041490,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100047077,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100038448,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100093433,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100005914,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100205260,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100216609,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100041477,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494730",
+   "id": "2511538",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100197757,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100042294,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100014972,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100219124,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100042536,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100048604,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494730",
+   "id": "2537014",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100212120,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100165646,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100149222,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100027453,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494730",
+   "id": "2379161",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100133832,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100224293,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100224295,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100224291,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100229494,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100229493,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100211691,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2379179",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2378762",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100007768,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100220277,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2379583",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100049058,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100022175,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2475155",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100214581,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100000176,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2379004",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2537014",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2379110",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2378941",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100231113,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100228932,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2378750",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2378633",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494731",
+   "id": "2379151",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100005010,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100097390,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2450562",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2436959",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2525110",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100005574,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2374802",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2548869",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2548867",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494733",
+   "id": "2548866",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100228576,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494735",
+   "id": "2433343",
+   "type": "GROUP_P

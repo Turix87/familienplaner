@@ -1,0 +1,339 @@
+[
+ {
+  "brand": "Migros",
+  "breadcrumb": [
+   {
+    "id": "7494732",
+    "name": "Früchte & Gemüse",
+    "slugs": [
+     "fruchte-gemuse"
+    ]
+   },
+   {
+    "id": "7494756",
+    "name": "Früchte",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte"
+    ]
+   },
+   {
+    "id": "7494893",
+    "name": "Äpfel & Birnen",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte",
+     "apfel-birnen"
+    ]
+   },
+   {
+    "id": "7495374",
+    "name": "Birnen",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte",
+     "apfel-birnen",
+     "birnen"
+    ]
+   }
+  ],
+  "description": "Migros · Birnen · Kaiser Alexander",
+  "gtins": [
+   "2123059000000",
+   "351294",
+   "7617027541688"
+  ],
+  "imageTransparent": {
+   "cdn": "rokka",
+   "url": "https://image.migros.ch/d/{stack}/0fca925fa2f992015f3811d06e10f5e3e25b5a7b/migros-birnen-kaiser-alexander.png"
+  },
+  "images": [
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/0fca925fa2f992015f3811d06e10f5e3e25b5a7b/migros-birnen-kaiser-alexander.jpg"
+   }
+  ],
+  "isConsignmentProduct": false,
+  "isMgbCompatible": true,
+  "migrosId": "260506701000",
+  "name": "Birnen",
+  "offer": {
+   "badges": [
+    {
+     "description": "24%",
+     "enrichedDescription": "24%",
+     "rawDescription": "24%",
+     "type": "PERCENTAGE_PROMOTION"
+    }
+   ],
+   "channel": {
+    "offerType": "OFFLINE",
+    "region": "national"
+   },
+   "displayPrice": true,
+   "isNewOffer": false,
+   "isNotMorningDeliverable": false,
+   "isVariableWeight": false,
+   "maxOrderableQuantityV2": 96,
+   "price": {
+    "advertisedDisplayValue": "3.30",
+    "advertisedValue": 3.3,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "3.30",
+    "effectiveValue": 3.3,
+    "multiplier": 1
+   },
+   "priceInsteadOfLabel": "statt",
+   "promotionDateRange": {
+    "endDate": "2026-12-02",
+    "startDate": "2026-11-26"
+   },
+   "promotionPrice": {
+    "advertisedDisplayValue": "2.51",
+    "advertisedValue": 2.51,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "2.51",
+    "effectiveValue": 2.51,
+    "multiplier": 1
+   },
+   "quantity": "1 kg",
+   "type": "STANDARD"
+  },
+  "productAvailability": "INSTORE_ONLY",
+  "productRange": "STANDARD",
+  "productUrls": "https://www.migros.ch/de/product/260506701000",
+  "title": "Migros · Birnen · Kaiser Alexander",
+  "uid": 100055998,
+  "versioning": "Kaiser Alexander"
+ },
+ {
+  "brand": "Migros",
+  "breadcrumb": [
+   {
+    "id": "7494732",
+    "name": "Früchte & Gemüse",
+    "slugs": [
+     "fruchte-gemuse"
+    ]
+   },
+   {
+    "id": "7494756",
+    "name": "Früchte",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte"
+    ]
+   },
+   {
+    "id": "7494894",
+    "name": "Zitrusfrüchte",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte",
+     "zitrusfruchte"
+    ]
+   },
+   {
+    "id": "7495377",
+    "name": "Mandarinen & Clementinen",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte",
+     "zitrusfruchte",
+     "mandarinen-clementinen"
+    ]
+   }
+  ],
+  "description": "Migros · Clementinen",
+  "gtins": [
+   "3061436100839",
+   "3061436100785",
+   "3061436100693",
+   "7613269249214"
+  ],
+  "imageTransparent": {
+   "cdn": "rokka",
+   "url": "https://image.migros.ch/d/{stack}/f0b82c7eacf531c20488a152a89a48ab09e4d561/migros-clementinen.png"
+  },
+  "images": [
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/f0b82c7eacf531c20488a152a89a48ab09e4d561/migros-clementinen.jpg"
+   }
+  ],
+  "isConsignmentProduct": false,
+  "isMgbCompatible": true,
+  "migrosId": "263405502300",
+  "migrosOnlineId": "6749341",
+  "name": "Clementinen",
+  "offer": {
+   "badges": [
+    {
+     "description": "Hit",
+     "enrichedDescription": "Hit",
+     "rawDescription": "Hit",
+     "type": "HIT_PROMOTION"
+    }
+   ],
+   "channel": {
+    "offerType": "OFFLINE",
+    "region": "national"
+   },
+   "displayPrice": true,
+   "isNewOffer": false,
+   "isNotMorningDeliverable": false,
+   "isVariableWeight": false,
+   "maxOrderableQuantityV2": 96,
+   "price": {
+    "advertisedDisplayValue": "3.95",
+    "advertisedValue": 3.95,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "3.95",
+    "effectiveValue": 3.95,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.26
+    }
+   },
+   "priceInsteadOfLabel": "statt",
+   "promotionDateRange": {
+    "endDate": "2026-12-02",
+    "startDate": "2026-11-26"
+   },
+   "promotionPrice": {
+    "advertisedDisplayValue": "3.95",
+    "advertisedValue": 3.95,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "3.95",
+    "effectiveValue": 3.95,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.26
+    }
+   },
+   "quantity": "1.5kg",
+   "quantityPrice": "0.26/100g",
+   "type": "STANDARD"
+  },
+  "productAvailability": "ONLINE_AND_INSTORE",
+  "productRange": "STANDARD",
+  "productUrls": "https://www.migros.ch/de/product/263405502300",
+  "title": "Migros · Clementinen",
+  "uid": 100031945
+ },
+ {
+  "breadcrumb": [
+   {
+    "id": "7494732",
+    "name": "Früchte & Gemüse",
+    "slugs": [
+     "fruchte-gemuse"
+    ]
+   },
+   {
+    "id": "7494759",
+    "name": "Salat",
+    "slugs": [
+     "fruchte-gemuse",
+     "salat"
+    ]
+   },
+   {
+    "id": "7494914",
+    "name": "Abgepackte Salate",
+    "slugs": [
+     "fruchte-gemuse",
+     "salat",
+     "abgepackte-salate"
+    ]
+   }
+  ],
+  "description": "Wintersalat · Bio",
+  "gtins": [
+   "7623186595042",
+   "7623186295492"
+  ],
+  "imageTransparent": {
+   "cdn": "rokka",
+   "url": "https://image.migros.ch/d/{stack}/69d111c322314f2aee3a98569689822c88bae42e/bio-wintersalat.png"
+  },
+  "images": [
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/69d111c322314f2aee3a98569689822c88bae42e/bio-wintersalat.jpg"
+   }
+  ],
+  "isConsignmentProduct": false,
+  "isMgbCompatible": true,
+  "migrosId": "131114000000",
+  "name": "Wintersalat",
+  "offer": {
+   "badges": [
+    {
+     "description": "Hit",
+     "enrichedDescription": "Hit",
+     "rawDescription": "Hit",
+     "type": "HIT_PROMOTION"
+    }
+   ],
+   "channel": {
+    "offerType": "OFFLINE",
+    "region": "national"
+   },
+   "displayPrice": true,
+   "isNewOffer": false,
+   "isNotMorningDeliverable": false,
+   "isVariableWeight": false,
+   "maxOrderableQuantityV2": 96,
+   "pictos": [
+    {
+     "description": "Bio",
+     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/PRODUCT_BIO?v=1793295600",
+     "type": "BIO"
+    }
+   ],
+   "price": {
+    "advertisedDisplayValue": "3.95",
+    "advertisedValue": 3.95,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "3.95",
+    "effectiveValue": 3.95,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 1.98
+    }
+   },
+   "priceInsteadOfLabel": "statt",
+   "promotionDateRange": {
+    "endDate": "2026-12-02",
+    "startDate": "2026-11-26"
+   },
+   "promotionPrice": {
+    "advertisedDisplayValue": "3.95",
+    "advertisedValue": 3.95,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "3.95",
+    "effectiveValue": 3.95,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 1.98
+    }
+   },
+   "quantity": "200g",
+   "quantityPrice": "1.98/100g",
+   "type": "STANDARD"
+  },
+  "productAvailability": "INSTORE_ONLY",
+  "productRange": "STANDARD",
+  "productSpecificAttributes": [
+   "PRODUCT_BIO"
+  ],
+  "productUrls": "https://www.migros.ch/de/product/131114000000",
+  "title": "Wintersalat · Bio",
+  "uid": 100150360
+ }
+]
