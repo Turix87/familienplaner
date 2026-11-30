@@ -360,7 +360,7 @@ const AK=[
 const akFood=a=>!a.wine&&(a.s=='Migros'||a.r>=30);
 function hits(r){return AK.filter(a=>akFood(a)&&r.z.some(z=>a.k.some(k=>z.toLowerCase().includes(k))))}
 function wineHit(r){return r.w?AK.find(a=>a.wine&&a.k.some(k=>r.w.includes(k))):null}
-const tagH=a=>`<span class="tag ${a.s=='Migros'?'mig':'coop'}">${esc(a.p)} −${a.r}% ${a.s}</span>`;
+const tagH=a=>`<span class="tag ${a.s=='Migros'?'mig':'coop'}" title="${a.bis?'bis '+esc(a.bis):''}">${esc(a.p)} ${a.r?'−'+a.r+'%':esc(a.l||'Aktion')}${a.preis?' · '+Number(a.preis).toFixed(2):''} ${a.s}</span>`;
 let meals=load('meals2',null);
 if(!meals){const t=today(),plan=['polpette','minestrone','nuggets','chalet','bratwurst','carbonara','fondue'];
  meals={};plan.forEach((id,i)=>{meals[key(addD(t,i))]={Mittag:i%2?null:['🥪','Resten / Znüni'],Abend:[RID[id].e,RID[id].n,id]}});save('meals2',meals)}
@@ -479,7 +479,7 @@ function renderEss(){const t=today();
   return `<div class="md ${i==0?'today':''}"><h4>${i==0?'Heute':DAYL[d.getDay()]}<span>${d.getDate()}. ${MON[d.getMonth()]}</span></h4>${['Mittag','Abend'].map(s=>{const v=m[s],r=v&&v[2]&&RID[v[2]],h=r?hits(r):[];
    return v?`<button class="slot" data-k="${k}" data-s="${s}"><small>${s}</small><em>${v[0]}</em>${esc(v[1])}${h.length?`<span class="fire">🔥 ${h.length} Aktion${h.length>1?'en':''}</span>`:''}</button>`:`<button class="slot empty" data-k="${k}" data-s="${s}"><small>${s}</small>＋</button>`}).join('')}</div>`}).join('')}
 async function addIngr(r){const L=lists().Einkauf||[],have=new Set(L.filter(x=>!x.done).map(x=>x.t.split(' · ')[0].toLowerCase()));
- const todo=r.z.filter(z=>!have.has(z.toLowerCase())).map(z=>{const a=AK.find(a=>akFood(a)&&a.k.some(k=>z.toLowerCase().includes(k)));return z+(a?` · Aktion ${a.s} −${a.r}%`:'')});
+ const todo=r.z.filter(z=>!have.has(z.toLowerCase())).map(z=>{const a=AK.find(a=>akFood(a)&&a.k.some(k=>z.toLowerCase().includes(k)));return z+(a?` · Aktion ${a.s} ${a.r?'−'+a.r+'%':(a.l||'')}`:'')});
  for(const t of todo)await addItem('Einkauf',t);toast(todo.length+' Zutaten auf der Einkaufsliste')}
 function mealDlg(k,s,preId){const cur=(meals[k]||{})[s];let sel=preId||(cur&&cur[2])||null;let day=k,slot=s;
  const days=[...Array(7)].map((_,i)=>addD(today(),i));

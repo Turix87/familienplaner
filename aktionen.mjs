@@ -4,11 +4,29 @@ import pkg from "migros-api-wrapper";
 const { MigrosAPI } = pkg;
 import { writeFileSync } from "fs";
 
-// Stichworte aus euren Rezepten -> passende Migros-Produkte erkennen
-const KW = ["hackfleisch","hähnchen","poulet","kartoffel","gruyère","gruyere","emmentaler","rahm","rüebli","karotte","basmati",
-  "bratwurst","wienerli","nuggets","pommes","spaghetti","guanciale","speck","parmigiano","parmesan","pecorino","risotto",
-  "linsen","tomaten","passata","zucchetti","zucchini","lauch","spinat","milch","eier","butter","blätterteig","rösti",
-  "lamm","truten","pute","crème fraîche","sellerie","hörnli","toastbrot","mozzarella"];
+// Regeln: Migros-Produktname -> Stichwort, wie es in euren Rezept-Zutaten vorkommt
+const RULES = [
+  [/hackfleisch/, ["hackfleisch"]],
+  [/(poulet|hähnchen)\s?(brust|schenkel|geschnetzeltes|filet|minifilet|steak)/, ["hähnchen", "pute"]],
+  [/nuggets/, ["nuggets"]],
+  [/kartoffel(?!.*(chips|stock|salat|gratin))/, ["kartoffel"]],
+  [/gruy[eè]re/, ["gruyère"]], [/emmentaler/, ["emmentaler"]],
+  [/(voll|halb)rahm|^(?!.*kaffee).*\brahm\b/, ["rahm"]],
+  [/rüebli|karotte/, ["rüebli"]], [/basmati/, ["basmati"]],
+  [/bratwurst/, ["bratwurst"]], [/wienerli|wienerli/, ["wienerli"]],
+  [/pommes frites|frites/, ["pommes"]], [/spaghetti/, ["spaghetti"]],
+  [/speck|guanciale|pancetta/, ["speck", "guanciale"]],
+  [/parmigiano|parmesan|grana padano/, ["parmigiano", "parmesan"]], [/pecorino/, ["pecorino"]],
+  [/risotto/, ["risotto"]], [/linsen/, ["linsen"]], [/passata/, ["passata"]],
+  [/tomaten.*(gehackt|pelati|dose|stück)|pelati/, ["tomaten dose"]],
+  [/zucchetti|zucchini/, ["zucchetti"]], [/\blauch/, ["lauch"]], [/spinat/, ["spinat"]],
+  [/\bmilch\b|vollmilch|milch .*(uht|past)/, ["milch"]], [/\beier\b|freilandeier/, ["eier"]],
+  [/^(?!.*(zopf|gipfeli|guetzli|kekse)).*\bbutter\b/, ["butter"]], [/blätterteig/, ["blätterteig"]],
+  [/rösti(?!.*chips)/, ["rösti"]], [/lamm/, ["lamm"]], [/truten|puten/, ["pute"]],
+  [/hörnli/, ["hörnli"]], [/toastbrot/, ["toastbrot"]], [/crème fraîche|creme fraiche/, ["crème fraîche"]],
+  [/mozzarella/, ["mozzarella"]], [/sellerie/, ["sellerie"]], [/kirsch\b/, ["kirsch"]],
+];
+const SKIP = /drink|glace|schokolade|chips|snack|cordon|crispy|paniert|knusper|riegel|joghurt|kaffeerahm|sauce|dip|tiefkühl-?pizza/;
 
 const H = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -45,13 +63,19 @@ for (let i = 0; i < ids.length; i += 40) {
   const list = Array.isArray(cards) ? cards : (cards.productCards || cards.items || Object.values(cards).find(Array.isArray) || []);
   if (!sample.length) sample = list.slice(0, 3);
   for (const c of list) {
-    const name = [c.brand || c.brandLine, c.name || c.title].filter(Boolean).join(" ").trim();
+    const name = [c.brand, c.name, c.versioning].filter(Boolean).join(" ").trim();
     if (!name || seen.has(name)) continue;
     const low = name.toLowerCase();
-    const k = KW.filter(w => low.includes(w));
+    if (SKIP.test(low)) continue;
+    const k = [...new Set(RULES.filter(([re]) => re.test(low)).flatMap(([, w]) => w))];
     if (!k.length) continue;
     seen.add(name);
-    items.push({ s: "Migros", p: name, r: pct(c) || 20, k });
+    const o = c.offer || {}, badge = (o.badges || [])[0] || {};
+    let r = badge.type === "PERCENTAGE_PROMOTION" ? parseInt(badge.description) : 0;
+    const was = o.price && o.price.effectiveValue, now = o.promotionPrice && o.promotionPrice.effectiveValue;
+    if (!r && was && now && now < was) r = Math.round((1 - now / was) * 100);
+    const l = badge.type !== "PERCENTAGE_PROMOTION" && badge.description ? badge.description : "";
+    items.push({ s: "Migros", p: name, r: r || 0, l, preis: now || was || null, menge: o.quantity || "", bis: (o.promotionDateRange || {}).endDate || "", k });
   }
   await sleep(400);
 }
