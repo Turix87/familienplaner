@@ -50,6 +50,22 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .btn{height:44px;min-width:44px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.pri{background:var(--fam);border-color:var(--fam);color:#fff}
 /* Kalender */
+.kalrow{flex:1;display:flex;gap:12px;min-height:0}
+.ov{flex:0 0 236px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ovs{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;min-height:0;flex:1}
+.ovs h4{margin:0 0 2px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.ovs h4 button{font-size:16px;width:36px;height:36px;border-radius:10px}
+.ovs .sub{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.dep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 2px;border-top:1px solid var(--line)}
+.dep .ln{min-width:38px;text-align:center;font-size:13px;font-weight:900;border-radius:7px;padding:3px 6px;color:#fff;background:#e5484d}
+.dep .ln.S,.dep .ln.R,.dep .ln.IR,.dep .ln.RE,.dep .ln.IC{background:#2b6cb0}.dep .ln.T{background:#0b7a5c}
+.dep .to{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dep .to small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+.dep .m{font-size:17px;font-weight:900;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dep .m small{display:block;font-size:11px;font-weight:800;color:#e5484d}
+.dep.go .m{color:#e5484d}
+.ovs .empty{color:var(--mute);font-size:13px;font-weight:700;padding:8px 2px}
+@media(max-width:820px){.ov{display:none}}
 .cal{flex:1;background:var(--card);border-radius:22px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .dh{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr));border-bottom:1px solid var(--line)}
 .dh div{padding:10px 12px;font-weight:800;font-size:15px}
@@ -154,7 +170,9 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .ad:empty{display:none}
 .ad div{padding:4px;display:flex;flex-wrap:wrap;gap:4px;min-height:0}
 .ad button{font-size:13px;font-weight:800;border-radius:8px;padding:3px 8px;border-left:4px solid;text-align:left}
-.slide{background-size:cover;background-position:center}
+.slide{background-size:cover;background-position:center;overflow:hidden;background-color:#000}
+.slide .bgb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.55);transform:scale(1.1)}
+.slide .fg{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22242a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:40;display:none}
 .toast.on{display:block}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}.pop{animation:none}}
@@ -174,7 +192,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
   </header>
   <section class="view" id="v-kal">
    <div class="bar"><button class="btn" id="prev" aria-label="Zurück">‹</button><button class="btn" id="tday">Heute</button><button class="btn" id="next" aria-label="Weiter">›</button><h2 id="range"></h2><span class="sp"></span><span class="demo" id="demoTag">Testdaten</span><button class="btn pri" id="addEv">＋ Termin</button></div>
-   <div class="cal"><div class="dh" id="dh"></div><div class="ad" id="ad"></div><div class="grid" id="grid"></div></div>
+   <div class="kalrow"><aside class="ov" id="ov"></aside><div class="cal"><div class="dh" id="dh"></div><div class="ad" id="ad"></div><div class="grid" id="grid"></div></div></div>
   </section>
   <section class="view" id="v-rou">
    <div class="bar"><h2>Routinen heute</h2><span class="sp"></span><button class="btn" id="rEdit">✏️ Bearbeiten</button></div>
@@ -516,8 +534,8 @@ async function loadPhotos(){if(!account)return;if(photos&&Date.now()-photosAt<36
   photos=v.filter(x=>(x.image||(x.file&&/^image/.test(x.file.mimeType)))&&x.thumbnails&&x.thumbnails[0]).map(x=>x.thumbnails[0].large.url).sort(()=>Math.random()-.5);photosAt=Date.now()}
  catch(e){photos=[];console.warn(e)}}
 function nextSlide(){const L=[$('sl0'),$('sl1')],nx=L[1-layer];
- const show=bg=>{nx.style.backgroundImage='';nx.style.background=bg;nx.style.backgroundSize='cover';nx.style.backgroundPosition='center';nx.classList.add('on');L[layer].classList.remove('on');layer=1-layer};
- if(photos&&photos.length){const u=photos[si++%photos.length],im=new Image();im.onload=()=>show(`url("${u}")`);im.onerror=()=>{photosAt=0};im.src=u}
+ const show=(bg,photo)=>{nx.innerHTML=photo?`<div class="bgb" style='background-image:${bg}'></div><div class="fg" style='background-image:${bg}'></div>`:'';nx.style.background=photo?'#000':bg;nx.classList.add('on');L[layer].classList.remove('on');layer=1-layer};
+ if(photos&&photos.length){const u=photos[si++%photos.length],im=new Image();im.onload=()=>show(`url("${u.replace(/"/g,'%22')}")`,1);im.onerror=()=>{photosAt=0};im.src=u}
  else show(GR[si++%GR.length])}
 async function openSaver(){$('saver').classList.add('on');await loadPhotos();
  $('svtag').textContent=photos&&photos.length?photos.length+' Fotos · OneDrive/'+cfg.photos:account?'Keine Fotos im Ordner „'+cfg.photos+'“':'Diashow';
@@ -537,9 +555,34 @@ setInterval(loadWx,30*60000);
 async function loadAk(){try{const r=await fetch('aktionen.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
  if(j.items&&j.items.length){AK.length=0;j.items.forEach(x=>AK.push(x));$('akTag').textContent='Aktionen Stand '+(j.stand||'');if(view=='ess')renderEss()}}catch(e){}}
 
+/* ÖV-Abfahrten (transport.opendata.ch, ohne Schlüssel) */
+let ovCfg=load('ov',[{n:'Bassersdorf, Dietlikonerstr.',walk:1,ic:'🚌'},{n:'Bassersdorf',walk:10,ic:'🚆'}]),ovData={};if(!ovCfg[0].n)ovCfg[0].n='Bassersdorf, Dietlikonerstr.';
+async function loadOv(){for(const st of ovCfg){if(!st.n)continue;
+ try{const r=await fetch('https://transport.opendata.ch/v1/stationboard?limit=15&station='+encodeURIComponent(st.n));const j=await r.json();
+  ovData[st.n]={name:(j.station&&j.station.name)||st.n,list:(j.stationboard||[]).map(x=>{const pr=x.stop.prognosis&&x.stop.prognosis.departure;
+   return{ln:(x.category||'')+(x.number&&!String(x.number).startsWith(x.category)?x.number:'')||x.name,cat:x.category||'',to:x.to,pl:x.stop.platform||'',t:Date.parse(pr||x.stop.departure),plan:Date.parse(x.stop.departure),delay:x.stop.delay||0}})}}
+ catch(e){ovData[st.n]={err:1}}}
+ renderOv()}
+function renderOv(){const now=Date.now();
+ $('ov').innerHTML=ovCfg.map((st,i)=>{const d=ovData[st.n];let body;
+  if(!st.n)body='<div class="empty">Haltestelle noch nicht eingetragen – tippe auf ⚙️</div>';
+  else if(!d)body='<div class="empty">Lade Abfahrten…</div>';
+  else if(d.err)body='<div class="empty">Fahrplan gerade nicht erreichbar</div>';
+  else{const L=d.list.map(x=>({...x,min:Math.round((x.t-now)/60000)})).filter(x=>x.min>=st.walk).slice(0,6);
+   body=L.length?L.map(x=>{const go=x.min-st.walk<=2;const tm=new Date(x.plan);
+    return `<div class="dep ${go?'go':''}"><span class="ln ${esc(x.cat)}">${esc(x.ln)}</span><span class="to">${esc(x.to)}<small>${hm(tm.getHours()+tm.getMinutes()/60)}${x.pl?' · Gl. '+esc(x.pl):''}</small></span><span class="m">${x.min<60?x.min+"'":hm(new Date(x.t).getHours()+new Date(x.t).getMinutes()/60)}${go?'<small>jetzt los!</small>':x.delay?`<small>+${x.delay}</small>`:''}</span></div>`}).join(''):'<div class="empty">Keine Abfahrten in nächster Zeit</div>'}
+  return `<section class="ovs"><h4><span>${st.ic} ${esc(d&&d.name||st.n||'Haltestelle')}</span><button data-i="${i}" aria-label="Haltestelle einstellen">⚙️</button></h4><div class="sub">${st.walk} Min zu Fuss · erreichbare Abfahrten</div>${body}</section>`}).join('')}
+$('ov').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,st=ovCfg[i];
+ $('form').innerHTML=`<h3>${st.ic} Haltestelle</h3><label>Name der Haltestelle (wie im SBB-Fahrplan)<input id="o_n" value="${esc(st.n)}" placeholder="z. B. Bassersdorf, Bahnhof" autocomplete="off"></label>
+ <label>Fussweg in Minuten<input id="o_w" type="number" min="0" max="60" value="${st.walk}"></label>
+ <div class="row"><button type="button" class="btn" id="o_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
+ $('dlg').classList.add('on');$('o_x').onclick=closeDlg;
+ $('form').onsubmit=ev=>{ev.preventDefault();ovCfg[i]={...st,n:$('o_n').value.trim(),walk:Math.max(0,+$('o_w').value||0)};save('ov',ovCfg);closeDlg();renderOv();loadOv()}});
+setInterval(loadOv,60000);setInterval(renderOv,20000);
+
 function render(){if(view=='kal')renderCal();if(view=='rou')renderRou();if(view=='ess')renderEss();if(view=='lis')renderLis()}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
-renderNav();renderWho();tick();requestAnimationFrame(render);resetIdle();loadWx();loadAk();
+renderNav();renderWho();tick();requestAnimationFrame(render);resetIdle();loadWx();loadAk();loadOv();
 initAuth().then(async()=>{renderConn();if(account){await loadCal(true);await loadLists();render()}});
 }
 </script>
