@@ -533,18 +533,21 @@ setInterval(()=>{if(account&&!$('dlg').classList.contains('on')){loadCal(true);l
 /* Bildschirmschoner: Fotos aus OneDrive (verkleinerte Vorschaubilder), sonst Farbflächen */
 const GR=['linear-gradient(135deg,#f6a35c,#e8606a 55%,#7b4bb7)','linear-gradient(160deg,#2e9fd8,#1f9d63 70%,#cde77f)','linear-gradient(120deg,#9b5de5,#f15bb5 60%,#fee440)','linear-gradient(200deg,#0f2b4a,#3b82f6 60%,#a5d8ff)'];
 let photos=null,photosAt=0,si=0,layer=0,sT=null,idle=null;const IDLE=90000;
-async function loadPhotos(){if(!account)return;if(photos&&Date.now()-photosAt<3600e3)return;
+let photoErr='';
+async function loadPhotos(){if(!account)return;if(photos&&photos.length&&Date.now()-photosAt<25*60e3)return;
  try{const v=await graphAll(`/me/drive/root:/${encodeURIComponent(cfg.photos)}:/children?$expand=thumbnails&$top=200`);
-  photos=v.filter(x=>(x.image||(x.file&&/^image/.test(x.file.mimeType)))&&x.thumbnails&&x.thumbnails[0]).map(x=>x.thumbnails[0].large.url).sort(()=>Math.random()-.5);photosAt=Date.now()}
- catch(e){photos=[];console.warn(e)}}
-function nextSlide(){const L=[$('sl0'),$('sl1')],nx=L[1-layer];
+  photos=v.filter(x=>(x.image||(x.file&&/^image/.test(x.file.mimeType)))&&x.thumbnails&&x.thumbnails[0]).map(x=>x.thumbnails[0].large.url).sort(()=>Math.random()-.5);photosAt=Date.now();photoErr=''}
+ catch(e){photoErr=e.message;console.warn(e)}
+ setTag()}
+function setTag(){$('svtag').textContent=photos&&photos.length?photos.length+' Fotos · OneDrive/'+cfg.photos+(photoErr?' · '+photoErr:''):!account?'Nicht angemeldet – nur Farbflächen':photoErr?'Fotos: '+photoErr:'Keine Fotos im Ordner „'+cfg.photos+'“'}
+async function nextSlide(retry){if(photos&&photos.length&&Date.now()-photosAt>25*60e3)await loadPhotos();const L=[$('sl0'),$('sl1')],nx=L[1-layer];
  const show=(bg,photo)=>{nx.textContent='';nx.style.background=photo?'#000':bg;
   if(photo){for(const c of ['bgb','fg']){const d=document.createElement('div');d.className=c;d.style.backgroundImage='url("'+photo.replace(/"/g,'%22')+'")';nx.appendChild(d)}}
   nx.classList.add('on');L[layer].classList.remove('on');layer=1-layer};
- if(photos&&photos.length){const u=photos[si++%photos.length],im=new Image();im.onload=()=>show('',u);im.onerror=()=>{photosAt=0;show(GR[si%GR.length])};im.src=u}
+ if(photos&&photos.length){const u=photos[si++%photos.length],im=new Image();im.onload=()=>show('',u);im.onerror=async()=>{if(retry){photoErr='Bild lädt nicht';setTag();show(GR[si%GR.length]);return}photosAt=0;await loadPhotos();nextSlide(1)};im.src=u}
  else show(GR[si++%GR.length])}
 async function openSaver(){$('saver').classList.add('on');await loadPhotos();
- $('svtag').textContent=photos&&photos.length?photos.length+' Fotos · OneDrive/'+cfg.photos:account?'Keine Fotos im Ordner „'+cfg.photos+'“':'Diashow';
+ setTag();
  nextSlide();clearInterval(sT);sT=setInterval(nextSlide,10000)}
 function closeSaver(){$('saver').classList.remove('on');clearInterval(sT)}
 $('saver').addEventListener('click',()=>{closeSaver();resetIdle()});
