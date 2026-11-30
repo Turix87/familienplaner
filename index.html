@@ -240,7 +240,7 @@ let filter=load('filter','alle'),view=load('view','kal'),start=0;
 
 /* ===== Microsoft-Anbindung ===== */
 const CLIENT_ID='d39a3569-e15c-4268-8cce-8edd07095919';
-const SCOPES=['User.Read','Calendars.ReadWrite','Calendars.ReadWrite.Shared','Tasks.ReadWrite','Files.Read'];
+const SCOPES=['User.Read','Calendars.ReadWrite','Tasks.ReadWrite','Files.Read'];
 const TZ='Europe/Zurich';
 let cfg=Object.assign({calId:'',listE:'',listP:'',photos:'Bilderrahmen',mainUser:'',calUser:''},load('cfg',{}));
 let pca=null,account=null,calAcc=null;
@@ -256,18 +256,21 @@ async function initAuth(){
 function login(){if(!pca){toast('Anmeldung nur auf turix87.github.io möglich');return}pca.loginRedirect({scopes:SCOPES,prompt:'select_account',domainHint:'consumers'})}
 function loginCal(){pca.loginRedirect({scopes:SCOPES,prompt:'select_account',loginHint:'jesa.ferrara@outlook.com',domainHint:'consumers',state:'cal'})}
 function logout(){cfg.calUser='';cfg.mainUser='';cfg.calId='';save('cfg',cfg);if(pca&&account)pca.logoutRedirect({account})}
+let needLogin=new Set();
+const reauth=acc=>pca.acquireTokenRedirect({scopes:SCOPES,account:acc,loginHint:acc.username,domainHint:'consumers',state:acc!==account?'cal':''});
 async function token(acc=account){
- try{return (await pca.acquireTokenSilent({scopes:SCOPES,account:acc})).accessToken}
- catch(e){/* iPad blockiert stille Erneuerung: einmal kurz zu Microsoft und zurück (ohne Passwort) */
-  const last=+load('reauth',0);if(Date.now()-last>10*60000&&!$('dlg').classList.contains('on')){save('reauth',Date.now());pca.acquireTokenRedirect({scopes:SCOPES,account:acc,domainHint:'consumers',state:acc!==account?'cal':''})}
+ try{const r=(await pca.acquireTokenSilent({scopes:SCOPES,account:acc})).accessToken;if(needLogin.delete(acc.username))renderConn();return r}
+ catch(e){/* iPad/Browser blockiert stille Erneuerung: kurz zu Microsoft und zurück (meist ohne Passwort) – pro Konto */
+  if(!needLogin.has(acc.username)){needLogin.add(acc.username);renderConn()}
+  const k='reauth_'+acc.username,last=+load(k,0);if(Date.now()-last>10*60000&&!$('dlg').classList.contains('on')){save(k,Date.now());reauth(acc)}
   throw e}}
 async function graph(path,opt={},acc){const t=await token(acc||account);
  const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{...opt,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:`outlook.timezone="${TZ}"`}});
  if(r.status==204)return null;if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&(j.error.code+': '+j.error.message))||''}catch(x){}throw new Error(r.status+' '+m)}return r.json()}
 async function graphAll(path,acc){let out=[],u=path;while(u){const j=await graph(u,{},acc);out=out.concat(j.value||[]);u=j['@odata.nextLink']}return out}
-function renderConn(){const c=$('conn');if(account){c.className='conn ok';c.innerHTML='<i></i>'+esc((account.name||account.username||'').split(' ')[0])}else{c.className='conn';c.textContent='Anmelden'}
+function renderConn(){const c=$('conn');if(account&&needLogin.size){c.className='conn';c.textContent='⚠️ Neu anmelden'}else if(account){c.className='conn ok';c.innerHTML='<i></i>'+esc((account.name||account.username||'').split(' ')[0])}else{c.className='conn';c.textContent='Anmelden'}
  $('demoTag').style.display=account?'none':''}
-$('conn').onclick=()=>account?settingsDlg():login();
+$('conn').onclick=()=>{if(account&&needLogin.size){const u=[...needLogin][0];reauth(u==account.username?account:calAcc)}else account?settingsDlg():login()};
 
 /* Kalender-Daten aus Outlook */
 const PN={papa:'Papa',mama:'Mama',kind:'Kind'},PL={p:'papa',m:'mama',k:'kind'};
