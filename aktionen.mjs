@@ -20,13 +20,13 @@ const RULES = [
   [/risotto/, ["risotto"]], [/linsen/, ["linsen"]], [/passata/, ["passata"]],
   [/tomaten.*(gehackt|pelati|dose|stück)|pelati/, ["tomaten dose"]],
   [/zucchetti|zucchini/, ["zucchetti"]], [/\blauch/, ["lauch"]], [/spinat/, ["spinat"]],
-  [/\bmilch\b|vollmilch|milch .*(uht|past)/, ["milch"]], [/\beier\b|freilandeier/, ["eier"]],
+  [/^(?!.*(schoko|kugel|riegel)).*(\bmilch\b|vollmilch)/, ["milch"]], [/\beier\b|freilandeier/, ["eier"]],
   [/^(?!.*(zopf|gipfeli|guetzli|kekse)).*\bbutter\b/, ["butter"]], [/blätterteig/, ["blätterteig"]],
   [/rösti(?!.*chips)/, ["rösti"]], [/lamm/, ["lamm"]], [/truten|puten/, ["pute"]],
   [/hörnli/, ["hörnli"]], [/toastbrot/, ["toastbrot"]], [/crème fraîche|creme fraiche/, ["crème fraîche"]],
   [/mozzarella/, ["mozzarella"]], [/sellerie/, ["sellerie"]], [/kirsch\b/, ["kirsch"]],
 ];
-const SKIP = /drink|glace|schokolade|chips|snack|cordon|crispy|paniert|knusper|riegel|joghurt|kaffeerahm|sauce|dip|tiefkühl-?pizza/;
+const SKIP = /lindt|kugeln|pralin|schoggi|truffes|drink|glace|schokolade|chips|snack|cordon|crispy|paniert|knusper|riegel|joghurt|kaffeerahm|sauce|dip|tiefkühl-?pizza/;
 
 const H = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
