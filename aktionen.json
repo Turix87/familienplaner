@@ -4,32 +4,24 @@
  "items": [
   {
    "s": "Migros",
-   "p": "Migros Cherrytomaten",
-   "r": 36,
-   "k": [
-    "tomaten"
-   ]
-  },
-  {
-   "s": "Migros",
    "p": "Spécialité Suisse Kalbsbratwurst",
    "r": 23,
+   "l": "",
+   "preis": 5.5,
+   "menge": "2 x 260g",
+   "bis": "2026-12-02",
    "k": [
     "bratwurst"
    ]
   },
   {
    "s": "Migros",
-   "p": "Migros Poulet Cordon Bleu",
-   "r": 20,
-   "k": [
-    "poulet"
-   ]
-  },
-  {
-   "s": "Migros",
    "p": "Migros Lamm Racks",
    "r": 20,
+   "l": "",
+   "preis": 4.35,
+   "menge": "100 g",
+   "bis": "2026-12-02",
    "k": [
     "lamm"
    ]
@@ -38,22 +30,23 @@
    "s": "Migros",
    "p": "Optigal Poulet Geschnetzeltes",
    "r": 32,
+   "l": "",
+   "preis": 2.25,
+   "menge": "100 g",
+   "bis": "2026-12-02",
    "k": [
-    "poulet"
+    "hähnchen",
+    "pute"
    ]
   },
   {
    "s": "Migros",
-   "p": "Emmi Good day Milch Drink",
+   "p": "Emmentaler Hartkäse surchoix",
    "r": 20,
-   "k": [
-    "milch"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Emmentaler Hartkäse",
-   "r": 20,
+   "l": "",
+   "preis": 1.35,
+   "menge": "250 g",
+   "bis": "2026-12-02",
    "k": [
     "emmentaler"
    ]
@@ -61,41 +54,61 @@
   {
    "s": "Migros",
    "p": "Die Butter Butter",
-   "r": 20,
+   "r": 8,
+   "l": "1.30",
+   "preis": 14.5,
+   "menge": "4 x 250g",
+   "bis": "2026-12-02",
    "k": [
     "butter"
    ]
   },
   {
    "s": "Migros",
-   "p": "Gruyère Hartkäse",
+   "p": "Gruyère Hartkäse rezent",
    "r": 20,
+   "l": "",
+   "preis": 2.35,
+   "menge": "100 g",
+   "bis": "2026-12-02",
    "k": [
     "gruyère"
    ]
   },
   {
    "s": "Migros",
-   "p": "Valflora Kaffeerahm",
-   "r": 15,
-   "k": [
-    "rahm"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Longobardi Passata",
+   "p": "Longobardi Passata di pomodoro",
    "r": 30,
+   "l": "",
+   "preis": 7,
+   "menge": "4x700g",
+   "bis": "2026-12-02",
    "k": [
     "passata"
    ]
   },
   {
    "s": "Migros",
-   "p": "Don Pollo Poulet Crispy",
-   "r": 40,
+   "p": "Lindt Kugeln Milch",
+   "r": 39,
+   "l": "",
+   "preis": 25.95,
+   "menge": "800g",
+   "bis": "2026-12-02",
    "k": [
-    "poulet"
+    "milch"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Migros Fondue Chinoise Truten",
+   "r": 35,
+   "l": "",
+   "preis": 9,
+   "menge": "400g",
+   "bis": "2026-12-02",
+   "k": [
+    "pute"
    ]
   }
  ]
