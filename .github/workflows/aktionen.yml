@@ -1,7 +1,7 @@
 name: Migros-Aktionen holen
 on:
   schedule:
-    - cron: "0 4 * * 2"   # jeden Dienstag ca. 05:00/06:00 Schweizer Zeit
+    - cron: "0 4 * * 2,4" # Dienstag (Migros) und Donnerstag (Denner/Coop-Wein), ca. 05:00 Schweizer Zeit
   workflow_dispatch:       # Knopf "Run workflow" zum Testen
 permissions:
   contents: write
@@ -15,11 +15,14 @@ jobs:
           node-version: 20
       - run: npm install --no-save migros-api-wrapper@1.1.37
       - run: node aktionen.mjs
+        continue-on-error: true
+      - run: node wein.mjs
+        continue-on-error: true
       - name: Ergebnis speichern
         if: always()
         run: |
           git config user.name "aktionen-bot"
           git config user.email "aktionen-bot@users.noreply.github.com"
-          git add aktionen.json debug-*.json 2>/dev/null || true
+          for f in aktionen.json wein.json debug-*.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Migros-Aktionen aktualisiert"
           git push
