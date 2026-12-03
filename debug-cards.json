@@ -1,6 +1,5 @@
 [
  {
-  "brand": "Migros",
   "breadcrumb": [
    {
     "id": "7494732",
@@ -18,51 +17,53 @@
     ]
    },
    {
-    "id": "7494893",
-    "name": "Äpfel & Birnen",
+    "id": "7494894",
+    "name": "Zitrusfrüchte",
     "slugs": [
      "fruchte-gemuse",
      "fruchte",
-     "apfel-birnen"
+     "zitrusfruchte"
     ]
    },
    {
-    "id": "7495374",
-    "name": "Birnen",
+    "id": "7495375",
+    "name": "Zitronen & Limetten",
     "slugs": [
      "fruchte-gemuse",
      "fruchte",
-     "apfel-birnen",
-     "birnen"
+     "zitrusfruchte",
+     "zitronen-limetten"
     ]
    }
   ],
-  "description": "Migros · Birnen · Kaiser Alexander",
+  "description": "Zitronen · Bio",
   "gtins": [
-   "2123059000000",
-   "351294",
-   "7617027541688"
+   "7613269229582"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/0fca925fa2f992015f3811d06e10f5e3e25b5a7b/migros-birnen-kaiser-alexander.png"
+   "url": "https://image.migros.ch/d/{stack}/87c1beeb325b8d80f786a791ff23e03a728d9886/bio-zitronen.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/0fca925fa2f992015f3811d06e10f5e3e25b5a7b/migros-birnen-kaiser-alexander.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/87c1beeb325b8d80f786a791ff23e03a728d9886/bio-zitronen.jpg"
+   },
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/2ba774d44526cc2ee0a03c33f2e501514622f547.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "260506701000",
-  "name": "Birnen",
+  "migrosId": "263580308800",
+  "name": "Zitronen",
   "offer": {
    "badges": [
     {
-     "description": "24%",
-     "enrichedDescription": "24%",
-     "rawDescription": "24%",
+     "description": "20%",
+     "enrichedDescription": "20%",
+     "rawDescription": "20%",
      "type": "PERCENTAGE_PROMOTION"
     }
    ],
@@ -75,36 +76,182 @@
    "isNotMorningDeliverable": false,
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
+   "pictos": [
+    {
+     "description": "Bio",
+     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/PRODUCT_BIO?v=1793295600",
+     "type": "BIO"
+    }
+   ],
    "price": {
-    "advertisedDisplayValue": "3.30",
-    "advertisedValue": 3.3,
+    "advertisedDisplayValue": "3.70",
+    "advertisedValue": 3.7,
     "displayUnitPrice": false,
-    "effectiveDisplayValue": "3.30",
-    "effectiveValue": 3.3,
-    "multiplier": 1
+    "effectiveDisplayValue": "3.70",
+    "effectiveValue": 3.7,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.38
+    }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-02",
-    "startDate": "2026-11-26"
+    "endDate": "2026-12-09",
+    "startDate": "2026-12-03"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "2.51",
-    "advertisedValue": 2.51,
-    "displayUnitPrice": false,
-    "effectiveDisplayValue": "2.51",
-    "effectiveValue": 2.51,
-    "multiplier": 1
+    "advertisedDisplayValue": "2.95",
+    "advertisedValue": 2.95,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "2.95",
+    "effectiveValue": 2.95,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.3
+    }
    },
-   "quantity": "1 kg",
+   "quantity": "1kg",
+   "quantityPrice": "0.30/100g",
    "type": "STANDARD"
   },
   "productAvailability": "INSTORE_ONLY",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/260506701000",
-  "title": "Migros · Birnen · Kaiser Alexander",
-  "uid": 100055998,
-  "versioning": "Kaiser Alexander"
+  "productSpecificAttributes": [
+   "PRODUCT_BIO"
+  ],
+  "productUrls": "https://www.migros.ch/de/product/263580308800",
+  "title": "Zitronen · Bio",
+  "uid": 100231391
+ },
+ {
+  "brand": "Migros",
+  "breadcrumb": [
+   {
+    "id": "7494732",
+    "name": "Früchte & Gemüse",
+    "slugs": [
+     "fruchte-gemuse"
+    ]
+   },
+   {
+    "id": "7494757",
+    "name": "Gemüse",
+    "slugs": [
+     "fruchte-gemuse",
+     "gemuse"
+    ]
+   },
+   {
+    "id": "7494905",
+    "name": "Blumenkohl, Broccoli & Kohl",
+    "slugs": [
+     "fruchte-gemuse",
+     "gemuse",
+     "blumenkohl-broccoli-kohl"
+    ]
+   }
+  ],
+  "description": "Migros · Rosenkohl",
+  "gtins": [
+   "7610632962152",
+   "7623186070181"
+  ],
+  "imageTransparent": {
+   "cdn": "rokka",
+   "url": "https://image.migros.ch/d/{stack}/cb392c429505719e22866fcfff902d2341866051/migros-rosenkohl.png"
+  },
+  "images": [
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/cb392c429505719e22866fcfff902d2341866051/migros-rosenkohl.jpg"
+   },
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/b4bede5d68b94d132f2f6e58bd2ec57bc97257d9.jpg"
+   },
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/15a667cdfc3b8e302fcaffbbd235d52927b264fb.jpg"
+   },
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/5ac5d3425c9a2de5ad9f4a1a4ffbdaee99ac7b25.jpg"
+   },
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/5011b50466966f0e337c9698c1dc139f80b4b8ca.jpg"
+   }
+  ],
+  "isConsignmentProduct": false,
+  "isMgbCompatible": true,
+  "migrosId": "276500508300",
+  "migrosOnlineId": "6656128",
+  "name": "Rosenkohl",
+  "offer": {
+   "badges": [
+    {
+     "description": "20%",
+     "enrichedDescription": "20%",
+     "rawDescription": "20%",
+     "type": "PERCENTAGE_PROMOTION"
+    }
+   ],
+   "channel": {
+    "offerType": "OFFLINE",
+    "region": "national"
+   },
+   "displayPrice": true,
+   "isNewOffer": false,
+   "isNotMorningDeliverable": false,
+   "isVariableWeight": false,
+   "maxOrderableQuantityV2": 96,
+   "pictos": [
+    {
+     "description": "Schweiz",
+     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/CH?v=1793295392",
+     "type": "REGION"
+    }
+   ],
+   "price": {
+    "advertisedDisplayValue": "3.50",
+    "advertisedValue": 3.5,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "3.50",
+    "effectiveValue": 3.5,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.7
+    }
+   },
+   "priceInsteadOfLabel": "statt",
+   "promotionDateRange": {
+    "endDate": "2026-12-09",
+    "startDate": "2026-12-03"
+   },
+   "promotionPrice": {
+    "advertisedDisplayValue": "2.80",
+    "advertisedValue": 2.8,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "2.80",
+    "effectiveValue": 2.8,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.56
+    }
+   },
+   "quantity": "500g",
+   "quantityPrice": "0.56/100g",
+   "type": "STANDARD"
+  },
+  "productAvailability": "ONLINE_AND_INSTORE",
+  "productRange": "STANDARD",
+  "productUrls": "https://www.migros.ch/de/product/276500508300",
+  "title": "Migros · Rosenkohl",
+  "uid": 100019001
  },
  {
   "brand": "Migros",
@@ -146,33 +293,35 @@
   ],
   "description": "Migros · Clementinen",
   "gtins": [
-   "3061436100839",
-   "3061436100785",
-   "3061436100693",
-   "7613269249214"
+   "7610632180044",
+   "7623186070297"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/f0b82c7eacf531c20488a152a89a48ab09e4d561/migros-clementinen.png"
+   "url": "https://image.migros.ch/d/{stack}/100d723cabfb8311a5d318e0148eb00b3f241b5c/migros-clementinen.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/f0b82c7eacf531c20488a152a89a48ab09e4d561/migros-clementinen.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/100d723cabfb8311a5d318e0148eb00b3f241b5c/migros-clementinen.jpg"
+   },
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/f3d8b961aaf7f87bdaad4b49d8e947eab3628446.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "263405502300",
-  "migrosOnlineId": "6749341",
+  "migrosId": "263405508500",
+  "migrosOnlineId": "3890369",
   "name": "Clementinen",
   "offer": {
    "badges": [
     {
-     "description": "Hit",
-     "enrichedDescription": "Hit",
-     "rawDescription": "Hit",
-     "type": "HIT_PROMOTION"
+     "description": "25%",
+     "enrichedDescription": "25%",
+     "rawDescription": "25%",
+     "type": "PERCENTAGE_PROMOTION"
     }
    ],
    "channel": {
@@ -180,160 +329,56 @@
     "region": "national"
    },
    "displayPrice": true,
+   "hints": [
+    {
+     "type": "NOT_MORNING_DELIVERABLE"
+    }
+   ],
    "isNewOffer": false,
-   "isNotMorningDeliverable": false,
+   "isNotMorningDeliverable": true,
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
    "price": {
-    "advertisedDisplayValue": "3.95",
-    "advertisedValue": 3.95,
-    "displayUnitPrice": true,
-    "effectiveDisplayValue": "3.95",
-    "effectiveValue": 3.95,
+    "advertisedDisplayValue": "3.90",
+    "advertisedValue": 3.9,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "3.90",
+    "effectiveValue": 3.9,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.26
+     "value": 0.2
     }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-02",
-    "startDate": "2026-11-26"
+    "endDate": "2026-12-09",
+    "startDate": "2026-12-03"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "3.95",
-    "advertisedValue": 3.95,
+    "advertisedDisplayValue": "2.90",
+    "advertisedValue": 2.9,
     "displayUnitPrice": true,
-    "effectiveDisplayValue": "3.95",
-    "effectiveValue": 3.95,
+    "effectiveDisplayValue": "2.90",
+    "effectiveValue": 2.9,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.26
+     "value": 0.15
     }
    },
-   "quantity": "1.5kg",
-   "quantityPrice": "0.26/100g",
+   "quantity": "2kg",
+   "quantityPrice": "0.15/100g",
    "type": "STANDARD"
   },
   "productAvailability": "ONLINE_AND_INSTORE",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/263405502300",
+  "productUrls": "https://www.migros.ch/de/product/263405508500",
   "title": "Migros · Clementinen",
-  "uid": 100031945
- },
- {
-  "breadcrumb": [
-   {
-    "id": "7494732",
-    "name": "Früchte & Gemüse",
-    "slugs": [
-     "fruchte-gemuse"
-    ]
-   },
-   {
-    "id": "7494759",
-    "name": "Salat",
-    "slugs": [
-     "fruchte-gemuse",
-     "salat"
-    ]
-   },
-   {
-    "id": "7494914",
-    "name": "Abgepackte Salate",
-    "slugs": [
-     "fruchte-gemuse",
-     "salat",
-     "abgepackte-salate"
-    ]
-   }
-  ],
-  "description": "Wintersalat · Bio",
-  "gtins": [
-   "7623186595042",
-   "7623186295492"
-  ],
-  "imageTransparent": {
-   "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/69d111c322314f2aee3a98569689822c88bae42e/bio-wintersalat.png"
-  },
-  "images": [
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/69d111c322314f2aee3a98569689822c88bae42e/bio-wintersalat.jpg"
-   }
-  ],
-  "isConsignmentProduct": false,
-  "isMgbCompatible": true,
-  "migrosId": "131114000000",
-  "name": "Wintersalat",
-  "offer": {
-   "badges": [
-    {
-     "description": "Hit",
-     "enrichedDescription": "Hit",
-     "rawDescription": "Hit",
-     "type": "HIT_PROMOTION"
-    }
-   ],
-   "channel": {
-    "offerType": "OFFLINE",
-    "region": "national"
-   },
-   "displayPrice": true,
-   "isNewOffer": false,
-   "isNotMorningDeliverable": false,
-   "isVariableWeight": false,
-   "maxOrderableQuantityV2": 96,
-   "pictos": [
-    {
-     "description": "Bio",
-     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/PRODUCT_BIO?v=1793295600",
-     "type": "BIO"
-    }
-   ],
-   "price": {
-    "advertisedDisplayValue": "3.95",
-    "advertisedValue": 3.95,
-    "displayUnitPrice": true,
-    "effectiveDisplayValue": "3.95",
-    "effectiveValue": 3.95,
-    "multiplier": 1,
-    "unitPrice": {
-     "unit": "100g",
-     "value": 1.98
-    }
-   },
-   "priceInsteadOfLabel": "statt",
-   "promotionDateRange": {
-    "endDate": "2026-12-02",
-    "startDate": "2026-11-26"
-   },
-   "promotionPrice": {
-    "advertisedDisplayValue": "3.95",
-    "advertisedValue": 3.95,
-    "displayUnitPrice": true,
-    "effectiveDisplayValue": "3.95",
-    "effectiveValue": 3.95,
-    "multiplier": 1,
-    "unitPrice": {
-     "unit": "100g",
-     "value": 1.98
-    }
-   },
-   "quantity": "200g",
-   "quantityPrice": "1.98/100g",
-   "type": "STANDARD"
-  },
-  "productAvailability": "INSTORE_ONLY",
-  "productRange": "STANDARD",
-  "productSpecificAttributes": [
-   "PRODUCT_BIO"
-  ],
-  "productUrls": "https://www.migros.ch/de/product/131114000000",
-  "title": "Wintersalat · Bio",
-  "uid": 100150360
+  "uid": 100038195,
+  "undeliverabilities": [
+   "WEEKDAYS_MORNING",
+   "MORNING"
+  ]
  }
 ]

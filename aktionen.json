@@ -1,101 +1,103 @@
 {
- "stand": "1.12.2026",
+ "stand": "3.12.2026",
  "quelle": "Migros",
  "items": [
   {
    "s": "Migros",
-   "p": "Spécialité Suisse Kalbsbratwurst",
-   "r": 23,
+   "p": "Extra Kartoffeln",
+   "r": 29,
    "l": "",
-   "preis": 5.5,
-   "menge": "2 x 260g",
-   "bis": "2026-12-02",
+   "preis": 3.5,
+   "menge": "1.5kg",
+   "bis": "2026-12-09",
    "k": [
-    "bratwurst"
+    "kartoffel"
    ]
   },
   {
    "s": "Migros",
-   "p": "Migros Lamm Racks",
+   "p": "Migros Pouletnuggets",
+   "r": 33,
+   "l": "",
+   "preis": 4.85,
+   "menge": "500g",
+   "bis": "2026-12-06",
+   "k": [
+    "nuggets"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Speckwürfel",
+   "r": 23,
+   "l": "",
+   "preis": 4.95,
+   "menge": "4 x 60g",
+   "bis": "2026-12-09",
+   "k": [
+    "speck",
+    "guanciale"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Migros Lammnierstück",
    "r": 20,
    "l": "",
-   "preis": 4.35,
+   "preis": 2.95,
    "menge": "100 g",
-   "bis": "2026-12-02",
+   "bis": "2026-12-30",
    "k": [
     "lamm"
    ]
   },
   {
    "s": "Migros",
-   "p": "Optigal Poulet Geschnetzeltes",
-   "r": 32,
+   "p": "Valflora Vollrahm 35% Milchfett, UHT",
+   "r": 15,
    "l": "",
-   "preis": 2.25,
-   "menge": "100 g",
-   "bis": "2026-12-02",
+   "preis": 5.75,
+   "menge": "2 x 500ml",
+   "bis": "2026-12-09",
    "k": [
-    "hähnchen",
-    "pute"
+    "rahm"
    ]
   },
   {
    "s": "Migros",
-   "p": "Emmentaler Hartkäse surchoix",
-   "r": 20,
+   "p": "Reibkäse Emmentaler und Gruyère",
+   "r": 21,
    "l": "",
-   "preis": 1.35,
-   "menge": "250 g",
-   "bis": "2026-12-02",
+   "preis": 6.95,
+   "menge": "3 x 130g",
+   "bis": "2026-12-09",
    "k": [
+    "gruyère",
     "emmentaler"
    ]
   },
   {
    "s": "Migros",
-   "p": "Die Butter Butter",
-   "r": 8,
-   "l": "1.30",
-   "preis": 14.5,
-   "menge": "4 x 250g",
-   "bis": "2026-12-02",
-   "k": [
-    "butter"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Gruyère Hartkäse rezent",
+   "p": "Picknick Eier Import, Freilandhaltung",
    "r": 20,
    "l": "",
-   "preis": 2.35,
-   "menge": "100 g",
-   "bis": "2026-12-02",
+   "preis": 2.88,
+   "menge": "6 Stück",
+   "bis": "2026-12-09",
    "k": [
-    "gruyère"
+    "eier"
    ]
   },
   {
    "s": "Migros",
-   "p": "Longobardi Passata di pomodoro",
-   "r": 30,
+   "p": "Migros Pouletbrust-Geschnetzeltes",
+   "r": 40,
    "l": "",
-   "preis": 7,
-   "menge": "4x700g",
-   "bis": "2026-12-02",
+   "preis": 12.95,
+   "menge": "2 x 500g",
+   "bis": "2026-12-09",
    "k": [
-    "passata"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Migros Fondue Chinoise Truten",
-   "r": 35,
-   "l": "",
-   "preis": 9,
-   "menge": "400g",
-   "bis": "2026-12-02",
-   "k": [
+    "hähnchen",
     "pute"
    ]
   }

@@ -1,0 +1,209 @@
+{
+ "stand": "3.12.2026",
+ "items": [
+  {
+   "s": "Denner",
+   "p": "Leopardo Vino Frizzante Prosecco DOC",
+   "r": 50,
+   "preis": 35.85,
+   "statt": 71.7,
+   "flasche": false,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Mionetto Prosecco DOC Treviso Brut",
+   "r": 40,
+   "preis": 4.15,
+   "statt": 6.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Monte Christo Sekt extra dry",
+   "r": 40,
+   "preis": 8.95,
+   "statt": 14.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Glorioso Reserva Rioja DOCa",
+   "r": 40,
+   "preis": 8.95,
+   "statt": 14.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Frizzantino Vino Bianco Spumante semisecco",
+   "r": 38,
+   "preis": 10.95,
+   "statt": 17.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Raimbault-Pineau Cuvée Prestige Sancerre AOC",
+   "r": 28,
+   "preis": 4.95,
+   "statt": 6.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Cantina Vallebelbo Moscato d’Asti DOCG",
+   "r": 25,
+   "preis": 7.45,
+   "statt": 9.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Carpineto Vino Nobile di Montepulciano DOCG Riserva",
+   "r": 25,
+   "preis": 2.95,
+   "statt": 3.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Hardys Stamp Cabernet/Shiraz",
+   "r": 22,
+   "preis": 11.95,
+   "statt": 15.5,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Wein Aktionen",
+   "r": 20,
+   "preis": 8.95,
+   "statt": 14.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Col del Sol Extra Dry Prosecco Superiore Valdobbiadene DOCG",
+   "r": 20,
+   "preis": 18.95,
+   "statt": 25.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Colligny Brut Champagne AOC",
+   "r": 20,
+   "preis": 11.95,
+   "statt": 17.75,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Porta Leone Extra Dry Prosecco Superiore Valdobbiadene DOCG",
+   "r": 20,
+   "preis": 18.95,
+   "statt": 25.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Epicuro Salice Salentino DOP Aged in Oak",
+   "r": 20,
+   "preis": 6.8,
+   "statt": 9.75,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Freixenet Carta Medium Dry",
+   "r": 20,
+   "preis": 5.95,
+   "statt": 7.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Zonneberg Sauvignon Blanc",
+   "r": 20,
+   "preis": 8.6,
+   "statt": 12.7,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "weisswein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Cantine Due Palme Sedotto Primitivo di Puglia IGP",
+   "r": 20,
+   "preis": 6.95,
+   "statt": 8.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  }
+ ]
+}
