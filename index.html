@@ -130,7 +130,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .deal b{font-size:16px;font-weight:900;display:flex;gap:8px;align-items:center;line-height:1.2}
 .deal b em{font-style:normal;font-size:28px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;margin:0 4px 4px 0}
-.tag.mig{background:#fff0e0;color:#d9480f}.tag.coop{background:#ffe3e3;color:#c92a2a}
+.tag.mig{background:#fff0e0;color:#d9480f}.tag.den{background:#fde2e4;color:#b3121f}.tag.coop{background:#ffe3e3;color:#c92a2a}
 .deal.wine{background:var(--kind-s);border-color:transparent}
 .deal small{color:var(--mute);font-weight:700;font-size:12px}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:46vh;overflow-y:auto}
@@ -177,6 +177,49 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .toast.on{display:block}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}.pop{animation:none}}
 @media(max-width:820px){.app{grid-template-columns:64px 1fr}nav button{width:56px;font-size:10px}.chip span{display:none}.chip{padding:0 6px}.meal{grid-template-columns:repeat(4,minmax(0,1fr));overflow-y:auto}.lists,.rt{grid-template-columns:1fr;overflow-y:auto}.clock{font-size:26px}.wx{display:none}}
+/* ===== Handy (Android & iPhone) ===== */
+@media(max-width:600px){
+ .app{display:block;height:100%}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:15;flex-direction:row;justify-content:space-around;gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgb(0 0 0/.06)}
+ nav .sp{display:none}
+ nav button{flex:1;width:auto;min-width:0;padding:6px 0;font-size:10px;border-radius:12px}
+ nav button svg{width:22px;height:22px}
+ main{height:100%;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ header{flex-wrap:wrap;gap:6px 10px;padding:10px 12px 6px}
+ .clock{font-size:26px}.date{font-size:12px}.date b{font-size:14px}
+ .wx{font-size:13px;margin-left:0}.wx svg{width:20px;height:20px}
+ .conn{margin-left:auto;height:38px;font-size:13px;padding:0 12px}
+ .who{order:5;flex-basis:100%;margin-left:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .who::-webkit-scrollbar{display:none}
+ .chip span{display:inline!important}.chip{flex:none;height:40px;font-size:14px;padding:0 12px 0 5px}.chip i{width:30px;height:30px}
+ .view{padding:0 12px 14px}
+ .view.on{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .bar{flex-wrap:wrap;gap:8px}.bar h2{font-size:19px}
+ .demo{display:none}
+ #v-kal .bar h2{order:-1;flex-basis:100%;font-size:17px}
+ #v-kal .bar .sp{display:none}#v-kal #addEv{margin-left:auto}
+ .cal{min-height:62vh}
+ .dh div{font-size:14px;padding:8px}
+ .ev{font-size:13px}
+ .rt,.lists,.ov{display:flex;flex-direction:column;overflow:visible;gap:12px}
+ .rcol,.ovs{overflow:visible;flex:none}.rlist{overflow:visible}
+ .task{min-height:52px;font-size:15px}
+ .bank{flex-wrap:wrap;gap:8px 12px}.bank .goal{order:3;flex-basis:100%}.bank .big{font-size:26px}.today{font-size:18px;margin-left:auto}
+ .deals{margin-right:-12px;padding-right:12px}.deal{flex-basis:230px}
+ .meal{display:flex;flex-direction:column;overflow:visible;gap:10px}
+ .md{flex-direction:row;align-items:stretch;gap:8px;padding:10px}
+ .md h4{flex:0 0 74px;align-self:center}
+ .slot{min-height:92px}.slot em{font-size:28px}
+ .ovs h4{font-size:19px}.dep .to{font-size:16px}.dep .m{font-size:22px}
+ .dlg{place-items:end center}
+ .box,.box.wide{width:100%;max-height:90vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+ .rgrid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+ .box .row{flex-wrap:wrap}.box .row>.btn{flex:1 1 40%}
+ .emo button{width:42px;height:42px;font-size:22px}
+ .seg button{height:40px;padding:0 10px}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .sv-info{left:20px;bottom:24px}.sv-info .c{font-size:56px}
+}
 </style>
 </head>
 <body>
@@ -360,7 +403,7 @@ const AK=[
 const akFood=a=>!a.wine&&(a.s=='Migros'||a.r>=30);
 function hits(r){return AK.filter(a=>akFood(a)&&r.z.some(z=>a.k.some(k=>z.toLowerCase().includes(k))))}
 function wineHit(r){return r.w?AK.find(a=>a.wine&&a.k.some(k=>r.w.includes(k))):null}
-const tagH=a=>`<span class="tag ${a.s=='Migros'?'mig':'coop'}" title="${a.bis?'bis '+esc(a.bis):''}">${esc(a.p)} ${a.r?'−'+a.r+'%':esc(a.l||'Aktion')}${a.preis?' · '+Number(a.preis).toFixed(2):''} ${a.s}</span>`;
+const tagH=a=>`<span class="tag ${a.s=='Migros'?'mig':a.s=='Denner'?'den':'coop'}" title="${a.bis?'bis '+esc(a.bis):''}">${esc(a.p)} ${a.r?'−'+a.r+'%':esc(a.l||'Aktion')}${a.preis?' · '+Number(a.preis).toFixed(2):''} ${a.s}</span>`;
 let meals=load('meals2',null);
 if(!meals){const t=today(),plan=['polpette','minestrone','nuggets','chalet','bratwurst','carbonara','fondue'];
  meals={};plan.forEach((id,i)=>{meals[key(addD(t,i))]={Mittag:i%2?null:['🥪','Resten / Znüni'],Abend:[RID[id].e,RID[id].n,id]}});save('meals2',meals)}
@@ -383,11 +426,11 @@ $('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)re
 
 /* Kalender */
 const H0=7,H1=22;
-function nDays(){return innerWidth<820?2:4}
+function nDays(){return innerWidth<600?1:innerWidth<820?2:4}
 function renderCal(){const n=nDays(),t=today(),days=[...Array(n)].map((_,i)=>addD(t,start+i));
  document.documentElement.style.setProperty('--n',n);
  const g=$('grid'),hh=Math.max(46,Math.floor((g.clientHeight||620)/9));document.documentElement.style.setProperty('--h',hh+'px');
- $('range').textContent=days[0].getDate()+'. '+MON[days[0].getMonth()]+' – '+days[n-1].getDate()+'. '+MON[days[n-1].getMonth()];
+ $('range').textContent=n==1?DAYL[days[0].getDay()]+', '+days[0].getDate()+'. '+MON[days[0].getMonth()]:days[0].getDate()+'. '+MON[days[0].getMonth()]+' – '+days[n-1].getDate()+'. '+MON[days[n-1].getMonth()];
  $('dh').innerHTML='<div></div>'+days.map(d=>`<div class="${key(d)==key(t)?'today':''}"><span>${DAY[d.getDay()]}, ${d.getDate()}.</span></div>`).join('');
  const hrs='<div class="hrs">'+[...Array(H1-H0)].map((_,i)=>`<div>${i?hm(H0+i):''}</div>`).join('')+'</div>';
  const cols=days.map(d=>{const k=key(d);
@@ -474,7 +517,7 @@ function renderEss(){const t=today();
  const sug=R.map(r=>({r,h:hits(r),w:wineHit(r)})).filter(x=>x.h.length).sort((a,b)=>b.h.length-a.h.length||Math.max(...b.h.map(x=>x.r))-Math.max(...a.h.map(x=>x.r)));
  const wines=AK.filter(a=>a.wine);
  $('deals').innerHTML=sug.map(x=>`<button class="deal" data-r="${x.r.id}"><b><em>${x.r.e}</em>${esc(x.r.n)}</b><div>${x.h.map(tagH).join('')}${x.w?`<span class="tag coop">🍷 ${esc(x.w.p)} −${x.w.r}%</span>`:''}</div><small>${x.r.tm?'Thermomix · ':''}Tippen zum Einplanen</small></button>`).join('')
-  +(AK.some(a=>a.s=='Coop')?`<div class="deal wine"><b><em>🍷</em>Wein & Spezielles bei Coop</b><div>${wines.concat(AK.filter(a=>a.s=='Coop'&&!a.wine)).map(tagH).join('')}</div></div>`:'');
+  +(wines.length?`<div class="deal wine" style="flex-basis:340px"><b><em>🍷</em>Wein-Aktionen Denner & Coop</b><div>${wines.slice().sort((a,b)=>b.r-a.r).slice(0,8).map(tagH).join('')}</div><small>${wines.length} Weine in Aktion</small></div>`:'');
  $('meal').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(t,i),k=key(d),m=meals[k]||{};
   return `<div class="md ${i==0?'today':''}"><h4>${i==0?'Heute':DAYL[d.getDay()]}<span>${d.getDate()}. ${MON[d.getMonth()]}</span></h4>${['Mittag','Abend'].map(s=>{const v=m[s],r=v&&v[2]&&RID[v[2]],h=r?hits(r):[];
    return v?`<button class="slot" data-k="${k}" data-s="${s}"><small>${s}</small><em>${v[0]}</em>${esc(v[1])}${h.length?`<span class="fire">🔥 ${h.length} Aktion${h.length>1?'en':''}</span>`:''}</button>`:`<button class="slot empty" data-k="${k}" data-s="${s}"><small>${s}</small>＋</button>`}).join('')}</div>`}).join('')}
@@ -556,7 +599,7 @@ async function openSaver(){$('saver').classList.add('on');await loadPhotos();
  nextSlide();clearInterval(sT);sT=setInterval(nextSlide,10000)}
 function closeSaver(){$('saver').classList.remove('on');clearInterval(sT)}
 $('saver').addEventListener('click',()=>{closeSaver();resetIdle()});
-function resetIdle(){clearTimeout(idle);idle=setTimeout(openSaver,IDLE)}
+function resetIdle(){clearTimeout(idle);if(innerWidth<600)return;/* auf dem Handy keine automatische Diashow */idle=setTimeout(openSaver,IDLE)}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,resetIdle,{passive:true}));
 
 /* Wetter (Open-Meteo, ohne Schlüssel) – Bassersdorf */
@@ -566,8 +609,12 @@ async function loadWx(){try{const r=await fetch('https://api.open-meteo.com/v1/f
 setInterval(loadWx,30*60000);
 
 /* Aktionen aus aktionen.json (wöchentlich per GitHub-Workflow), sonst Beispiele */
-async function loadAk(){try{const r=await fetch('aktionen.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
- if(j.items&&j.items.length){AK.length=0;j.items.forEach(x=>AK.push(x));$('akTag').textContent='Aktionen Stand '+(j.stand||'');if(view=='ess')renderEss()}}catch(e){}}
+async function loadAk(){let tag='';
+ try{const r=await fetch('aktionen.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+  if(j.items&&j.items.length){AK.length=0;j.items.forEach(x=>AK.push(x));tag='Aktionen Stand '+(j.stand||'')}}catch(e){}
+ try{const r=await fetch('wein.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+  if(j.items&&j.items.length){for(let i=AK.length-1;i>=0;i--)if(AK[i].wine)AK.splice(i,1);j.items.forEach(x=>AK.push({...x,wine:1}));tag+=(tag?' · ':'')+'Wein Stand '+(j.stand||'')}}catch(e){}
+ if(tag){$('akTag').textContent=tag;if(view=='ess')renderEss()}}
 
 /* ÖV-Abfahrten (transport.opendata.ch, ohne Schlüssel) */
 let ovCfg=load('ov',[{n:'Bassersdorf, Dietlikonerstr.',walk:1,ic:'🚌'},{n:'Bassersdorf',walk:10,ic:'🚆'}]),ovData={};if(!ovCfg[0].n)ovCfg[0].n='Bassersdorf, Dietlikonerstr.';
