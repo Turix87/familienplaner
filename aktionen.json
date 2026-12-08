@@ -1,5 +1,5 @@
 {
- "stand": "3.12.2026",
+ "stand": "8.12.2026",
  "quelle": "Migros",
  "items": [
   {
@@ -12,18 +12,6 @@
    "bis": "2026-12-09",
    "k": [
     "kartoffel"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Migros Pouletnuggets",
-   "r": 33,
-   "l": "",
-   "preis": 4.85,
-   "menge": "500g",
-   "bis": "2026-12-06",
-   "k": [
-    "nuggets"
    ]
   },
   {

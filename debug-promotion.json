@@ -8,7 +8,7 @@
    "type": "SINGLE"
   },
   {
-   "count": 260,
+   "count": 74,
    "id": "product_bio",
    "label": "Bio",
    "type": "SINGLE"
@@ -20,20 +20,20 @@
    "type": "SINGLE"
   },
   {
-   "count": 175,
+   "count": 166,
    "id": "product_special_nutrition",
    "label": "Spezifische Ernährung",
    "options": [
     {
      "canonicalId": "VEGAN",
-     "count": 141,
+     "count": 134,
      "id": "product_special_nutrition",
      "label": "Vegan",
      "value": "vegan"
     },
     {
      "canonicalId": "VEGETARIAN",
-     "count": 107,
+     "count": 104,
      "id": "product_special_nutrition",
      "label": "Vegetarisch",
      "value": "vegetarisch"
@@ -62,7 +62,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 1950,
+   "count": 1579,
    "id": "brand",
    "label": "Marke",
    "options": [
@@ -73,25 +73,13 @@
      "value": "artdeco"
     },
     {
-     "count": 200,
-     "id": "brand",
-     "label": "Migros Kids & Co.",
-     "value": "migros-kids-co"
-    },
-    {
-     "count": 172,
-     "id": "brand",
-     "label": "Migros Baby",
-     "value": "migros-baby"
-    },
-    {
      "count": 121,
      "id": "brand",
      "label": "Kneipp",
      "value": "kneipp"
     },
     {
-     "count": 66,
+     "count": 58,
      "id": "brand",
      "label": "Migros Kitchen & Co.",
      "value": "migros-kitchen-co"
@@ -115,16 +103,16 @@
      "value": "thomy"
     },
     {
+     "count": 41,
+     "id": "brand",
+     "label": "Migros Kids & Co.",
+     "value": "migros-kids-co"
+    },
+    {
      "count": 39,
      "id": "brand",
      "label": "Lindt",
      "value": "lindt"
-    },
-    {
-     "count": 37,
-     "id": "brand",
-     "label": "Smile",
-     "value": "smile"
     },
     {
      "count": 34,
@@ -163,6 +151,12 @@
      "value": "migros-paper-co"
     },
     {
+     "count": 25,
+     "id": "brand",
+     "label": "Migros Baby",
+     "value": "migros-baby"
+    },
+    {
      "count": 23,
      "id": "brand",
      "label": "Migros Bio",
@@ -195,14 +189,14 @@
     {
      "count": 21,
      "id": "brand",
-     "label": "I am",
-     "value": "i-am"
-    },
-    {
-     "count": 20,
-     "id": "brand",
      "label": "Felix",
      "value": "felix"
+    },
+    {
+     "count": 21,
+     "id": "brand",
+     "label": "I am",
+     "value": "i-am"
     },
     {
      "count": 19,
@@ -231,20 +225,14 @@
     {
      "count": 16,
      "id": "brand",
-     "label": "Aptamil",
-     "value": "aptamil"
-    },
-    {
-     "count": 16,
-     "id": "brand",
-     "label": "Kids",
-     "value": "kids"
-    },
-    {
-     "count": 16,
-     "id": "brand",
      "label": "Wilkinson",
      "value": "wilkinson"
+    },
+    {
+     "count": 15,
+     "id": "brand",
+     "label": "Aptamil",
+     "value": "aptamil"
     },
     {
      "count": 15,
@@ -441,20 +429,8 @@
     {
      "count": 4,
      "id": "brand",
-     "label": "Cape Herbs & Spice",
-     "value": "cape-herbs-spice"
-    },
-    {
-     "count": 4,
-     "id": "brand",
      "label": "Kinder",
      "value": "kinder"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "M-Plast",
-     "value": "m-plast"
     },
     {
      "count": 4,
@@ -501,6 +477,12 @@
     {
      "count": 3,
      "id": "brand",
+     "label": "Cape Herbs & Spice",
+     "value": "cape-herbs-spice"
+    },
+    {
+     "count": 3,
+     "id": "brand",
      "label": "Chupa Chups",
      "value": "chupa-chups"
     },
@@ -531,6 +513,12 @@
     {
      "count": 3,
      "id": "brand",
+     "label": "M-Plast",
+     "value": "m-plast"
+    },
+    {
+     "count": 3,
+     "id": "brand",
      "label": "Mifloc",
      "value": "mifloc"
     },
@@ -545,12 +533,6 @@
      "id": "brand",
      "label": "Optigal",
      "value": "optigal"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Rivella",
-     "value": "rivella"
     },
     {
      "count": 3,
@@ -753,6 +735,12 @@
     {
      "count": 1,
      "id": "brand",
+     "label": "Smile",
+     "value": "smile"
+    },
+    {
+     "count": 1,
+     "id": "brand",
      "label": "Spécialité Suisse",
      "value": "specialite-suisse"
     },
@@ -784,7 +772,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 1955,
+   "count": 1585,
    "id": "category",
    "label": "Kategorien",
    "options": [
@@ -795,7 +783,7 @@
      "value": "7494732"
     },
     {
-     "count": 39,
+     "count": 38,
      "id": "category",
      "label": "Fleisch & Fisch",
      "value": "7494730"
@@ -831,25 +819,25 @@
      "value": "7494738"
     },
     {
-     "count": 54,
+     "count": 51,
      "id": "category",
      "label": "Getränke, Kaffee & Tee",
      "value": "7494734"
     },
     {
-     "count": 40,
+     "count": 41,
      "id": "category",
      "label": "Tierbedarf",
      "value": "7494739"
     },
     {
-     "count": 443,
+     "count": 89,
      "id": "category",
      "label": "Baby & Kind",
      "value": "30009000"
     },
     {
-     "count": 791,
+     "count": 790,
      "id": "category",
      "label": "Beauty & Gesundheit",
      "value": "30009136"
@@ -861,7 +849,7 @@
      "value": "30009301"
     },
     {
-     "count": 107,
+     "count": 99,
      "id": "category",
      "label": "Küche & Wohnbereich",
      "value": "30009386"
@@ -879,13 +867,13 @@
      "value": "30009561"
     },
     {
-     "count": 31,
+     "count": 30,
      "id": "category",
      "label": "Spiele, Hobbys & Partybedarf",
      "value": "30009595"
     },
     {
-     "count": 61,
+     "count": 58,
      "id": "category",
      "label": "Bekleidung und Accessoires",
      "value": "30009644"
@@ -933,10 +921,6 @@
   },
   {
    "id": 100004671,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100169764,
    "type": "PRODUCT"
   },
   {
@@ -1115,6 +1099,10 @@
    "type": "PRODUCT"
   },
   {
+   "id": 100229481,
+   "type": "PRODUCT"
+  },
+  {
    "categoryId": "7494735",
    "id": "2374860",
    "type": "GROUP_PROMOTION"
@@ -1194,4 +1182,18 @@
   {
    "categoryId": "7494736",
    "id": "2534193",
-   "type": "GROUP_PROMOTIO
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "categoryId": "7494736",
+   "id": "2550665",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100178490,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494736",
+   "id": "2374589",
+   
