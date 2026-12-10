@@ -1,30 +1,17 @@
 {
- "stand": "8.12.2026",
+ "stand": "10.12.2026",
  "quelle": "Migros",
  "items": [
   {
    "s": "Migros",
-   "p": "Extra Kartoffeln",
-   "r": 29,
+   "p": "Migros Süsskartoffeln",
+   "r": 20,
    "l": "",
-   "preis": 3.5,
-   "menge": "1.5kg",
-   "bis": "2026-12-09",
+   "preis": 1.44,
+   "menge": "1 kg",
+   "bis": "2026-12-16",
    "k": [
     "kartoffel"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Speckwürfel",
-   "r": 23,
-   "l": "",
-   "preis": 4.95,
-   "menge": "4 x 60g",
-   "bis": "2026-12-09",
-   "k": [
-    "speck",
-    "guanciale"
    ]
   },
   {
@@ -41,52 +28,62 @@
   },
   {
    "s": "Migros",
-   "p": "Valflora Vollrahm 35% Milchfett, UHT",
-   "r": 15,
-   "l": "",
-   "preis": 5.75,
-   "menge": "2 x 500ml",
-   "bis": "2026-12-09",
-   "k": [
-    "rahm"
-   ]
-  },
-  {
-   "s": "Migros",
-   "p": "Reibkäse Emmentaler und Gruyère",
+   "p": "Rindshackfleisch",
    "r": 21,
    "l": "",
-   "preis": 6.95,
-   "menge": "3 x 130g",
-   "bis": "2026-12-09",
+   "preis": 2.4,
+   "menge": "100 g",
+   "bis": "2026-12-16",
    "k": [
-    "gruyère",
-    "emmentaler"
+    "hackfleisch"
    ]
   },
   {
    "s": "Migros",
-   "p": "Picknick Eier Import, Freilandhaltung",
+   "p": "Spécialité Suisse Kalbsbratwurst IGP",
+   "r": 18,
+   "l": "",
+   "preis": 2.95,
+   "menge": "260g",
+   "bis": "2026-12-16",
+   "k": [
+    "bratwurst"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Galbani Mozzarella",
+   "r": 25,
+   "l": "",
+   "preis": 7.5,
+   "menge": "4 x 150g",
+   "bis": "2026-12-16",
+   "k": [
+    "mozzarella"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "M-Classic Mozzarella gerieben",
    "r": 20,
    "l": "",
-   "preis": 2.88,
-   "menge": "6 Stück",
-   "bis": "2026-12-09",
+   "preis": 4.8,
+   "menge": "500g",
+   "bis": "2026-12-16",
    "k": [
-    "eier"
+    "mozzarella"
    ]
   },
   {
    "s": "Migros",
-   "p": "Migros Pouletbrust-Geschnetzeltes",
-   "r": 40,
+   "p": "Longobardi Triturati pomodori pelati",
+   "r": 30,
    "l": "",
-   "preis": 12.95,
-   "menge": "2 x 500g",
-   "bis": "2026-12-09",
+   "preis": 6.3,
+   "menge": "6 x 400g",
+   "bis": "2026-12-16",
    "k": [
-    "hähnchen",
-    "pute"
+    "tomaten dose"
    ]
   }
  ]

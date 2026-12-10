@@ -1,5 +1,6 @@
 [
  {
+  "brand": "Zespri",
   "breadcrumb": [
    {
     "id": "7494732",
@@ -17,53 +18,53 @@
     ]
    },
    {
-    "id": "7494894",
-    "name": "Zitrusfrüchte",
+    "id": "7494899",
+    "name": "Exotische Früchte",
     "slugs": [
      "fruchte-gemuse",
      "fruchte",
-     "zitrusfruchte"
+     "exotische-fruchte"
     ]
    },
    {
-    "id": "7495375",
-    "name": "Zitronen & Limetten",
+    "id": "7495380",
+    "name": "Kiwis",
     "slugs": [
      "fruchte-gemuse",
      "fruchte",
-     "zitrusfruchte",
-     "zitronen-limetten"
+     "exotische-fruchte",
+     "kiwis"
     ]
    }
   ],
-  "description": "Zitronen · Bio",
+  "description": "Zespri · Kiwi · Gold",
   "gtins": [
-   "7613269229582"
+   "5415191852706",
+   "5415191828473",
+   "7610632000847",
+   "5415191144399"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/87c1beeb325b8d80f786a791ff23e03a728d9886/bio-zitronen.png"
+   "url": "https://image.migros.ch/d/{stack}/1dd8f04c650f1bf9b7b1f4e17463b66f38f58fb4/zespri-kiwi-gold.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/87c1beeb325b8d80f786a791ff23e03a728d9886/bio-zitronen.jpg"
-   },
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/2ba774d44526cc2ee0a03c33f2e501514622f547.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/1dd8f04c650f1bf9b7b1f4e17463b66f38f58fb4/zespri-kiwi-gold.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "263580308800",
-  "name": "Zitronen",
+  "migrosId": "264400902200",
+  "migrosOnlineId": "6561686",
+  "name": "Kiwi",
   "offer": {
    "badges": [
     {
-     "description": "20%",
-     "enrichedDescription": "20%",
-     "rawDescription": "20%",
+     "description": "23%",
+     "enrichedDescription": "23%",
+     "rawDescription": "23%",
      "type": "PERCENTAGE_PROMOTION"
     }
    ],
@@ -76,54 +77,45 @@
    "isNotMorningDeliverable": false,
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
-   "pictos": [
-    {
-     "description": "Bio",
-     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/PRODUCT_BIO?v=1793295600",
-     "type": "BIO"
-    }
-   ],
    "price": {
-    "advertisedDisplayValue": "3.70",
-    "advertisedValue": 3.7,
+    "advertisedDisplayValue": "2.55",
+    "advertisedValue": 2.55,
     "displayUnitPrice": false,
-    "effectiveDisplayValue": "3.70",
-    "effectiveValue": 3.7,
+    "effectiveDisplayValue": "2.55",
+    "effectiveValue": 2.55,
     "multiplier": 1,
     "unitPrice": {
-     "unit": "100g",
-     "value": 0.38
+     "unit": "piece",
+     "value": 0.86
     }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-09",
-    "startDate": "2026-12-03"
+    "endDate": "2026-12-16",
+    "startDate": "2026-12-10"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "2.95",
-    "advertisedValue": 2.95,
+    "advertisedDisplayValue": "1.95",
+    "advertisedValue": 1.95,
     "displayUnitPrice": true,
-    "effectiveDisplayValue": "2.95",
-    "effectiveValue": 2.95,
+    "effectiveDisplayValue": "1.95",
+    "effectiveValue": 1.95,
     "multiplier": 1,
     "unitPrice": {
-     "unit": "100g",
-     "value": 0.3
+     "unit": "piece",
+     "value": 0.65
     }
    },
-   "quantity": "1kg",
-   "quantityPrice": "0.30/100g",
+   "quantity": "3 Stück",
+   "quantityPrice": "0.65/Stück",
    "type": "STANDARD"
   },
-  "productAvailability": "INSTORE_ONLY",
+  "productAvailability": "ONLINE_AND_INSTORE",
   "productRange": "STANDARD",
-  "productSpecificAttributes": [
-   "PRODUCT_BIO"
-  ],
-  "productUrls": "https://www.migros.ch/de/product/263580308800",
-  "title": "Zitronen · Bio",
-  "uid": 100231391
+  "productUrls": "https://www.migros.ch/de/product/264400902200",
+  "title": "Zespri · Kiwi · Gold",
+  "uid": 100000844,
+  "versioning": "Gold"
  },
  {
   "brand": "Migros",
@@ -153,48 +145,36 @@
     ]
    }
   ],
-  "description": "Migros · Rosenkohl",
+  "description": "Migros · Blumenkohl & Broccoli",
   "gtins": [
-   "7610632962152",
-   "7623186070181"
+   "7613404760277",
+   "7610632985397"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/cb392c429505719e22866fcfff902d2341866051/migros-rosenkohl.png"
+   "url": "https://image.migros.ch/d/{stack}/85c991513b630835904074e08d746caa98d3e8a3/migros-blumenkohl-broccoli.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/cb392c429505719e22866fcfff902d2341866051/migros-rosenkohl.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/85c991513b630835904074e08d746caa98d3e8a3/migros-blumenkohl-broccoli.jpg"
    },
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/b4bede5d68b94d132f2f6e58bd2ec57bc97257d9.jpg"
-   },
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/15a667cdfc3b8e302fcaffbbd235d52927b264fb.jpg"
-   },
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/5ac5d3425c9a2de5ad9f4a1a4ffbdaee99ac7b25.jpg"
-   },
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/5011b50466966f0e337c9698c1dc139f80b4b8ca.jpg"
+    "url": "https://image.migros.ch/d/{stack}/50c71b5b9875cf9efe259b02595071a9eead4965.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "276500508300",
-  "migrosOnlineId": "6656128",
-  "name": "Rosenkohl",
+  "migrosId": "275701302200",
+  "migrosOnlineId": "125199",
+  "name": "Blumenkohl & Broccoli",
   "offer": {
    "badges": [
     {
-     "description": "20%",
-     "enrichedDescription": "20%",
-     "rawDescription": "20%",
+     "description": "25%",
+     "enrichedDescription": "25%",
+     "rawDescription": "25%",
      "type": "PERCENTAGE_PROMOTION"
     }
    ],
@@ -207,29 +187,22 @@
    "isNotMorningDeliverable": false,
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
-   "pictos": [
-    {
-     "description": "Schweiz",
-     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/CH?v=1793295392",
-     "type": "REGION"
-    }
-   ],
    "price": {
-    "advertisedDisplayValue": "3.50",
-    "advertisedValue": 3.5,
+    "advertisedDisplayValue": "3.75",
+    "advertisedValue": 3.75,
     "displayUnitPrice": false,
-    "effectiveDisplayValue": "3.50",
-    "effectiveValue": 3.5,
+    "effectiveDisplayValue": "3.75",
+    "effectiveValue": 3.75,
     "multiplier": 1,
     "unitPrice": {
-     "unit": "100g",
-     "value": 0.7
+     "unit": "piece",
+     "value": 1.88
     }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-09",
-    "startDate": "2026-12-03"
+    "endDate": "2026-12-16",
+    "startDate": "2026-12-10"
    },
    "promotionPrice": {
     "advertisedDisplayValue": "2.80",
@@ -239,19 +212,19 @@
     "effectiveValue": 2.8,
     "multiplier": 1,
     "unitPrice": {
-     "unit": "100g",
-     "value": 0.56
+     "unit": "piece",
+     "value": 1.4
     }
    },
-   "quantity": "500g",
-   "quantityPrice": "0.56/100g",
+   "quantity": "2 Stück",
+   "quantityPrice": "1.40/Stück",
    "type": "STANDARD"
   },
   "productAvailability": "ONLINE_AND_INSTORE",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/276500508300",
-  "title": "Migros · Rosenkohl",
-  "uid": 100019001
+  "productUrls": "https://www.migros.ch/de/product/275701302200",
+  "title": "Migros · Blumenkohl & Broccoli",
+  "uid": 100023046
  },
  {
   "brand": "Migros",
@@ -281,46 +254,46 @@
     ]
    },
    {
-    "id": "7495377",
-    "name": "Mandarinen & Clementinen",
+    "id": "7495376",
+    "name": "Orangen",
     "slugs": [
      "fruchte-gemuse",
      "fruchte",
      "zitrusfruchte",
-     "mandarinen-clementinen"
+     "orangen"
     ]
    }
   ],
-  "description": "Migros · Clementinen",
+  "description": "Migros · Blondorangen",
   "gtins": [
-   "7610632180044",
-   "7623186070297"
+   "7610632180020",
+   "7610200501363"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/100d723cabfb8311a5d318e0148eb00b3f241b5c/migros-clementinen.png"
+   "url": "https://image.migros.ch/d/{stack}/b417d98aeeb52ee03664227ba6782dc561df232a/migros-blondorangen.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/100d723cabfb8311a5d318e0148eb00b3f241b5c/migros-clementinen.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/b417d98aeeb52ee03664227ba6782dc561df232a/migros-blondorangen.jpg"
    },
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/f3d8b961aaf7f87bdaad4b49d8e947eab3628446.jpg"
+    "url": "https://image.migros.ch/d/{stack}/62b608d1de1bcb5fbd2c99cc1935844f111d5142.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "263405508500",
-  "migrosOnlineId": "3890369",
-  "name": "Clementinen",
+  "migrosId": "263330108400",
+  "migrosOnlineId": "6015614",
+  "name": "Blondorangen",
   "offer": {
    "badges": [
     {
-     "description": "25%",
-     "enrichedDescription": "25%",
-     "rawDescription": "25%",
+     "description": "21%",
+     "enrichedDescription": "21%",
+     "rawDescription": "21%",
      "type": "PERCENTAGE_PROMOTION"
     }
    ],
@@ -329,56 +302,47 @@
     "region": "national"
    },
    "displayPrice": true,
-   "hints": [
-    {
-     "type": "NOT_MORNING_DELIVERABLE"
-    }
-   ],
    "isNewOffer": false,
-   "isNotMorningDeliverable": true,
+   "isNotMorningDeliverable": false,
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
    "price": {
-    "advertisedDisplayValue": "3.90",
-    "advertisedValue": 3.9,
+    "advertisedDisplayValue": "2.80",
+    "advertisedValue": 2.8,
     "displayUnitPrice": false,
-    "effectiveDisplayValue": "3.90",
-    "effectiveValue": 3.9,
+    "effectiveDisplayValue": "2.80",
+    "effectiveValue": 2.8,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.2
+     "value": 0.14
     }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-09",
-    "startDate": "2026-12-03"
+    "endDate": "2026-12-16",
+    "startDate": "2026-12-10"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "2.90",
-    "advertisedValue": 2.9,
+    "advertisedDisplayValue": "2.20",
+    "advertisedValue": 2.2,
     "displayUnitPrice": true,
-    "effectiveDisplayValue": "2.90",
-    "effectiveValue": 2.9,
+    "effectiveDisplayValue": "2.20",
+    "effectiveValue": 2.2,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.15
+     "value": 0.11
     }
    },
    "quantity": "2kg",
-   "quantityPrice": "0.15/100g",
+   "quantityPrice": "0.11/100g",
    "type": "STANDARD"
   },
   "productAvailability": "ONLINE_AND_INSTORE",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/263405508500",
-  "title": "Migros · Clementinen",
-  "uid": 100038195,
-  "undeliverabilities": [
-   "WEEKDAYS_MORNING",
-   "MORNING"
-  ]
+  "productUrls": "https://www.migros.ch/de/product/263330108400",
+  "title": "Migros · Blondorangen",
+  "uid": 100048491
  }
 ]
