@@ -20,11 +20,16 @@ const RULES = [
   [/risotto/, ["risotto"]], [/linsen/, ["linsen"]], [/passata/, ["passata"]],
   [/tomaten.*(gehackt|pelati|dose|stück)|pelati/, ["tomaten dose"]],
   [/zucchetti|zucchini/, ["zucchetti"]], [/\blauch/, ["lauch"]], [/spinat/, ["spinat"]],
-  [/^(?!.*(schoko|kugel|riegel)).*(\bmilch\b|vollmilch)/, ["milch"]], [/\beier\b|freilandeier/, ["eier"]],
+  [/\beier\b|freilandeier/, ["eier"]],
   [/^(?!.*(zopf|gipfeli|guetzli|kekse)).*\bbutter\b/, ["butter"]], [/blätterteig/, ["blätterteig"]],
   [/rösti(?!.*chips)/, ["rösti"]], [/lamm/, ["lamm"]], [/truten|puten/, ["pute"]],
   [/hörnli/, ["hörnli"]], [/toastbrot/, ["toastbrot"]], [/crème fraîche|creme fraiche/, ["crème fraîche"]],
   [/mozzarella/, ["mozzarella"]], [/sellerie/, ["sellerie"]], [/kirsch\b/, ["kirsch"]],
+];
+// Eure Favoriten (unabhängig von Rezepten) – hier weitere ergänzen
+const FAV = [
+  [/mandel.*(drink|milch)|almond/, "Mandelmilch"],
+  [/alpro.*skyr|skyr.*alpro/, "Alpro Skyr"],
 ];
 const SKIP = /lindt|kugeln|pralin|schoggi|truffes|drink|glace|schokolade|chips|snack|cordon|crispy|paniert|knusper|riegel|joghurt|kaffeerahm|sauce|dip|tiefkühl-?pizza/;
 
@@ -66,16 +71,17 @@ for (let i = 0; i < ids.length; i += 40) {
     const name = [c.brand, c.name, c.versioning].filter(Boolean).join(" ").trim();
     if (!name || seen.has(name)) continue;
     const low = name.toLowerCase();
-    if (SKIP.test(low)) continue;
-    const k = [...new Set(RULES.filter(([re]) => re.test(low)).flatMap(([, w]) => w))];
-    if (!k.length) continue;
+    const fav = (FAV.find(([re]) => re.test(low)) || [])[1] || "";
+    if (!fav && SKIP.test(low)) continue;
+    const k = fav ? [] : [...new Set(RULES.filter(([re]) => re.test(low)).flatMap(([, w]) => w))];
+    if (!k.length && !fav) continue;
     seen.add(name);
     const o = c.offer || {}, badge = (o.badges || [])[0] || {};
     let r = badge.type === "PERCENTAGE_PROMOTION" ? parseInt(badge.description) : 0;
     const was = o.price && o.price.effectiveValue, now = o.promotionPrice && o.promotionPrice.effectiveValue;
     if (!r && was && now && now < was) r = Math.round((1 - now / was) * 100);
     const l = badge.type !== "PERCENTAGE_PROMOTION" && badge.description ? badge.description : "";
-    items.push({ s: "Migros", p: name, r: r || 0, l, preis: now || was || null, menge: o.quantity || "", bis: (o.promotionDateRange || {}).endDate || "", k });
+    items.push({ s: "Migros", p: name, r: r || 0, l, preis: now || was || null, menge: o.quantity || "", bis: (o.promotionDateRange || {}).endDate || "", k, ...(fav ? { fav } : {}) });
   }
   await sleep(400);
 }
