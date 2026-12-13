@@ -1,5 +1,5 @@
 {
- "stand": "10.12.2026",
+ "stand": "13.12.2026",
  "items": [
   {
    "s": "Denner",
@@ -16,18 +16,6 @@
   {
    "s": "Denner",
    "p": "Edizione Cinque Autoctoni Vino da Tavola",
-   "r": 50,
-   "preis": 41.85,
-   "statt": 83.7,
-   "flasche": false,
-   "wine": 1,
-   "k": [
-    "rotwein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Freixenet Carta Medium Dry",
    "r": 44,
    "preis": 4.45,
    "statt": 7.95,
@@ -39,14 +27,14 @@
   },
   {
    "s": "Denner",
-   "p": "El Perdiguero Crianza Cigales DO",
+   "p": "Mauler Cordon Rosé Demi-sec",
    "r": 42,
    "preis": 15.95,
    "statt": 27.95,
    "flasche": true,
    "wine": 1,
    "k": [
-    "rotwein"
+    "rosé"
    ]
   },
   {
@@ -63,7 +51,7 @@
   },
   {
    "s": "Denner",
-   "p": "L’abeille Aigle AOC Chablais",
+   "p": "Alion Ribera del Duero D.O.",
    "r": 40,
    "preis": 7.45,
    "statt": 12.55,
@@ -75,22 +63,23 @@
   },
   {
    "s": "Denner",
-   "p": "Era Costana Tempranillo Rioja DOCa",
-   "r": 39,
-   "preis": 13.95,
-   "statt": 22.95,
+   "p": "Treize Étoiles Fendant du Valais AOC",
+   "r": 38,
+   "preis": 10.95,
+   "statt": 17.95,
    "flasche": true,
    "wine": 1,
    "k": [
-    "rotwein"
+    "weisswein",
+    "fendant"
    ]
   },
   {
    "s": "Denner",
-   "p": "* Konkurrenzvergleich",
-   "r": 38,
-   "preis": 10.95,
-   "statt": 17.95,
+   "p": "Mauro Vino de la Tierra de Castilla y León",
+   "r": 34,
+   "preis": 8.5,
+   "statt": 12.95,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -111,19 +100,7 @@
   },
   {
    "s": "Denner",
-   "p": "Pinot Noir de Salquenen AOC Valais",
-   "r": 34,
-   "preis": 8.5,
-   "statt": 12.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rotwein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Colligny Demi-sec Champagne AOC",
+   "p": "Porta Leone Extra Dry Prosecco Superiore Valdobbiadene DOCG",
    "r": 33,
    "preis": 12.25,
    "statt": 18.5,
@@ -131,18 +108,6 @@
    "wine": 1,
    "k": [
     "schaumwein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Faustino I Gran Reserva Rioja DOCa",
-   "r": 33,
-   "preis": 9.95,
-   "statt": 14.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rotwein"
    ]
   },
   {
@@ -159,38 +124,26 @@
   },
   {
    "s": "Denner",
-   "p": "Mauler Cordon Rosé Demi-sec",
-   "r": 31,
-   "preis": 21.95,
-   "statt": 31.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rosé"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Porta Leone Extra Dry Prosecco Superiore Valdobbiadene DOCG",
+   "p": "Aalto DO Ribera del Duero",
    "r": 30,
    "preis": 6.8,
    "statt": 9.75,
    "flasche": true,
    "wine": 1,
    "k": [
-    "schaumwein"
+    "rotwein"
    ]
   },
   {
    "s": "Denner",
-   "p": "Nicolas Feuillatte Grande Réserve Brut Champagne AOC",
+   "p": "Freixenet Carta Medium Dry",
    "r": 29,
    "preis": 5.95,
    "statt": 8.5,
    "flasche": true,
    "wine": 1,
    "k": [
-    "schaumwein"
+    "rotwein"
    ]
   },
   {
@@ -207,22 +160,10 @@
   },
   {
    "s": "Denner",
-   "p": "Epicuro Rosato Puglia IGP",
+   "p": "* Konkurrenzvergleich",
    "r": 26,
-   "preis": 18.95,
-   "statt": 25.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rosé"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Carpineto Vino Nobile di Montepulciano DOCG Riserva",
-   "r": 25,
-   "preis": 5.95,
-   "statt": 7.95,
+   "preis": 7.1,
+   "statt": 9.6,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -231,23 +172,34 @@
   },
   {
    "s": "Denner",
-   "p": "Treize Étoiles Fendant du Valais AOC",
+   "p": "L’abeille Aigle AOC Chablais",
+   "r": 26,
+   "preis": 18.95,
+   "statt": 25.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Colligny Demi-sec Champagne AOC",
    "r": 25,
    "preis": 5.95,
    "statt": 7.95,
    "flasche": true,
    "wine": 1,
    "k": [
-    "weisswein",
-    "fendant"
+    "schaumwein"
    ]
   },
   {
    "s": "Denner",
-   "p": "Barossa Ink Shiraz",
+   "p": "El Perdiguero Crianza Cigales DO",
    "r": 25,
-   "preis": 34.95,
-   "statt": 46.95,
+   "preis": 5.95,
+   "statt": 7.95,
    "flasche": true,
    "wine": 1,
    "k": [

@@ -14,7 +14,7 @@
    "type": "SINGLE"
   },
   {
-   "count": 278,
+   "count": 279,
    "id": "product_of_switzerland",
    "label": "Schweizer Produkt",
    "type": "SINGLE"
@@ -62,7 +62,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 2716,
+   "count": 2735,
    "id": "brand",
    "label": "Marke",
    "options": [
@@ -73,13 +73,13 @@
      "value": "migros-kitchen-co"
     },
     {
-     "count": 331,
+     "count": 333,
      "id": "brand",
      "label": "L'Oréal Paris",
      "value": "loreal-paris"
     },
     {
-     "count": 178,
+     "count": 179,
      "id": "brand",
      "label": "Migros Sélection",
      "value": "migros-selection"
@@ -111,14 +111,14 @@
     {
      "count": 59,
      "id": "brand",
-     "label": "Knorr",
-     "value": "knorr"
-    },
-    {
-     "count": 59,
-     "id": "brand",
      "label": "Migros Bio",
      "value": "migros-bio"
+    },
+    {
+     "count": 58,
+     "id": "brand",
+     "label": "Knorr",
+     "value": "knorr"
     },
     {
      "count": 54,
@@ -133,7 +133,7 @@
      "value": "loreal"
     },
     {
-     "count": 50,
+     "count": 52,
      "id": "brand",
      "label": "Migros",
      "value": "migros"
@@ -229,7 +229,7 @@
      "value": "annas-best"
     },
     {
-     "count": 20,
+     "count": 21,
      "id": "brand",
      "label": "Disney",
      "value": "disney"
@@ -251,6 +251,12 @@
      "id": "brand",
      "label": "Twist",
      "value": "twist"
+    },
+    {
+     "count": 17,
+     "id": "brand",
+     "label": "Simba",
+     "value": "simba"
     },
     {
      "count": 16,
@@ -275,12 +281,6 @@
      "id": "brand",
      "label": "Heless",
      "value": "heless"
-    },
-    {
-     "count": 14,
-     "id": "brand",
-     "label": "Simba",
-     "value": "simba"
     },
     {
      "count": 14,
@@ -357,12 +357,6 @@
     {
      "count": 9,
      "id": "brand",
-     "label": "Christmas Bakery",
-     "value": "christmas-bakery"
-    },
-    {
-     "count": 9,
-     "id": "brand",
      "label": "Hygo",
      "value": "hygo"
     },
@@ -419,6 +413,12 @@
      "id": "brand",
      "label": "Bayer",
      "value": "bayer"
+    },
+    {
+     "count": 7,
+     "id": "brand",
+     "label": "Christmas Bakery",
+     "value": "christmas-bakery"
     },
     {
      "count": 7,
@@ -503,6 +503,12 @@
      "id": "brand",
      "label": "Soft",
      "value": "soft"
+    },
+    {
+     "count": 6,
+     "id": "brand",
+     "label": "Spinmaster",
+     "value": "spinmaster"
     },
     {
      "count": 5,
@@ -603,8 +609,26 @@
     {
      "count": 4,
      "id": "brand",
+     "label": "Squishmallows",
+     "value": "squishmallows"
+    },
+    {
+     "count": 4,
+     "id": "brand",
      "label": "Tourtel",
      "value": "tourtel"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Ty",
+     "value": "ty"
+    },
+    {
+     "count": 4,
+     "id": "brand",
+     "label": "Zuru",
+     "value": "zuru"
     },
     {
      "count": 4,
@@ -675,14 +699,8 @@
     {
      "count": 3,
      "id": "brand",
-     "label": "Spinmaster",
-     "value": "spinmaster"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Ty",
-     "value": "ty"
+     "label": "Pokémon",
+     "value": "pokemon"
     },
     {
      "count": 2,
@@ -753,12 +771,6 @@
     {
      "count": 2,
      "id": "brand",
-     "label": "Pokémon",
-     "value": "pokemon"
-    },
-    {
-     "count": 2,
-     "id": "brand",
      "label": "Polly Pocket",
      "value": "polly-pocket"
     },
@@ -773,12 +785,6 @@
      "id": "brand",
      "label": "Spécialité Suisse",
      "value": "specialite-suisse"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Squishmallows",
-     "value": "squishmallows"
     },
     {
      "count": 2,
@@ -873,6 +879,12 @@
     {
      "count": 1,
      "id": "brand",
+     "label": "Fisher Price",
+     "value": "fisher-price"
+    },
+    {
+     "count": 1,
+     "id": "brand",
      "label": "Fur Real",
      "value": "fur-real"
     },
@@ -887,6 +899,12 @@
      "id": "brand",
      "label": "Guinness",
      "value": "guinness"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Hasbro",
+     "value": "hasbro"
     },
     {
      "count": 1,
@@ -969,14 +987,14 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Zespri",
-     "value": "zespri"
+     "label": "YuMe",
+     "value": "yume"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Zuru",
-     "value": "zuru"
+     "label": "Zespri",
+     "value": "zespri"
     },
     {
      "count": 1,
@@ -988,7 +1006,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 2781,
+   "count": 2843,
    "id": "category",
    "label": "Kategorien",
    "options": [
@@ -999,7 +1017,7 @@
      "value": "7494732"
     },
     {
-     "count": 55,
+     "count": 56,
      "id": "category",
      "label": "Fleisch & Fisch",
      "value": "7494730"
@@ -1011,19 +1029,19 @@
      "value": "7494731"
     },
     {
-     "count": 105,
+     "count": 106,
      "id": "category",
      "label": "Brot, Backwaren & Frühstück",
      "value": "7494733"
     },
     {
-     "count": 119,
+     "count": 118,
      "id": "category",
      "label": "Pasta, Würzmittel & Konserven",
      "value": "7494735"
     },
     {
-     "count": 223,
+     "count": 222,
      "id": "category",
      "label": "Snacks & Süssigkeiten",
      "value": "7494736"
@@ -1053,13 +1071,13 @@
      "value": "7494739"
     },
     {
-     "count": 332,
+     "count": 390,
      "id": "category",
      "label": "Baby & Kind",
      "value": "30009000"
     },
     {
-     "count": 814,
+     "count": 816,
      "id": "category",
      "label": "Beauty & Gesundheit",
      "value": "30009136"
@@ -1071,7 +1089,7 @@
      "value": "30009301"
     },
     {
-     "count": 452,
+     "count": 453,
      "id": "category",
      "label": "Küche & Wohnbereich",
      "value": "30009386"
@@ -1089,7 +1107,7 @@
      "value": "30009561"
     },
     {
-     "count": 35,
+     "count": 36,
      "id": "category",
      "label": "Spiele, Hobbys & Partybedarf",
      "value": "30009595"
@@ -1127,25 +1145,3 @@
    "type": "GROUP_PROMOTION"
   },
   {
-   "id": 100216572,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100031669,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100023384,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100184324,
-   "type": "PRODUCT"
-  },
-  {
-   "categoryId": "7494732",
-   "id": "2379818",
-   "type": "GROUP_PROMOTION"
-  },
-  {
-   "id": 100
