@@ -293,19 +293,22 @@ const CLIENT_ID='d39a3569-e15c-4268-8cce-8edd07095919';
 const SCOPES=['User.Read','Calendars.ReadWrite','Tasks.ReadWrite','Files.Read'];
 const TZ='Europe/Zurich';
 let cfg=Object.assign({calId:'',listE:'',listP:'',photos:'Bilderrahmen',mainUser:'',calUser:''},load('cfg',{}));
+const saveCfg=patch=>{const cur=Object.assign({},cfg,load('cfg',{}),patch);Object.assign(cfg,cur);save('cfg',cur)};
+addEventListener('storage',e=>{if(e.key=='fp_cfg')Object.assign(cfg,load('cfg',{}))});
+if(location.hash.startsWith('#bring=')){const h=new URLSearchParams(location.hash.slice(1));saveCfg({bringUrl:h.get('bring')||'',bringKey:h.get('key')||'',bringList:h.get('list')||''});history.replaceState(null,'',location.pathname)}
 let pca=null,account=null,calAcc=null;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3500)};
 async function initAuth(){
  if(!window.msal)return;
  try{pca=new msal.PublicClientApplication({auth:{clientId:CLIENT_ID,authority:'https://login.microsoftonline.com/consumers',redirectUri:location.origin+location.pathname.replace(/index\.html$/,''),postLogoutRedirectUri:location.origin+location.pathname.replace(/index\.html$/,'')},cache:{cacheLocation:'localStorage'}});
   await pca.initialize();const r=await pca.handleRedirectPromise();
-  if(r&&r.account){if(r.state==='cal'){cfg.calUser=r.account.username;cfg.calId=''}else cfg.mainUser=r.account.username;save('cfg',cfg)}
+  if(r&&r.account){saveCfg(r.state==='cal'?{calUser:r.account.username,calId:''}:{mainUser:r.account.username})}
   const all=pca.getAllAccounts(),by=u=>u&&all.find(a=>a.username.toLowerCase()==u.toLowerCase());
   account=by(cfg.mainUser)||all.find(a=>a.username.toLowerCase()!=(cfg.calUser||'').toLowerCase())||null;
   calAcc=by(cfg.calUser)||account;if(account)pca.setActiveAccount(account)}catch(e){console.warn(e);toast('Anmeldung fehlgeschlagen: '+e.message)}}
 function login(){if(!pca){toast('Anmeldung nur auf turix87.github.io möglich');return}pca.loginRedirect({scopes:SCOPES,prompt:'select_account',domainHint:'consumers'})}
 function loginCal(){pca.loginRedirect({scopes:SCOPES,prompt:'select_account',loginHint:'jesa.ferrara@outlook.com',domainHint:'consumers',state:'cal'})}
-function logout(){cfg.calUser='';cfg.mainUser='';cfg.calId='';save('cfg',cfg);if(pca&&account)pca.logoutRedirect({account})}
+function logout(){saveCfg({calUser:'',mainUser:'',calId:''});if(pca&&account)pca.logoutRedirect({account})}
 let needLogin=new Set();
 const reauth=acc=>pca.acquireTokenRedirect({scopes:SCOPES,account:acc,loginHint:acc.username,domainHint:'consumers',state:acc!==account?'cal':''});
 async function token(acc=account){
@@ -365,7 +368,7 @@ async function settingsDlg(){let cals=[],tl=[];
  <div class="row"><label>von (Uhr)<input id="n_f" type="number" min="0" max="23" value="${night.from}"></label><label>bis (Uhr)<input id="n_t" type="number" min="0" max="23" value="${night.to}"></label></div>
  <div class="row"><button type="button" class="btn" id="s_out">Abmelden</button><button type="button" class="btn" id="s_x">Abbrechen</button><button class="btn pri">Speichern</button></div>`;
  $('dlg').classList.add('on');$('s_x').onclick=closeDlg;$('s_out').onclick=logout;$('s_cacc').onclick=loginCal;
- $('form').onsubmit=async ev=>{ev.preventDefault();night={on:$('n_on').checked,from:Math.min(23,Math.max(0,+$('n_f').value||0)),to:Math.min(23,Math.max(0,+$('n_t').value||0))};save('night',night);checkNight();Object.assign(cfg,{calId:$('s_cal').value,bringUrl:$('b_url').value.trim(),bringKey:$('b_key').value.trim(),bringList:$('b_list').value.trim(),photos:$('s_ph').value.trim()||'Bilderrahmen'});save('cfg',cfg);closeDlg();photos=null;bLists=null;await loadCal(true);await loadLists();await loadBring();render()}}
+ $('form').onsubmit=async ev=>{ev.preventDefault();night={on:$('n_on').checked,from:Math.min(23,Math.max(0,+$('n_f').value||0)),to:Math.min(23,Math.max(0,+$('n_t').value||0))};save('night',night);checkNight();saveCfg({calId:$('s_cal').value,bringUrl:$('b_url').value.trim(),bringKey:$('b_key').value.trim(),bringList:$('b_list').value.trim(),photos:$('s_ph').value.trim()||'Bilderrahmen'});closeDlg();photos=null;bLists=null;await loadCal(true);await loadLists();await loadBring();render()}}
 
 /* Testdaten relativ zu heute */
 const seed=[[0,7.5,8,'🎒 Kita bringen',['papa','kind']],[0,9,12,'💼 Arbeit',['mama']],[0,12.5,13.5,'🦷 Zahnarzt',['papa']],[0,15,16.5,'🏊 Schwimmkurs',['kind','mama']],[0,18.5,19.5,'🍝 Znacht mit Nonna',['papa','mama','kind']],
@@ -434,7 +437,7 @@ async function loadBring(){if(!useBring())return;try{await bringCall();bErr=''}c
 
 /* Navigation */
 const ICON={kal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',rou:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',ess:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',lis:'<path d="M3 4h2.5l2.2 11h10.6l2-8H6.6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',fp:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/>',reload:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'};
-const APP_VERSION='2026-12-13-8';
+const APP_VERSION='2026-12-13-9';
 const NAV=[['kal','Kalender'],['rou','Routinen'],['ess','Essen'],['lis','Einkauf'],['fp','Fahrplan']];
 function renderNav(){$('nav').innerHTML=NAV.map(([k,n])=>`<button data-v="${k}" class="${view==k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${n}</button>`).join('')+`<span class="sp"></span><button data-v="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.reload}</svg>Neu laden</button><button data-v="saver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.img}</svg>Fotos</button>`;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+view))}
@@ -579,7 +582,7 @@ $('deals').addEventListener('click',e=>{const b=e.target.closest('.deal[data-r]'
 /* Listen (Microsoft To Do oder Demo) */
 async function ensureList(name,cfgKey){if(cfg[cfgKey])return cfg[cfgKey];
  const all=await graphAll('/me/todo/lists');let l=all.find(x=>x.displayName.toLowerCase()==name.toLowerCase());
- if(!l)l=await graph('/me/todo/lists',{method:'POST',body:JSON.stringify({displayName:name})});cfg[cfgKey]=l.id;save('cfg',cfg);return l.id}
+ if(!l)l=await graph('/me/todo/lists',{method:'POST',body:JSON.stringify({displayName:name})});saveCfg({[cfgKey]:l.id});return l.id}
 async function loadLists(){return;
  try{gIds={Einkauf:await ensureList('Einkauf','listE'),Erledigen:await ensureList('Erledigen','listP')};const out={};
   const cut=Date.now()-2*864e5;
