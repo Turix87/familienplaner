@@ -9,7 +9,7 @@ const RULES = [
   [/hackfleisch/, ["hackfleisch"]],
   [/(poulet|hähnchen)\s?(brust|schenkel|geschnetzeltes|filet|minifilet|steak)/, ["hähnchen", "pute"]],
   [/nuggets/, ["nuggets"]],
-  [/kartoffel(?!.*(chips|stock|salat|gratin))/, ["kartoffel"]],
+  [/^(?!.*süss).*kartoffel(?!.*(chips|stock|salat|gratin))/, ["kartoffel"]],
   [/gruy[eè]re/, ["gruyère"]], [/emmentaler/, ["emmentaler"]],
   [/(voll|halb)rahm|^(?!.*kaffee).*\brahm\b/, ["rahm"]],
   [/rüebli|karotte/, ["rüebli"]], [/basmati/, ["basmati"]],

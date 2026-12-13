@@ -125,13 +125,14 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .slot small{color:var(--mute);font-weight:700;font-size:11px}
 .slot.empty{color:var(--mute);border:2px dashed var(--line);background:none}
 .slot .fire{font-size:11px;color:#e8590c;font-weight:900}
-.deals{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-bottom:4px;flex:none}
+.deals{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-bottom:4px;flex:none}
 .deal{flex:0 0 250px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;display:grid;gap:6px;align-content:start}
 .deal b{font-size:16px;font-weight:900;display:flex;gap:8px;align-items:center;line-height:1.2}
 .deal b em{font-style:normal;font-size:28px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;margin:0 4px 4px 0}
 .tag.mig{background:#fff0e0;color:#d9480f}.tag.den{background:#fde2e4;color:#b3121f}.tag.coop{background:#ffe3e3;color:#c92a2a}
 .deal.wine{background:var(--kind-s);border-color:transparent}
+.deal.wine .tag{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 4px}
 .deal small{color:var(--mute);font-weight:700;font-size:12px}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:46vh;overflow-y:auto}
 .rbtn{display:flex;gap:8px;align-items:center;text-align:left;padding:8px 10px;border-radius:14px;background:var(--bg);font-weight:800;font-size:13px;line-height:1.2;min-height:52px}
@@ -527,7 +528,7 @@ function renderEss(){const t=today();
  const wines=AK.filter(a=>a.wine);
  const favs=AK.filter(a=>a.fav);
  $('deals').innerHTML=`<div class="deal" style="background:#e9f8ef;border-color:transparent"><b><em>💚</em>Eure Favoriten</b><div>${favs.length?favs.map(tagH).join(''):`<small>Diese Woche keine Aktion für ${FAVN.join(' & ')}</small>`}</div></div>`+sug.map(x=>`<button class="deal" data-r="${x.r.id}"><b><em>${x.r.e}</em>${esc(x.r.n)}</b><div>${x.h.map(tagH).join('')}${x.w?`<span class="tag coop">🍷 ${esc(x.w.p)} −${x.w.r}%</span>`:''}</div><small>${x.r.tm?'Thermomix · ':''}Tippen zum Einplanen</small></button>`).join('')
-  +(wines.length?`<div class="deal wine" style="flex-basis:340px"><b><em>🍷</em>Wein-Aktionen Denner & Coop</b><div>${wines.slice().sort((a,b)=>b.r-a.r).slice(0,8).map(tagH).join('')}</div><small>${wines.length} Weine in Aktion</small></div>`:'');
+  +(wines.length?`<div class="deal wine" style="flex-basis:460px"><b><em>🍷</em>Wein-Aktionen Denner & Coop</b><div>${wines.slice().sort((a,b)=>b.r-a.r).slice(0,6).map(tagH).join('')}</div><small>${wines.length} Weine in Aktion</small></div>`:'');
  $('meal').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(t,i),k=key(d),m=meals[k]||{};
   return `<div class="md ${i==0?'today':''}"><h4>${i==0?'Heute':DAYL[d.getDay()]}<span>${d.getDate()}. ${MON[d.getMonth()]}</span></h4>${['Mittag','Abend'].map(s=>{const v=m[s],r=v&&v[2]&&RID[v[2]],h=r?hits(r):[];
    return v?`<button class="slot" data-k="${k}" data-s="${s}"><small>${s}</small><em>${v[0]}</em>${esc(v[1])}${h.length?`<span class="fire">🔥 ${h.length} Aktion${h.length>1?'en':''}</span>`:''}</button>`:`<button class="slot empty" data-k="${k}" data-s="${s}"><small>${s}</small>＋</button>`}).join('')}</div>`}).join('')}
