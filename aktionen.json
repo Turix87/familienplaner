@@ -4,18 +4,6 @@
  "items": [
   {
    "s": "Migros",
-   "p": "Migros Süsskartoffeln",
-   "r": 20,
-   "l": "",
-   "preis": 1.44,
-   "menge": "1 kg",
-   "bis": "2026-12-16",
-   "k": [
-    "kartoffel"
-   ]
-  },
-  {
-   "s": "Migros",
    "p": "Migros Lammnierstück",
    "r": 20,
    "l": "",
