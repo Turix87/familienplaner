@@ -240,7 +240,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
    <div class="who" id="who"></div>
   </header>
   <section class="view" id="v-kal">
-   <div class="bar"><button class="btn" id="prev" aria-label="Zurück">‹</button><button class="btn" id="tday">Heute</button><button class="btn" id="next" aria-label="Weiter">›</button><h2 id="range"></h2><span class="sp"></span><span class="demo" id="demoTag">Testdaten</span><button class="btn pri" id="addEv">＋ Termin</button></div>
+   <div class="bar"><button class="btn" id="prev" aria-label="Zurück">‹</button><button class="btn" id="back4" style="display:none">‹ Woche</button><button class="btn" id="tday">Heute</button><button class="btn" id="next" aria-label="Weiter">›</button><h2 id="range"></h2><span class="sp"></span><span class="demo" id="demoTag">Testdaten</span><button class="btn pri" id="addEv">＋ Termin</button></div>
    <div class="kalrow"><div class="cal"><div class="dh" id="dh"></div><div class="ad" id="ad"></div><div class="grid" id="grid"></div></div></div>
   </section>
   <section class="view" id="v-fp">
@@ -425,7 +425,7 @@ const lists=()=>account&&gLists?gLists:dLists;
 
 /* Navigation */
 const ICON={kal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',rou:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',ess:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',lis:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>',fp:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/>',reload:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'};
-const APP_VERSION='2026-12-13-2';
+const APP_VERSION='2026-12-13-3';
 const NAV=[['kal','Kalender'],['rou','Routinen'],['ess','Essen'],['lis','Listen'],['fp','Fahrplan']];
 function renderNav(){$('nav').innerHTML=NAV.map(([k,n])=>`<button data-v="${k}" class="${view==k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${n}</button>`).join('')+`<span class="sp"></span><button data-v="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.reload}</svg>Neu laden</button><button data-v="saver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.img}</svg>Fotos</button>`;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+view))}
@@ -437,12 +437,14 @@ $('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)re
 
 /* Kalender */
 const H0=7,H1=22;
-function nDays(){return innerWidth<600?1:innerWidth<820?2:4}
+let dayView=false;
+function nDays(){return dayView||innerWidth<600?1:innerWidth<820?2:4}
 function renderCal(){const n=nDays(),t=today(),days=[...Array(n)].map((_,i)=>addD(t,start+i));
  document.documentElement.style.setProperty('--n',n);
  const g=$('grid'),hh=Math.max(46,Math.floor((g.clientHeight||620)/9));document.documentElement.style.setProperty('--h',hh+'px');
  $('range').textContent=n==1?DAYL[days[0].getDay()]+', '+days[0].getDate()+'. '+MON[days[0].getMonth()]:days[0].getDate()+'. '+MON[days[0].getMonth()]+' – '+days[n-1].getDate()+'. '+MON[days[n-1].getMonth()];
- $('dh').innerHTML='<div></div>'+days.map(d=>`<div class="${key(d)==key(t)?'today':''}"><span>${DAY[d.getDay()]}, ${d.getDate()}.</span></div>`).join('');
+ $('back4').style.display=dayView?'':'none';
+ $('dh').innerHTML='<div></div>'+days.map((d,i)=>`<div class="${key(d)==key(t)?'today':''}" data-o="${start+i}" style="cursor:pointer"><span>${dayView?DAYL[d.getDay()]:DAY[d.getDay()]}, ${d.getDate()}.${dayView?' '+MON[d.getMonth()]:''}</span></div>`).join('');
  const hrs='<div class="hrs">'+[...Array(H1-H0)].map((_,i)=>`<div>${i?hm(H0+i):''}</div>`).join('')+'</div>';
  const cols=days.map(d=>{const k=key(d);
   const evs=evList().map((e,i)=>({...e,i})).filter(e=>!e.all&&e.d==k&&(filter=='alle'||e.w.includes(filter))).sort((a,b)=>a.s-b.s||b.e-a.e);
@@ -457,14 +459,19 @@ function renderCal(){const n=nDays(),t=today(),days=[...Array(n)].map((_,i)=>add
  g.innerHTML=`<div class="cols">${hrs}${cols}</div>`;
  if(!g.dataset.sc){g.scrollTop=Math.max(0,(new Date().getHours()-H0-1)*hh);g.dataset.sc=1}}
 $('prev').onclick=()=>{start-=nDays();renderCal();loadCal()};$('next').onclick=()=>{start+=nDays();renderCal();loadCal()};$('tday').onclick=()=>{start=0;renderCal()};
+$('dh').addEventListener('click',e=>{const c=e.target.closest('[data-o]');if(!c||dayView||innerWidth<600)return;start=+c.dataset.o;dayView=true;renderCal()});
+$('back4').onclick=()=>{dayView=false;renderCal()};
 let sx=null;$('grid').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('grid').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){start+=dx<0?nDays():-nDays();renderCal();loadCal()}});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)evDialog(evList()[+b.dataset.i])});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b){evDialog(evList()[+b.dataset.i]);return}
+ const c=e.target.closest('.col');if(!c)return;const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--h'))||48;
+ const y=e.clientY-c.getBoundingClientRect().top;let h=Math.round((H0+y/hh)*2)/2;h=Math.min(23,Math.max(0,Math.floor(h*2)/2));
+ evDialog(null,{d:c.dataset.d,s:h,e:Math.min(24,h+1)})});
 $('ad').addEventListener('click',e=>{const b=e.target.closest('.ev-all');if(b)toast('Ganztägige Termine bitte in Outlook bearbeiten')});
 $('addEv').onclick=()=>evDialog(null);
 
 const EMO=['📅','🎒','💼','🦷','🏊','⚽','🎂','🛒','🍝','🎬','🚲','🏋️','🩰','🎣','✈️','🏠'];
-function evDialog(old){const i=old?1:-1;const e=old||{d:key(addD(today(),start)),s:10,e:11,t:'',w:[filter=='alle'?'papa':filter]};
+function evDialog(old,pre){const i=old?1:-1;const e=old||{d:key(addD(today(),start)),s:10,e:11,t:'',w:[filter=='alle'?'papa':filter],...(pre||{})};
  const m=e.t.match(/^(\p{Extended_Pictographic}\S*)\s(.*)$/u);let emo=m?m[1]:'',title=m?m[2]:e.t;
  const days=[...Array(60)].map((_,j)=>addD(today(),j-7));
  const opts=[];for(let h=0;h<=23.75;h+=.25)opts.push(h);if(!opts.includes(e.s))opts.push(e.s);if(!opts.includes(e.e))opts.push(e.e);opts.sort((a,b)=>a-b);
