@@ -147,7 +147,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 /* Dialog */
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.35);display:none;place-items:center;z-index:20}
 .dlg.on{display:grid}
-.box{background:var(--card);border-radius:24px;padding:22px;width:min(480px,92vw);display:grid;gap:12px}
+.box{background:var(--card);border-radius:24px;padding:22px;width:min(480px,92vw);display:grid;gap:12px;max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .box h3{margin:0;font-size:20px;font-weight:900}
 .box label{font-weight:800;font-size:14px;color:var(--mute);display:grid;gap:4px}
 .box input,.box select{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:700}
@@ -436,7 +436,7 @@ async function loadBring(){if(!useBring())return;try{await bringCall();bErr=''}c
 
 /* Navigation */
 const ICON={kal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',rou:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',ess:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',lis:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>',fp:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/>',reload:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'};
-const APP_VERSION='2026-12-13-5';
+const APP_VERSION='2026-12-13-6';
 const NAV=[['kal','Kalender'],['rou','Routinen'],['ess','Essen'],['lis','Listen'],['fp','Fahrplan']];
 function renderNav(){$('nav').innerHTML=NAV.map(([k,n])=>`<button data-v="${k}" class="${view==k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${n}</button>`).join('')+`<span class="sp"></span><button data-v="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.reload}</svg>Neu laden</button><button data-v="saver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.img}</svg>Fotos</button>`;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+view))}
