@@ -1,24 +1,24 @@
 {
- "stand": "13.12.2026",
+ "stand": "16.12.2026",
  "items": [
   {
    "s": "Denner",
-   "p": "Col del Sol Extra Dry Prosecco Superiore Valdobbiadene DOCG",
+   "p": "Carpineto Vino Nobile di Montepulciano DOCG Riserva",
    "r": 50,
-   "preis": 4.95,
-   "statt": 9.95,
-   "flasche": true,
+   "preis": 41.85,
+   "statt": 83.7,
+   "flasche": false,
    "wine": 1,
    "k": [
-    "schaumwein"
+    "rotwein"
    ]
   },
   {
    "s": "Denner",
-   "p": "Edizione Cinque Autoctoni Vino da Tavola",
-   "r": 44,
-   "preis": 4.45,
-   "statt": 7.95,
+   "p": "Cantina Vallebelbo Moscato d’Asti DOCG",
+   "r": 50,
+   "preis": 6.15,
+   "statt": 12.25,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -27,14 +27,14 @@
   },
   {
    "s": "Denner",
-   "p": "Mauler Cordon Rosé Demi-sec",
-   "r": 42,
-   "preis": 15.95,
-   "statt": 27.95,
+   "p": "Nicolas Feuillatte Grande Réserve Brut Champagne AOC",
+   "r": 44,
+   "preis": 4.45,
+   "statt": 7.95,
    "flasche": true,
    "wine": 1,
    "k": [
-    "rosé"
+    "schaumwein"
    ]
   },
   {
@@ -51,7 +51,7 @@
   },
   {
    "s": "Denner",
-   "p": "Alion Ribera del Duero D.O.",
+   "p": "Faustino I Gran Reserva Rioja DOCa",
    "r": 40,
    "preis": 7.45,
    "statt": 12.55,
@@ -63,23 +63,10 @@
   },
   {
    "s": "Denner",
-   "p": "Treize Étoiles Fendant du Valais AOC",
+   "p": "* Konkurrenzvergleich",
    "r": 38,
    "preis": 10.95,
    "statt": 17.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "weisswein",
-    "fendant"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Mauro Vino de la Tierra de Castilla y León",
-   "r": 34,
-   "preis": 8.5,
-   "statt": 12.95,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -88,7 +75,7 @@
   },
   {
    "s": "Denner",
-   "p": "Cantina Vallebelbo Moscato d’Asti DOCG",
+   "p": "Barossa Ink Shiraz",
    "r": 34,
    "preis": 12.95,
    "statt": 19.8,
@@ -100,19 +87,20 @@
   },
   {
    "s": "Denner",
-   "p": "Porta Leone Extra Dry Prosecco Superiore Valdobbiadene DOCG",
+   "p": "Treize Étoiles Fendant du Valais AOC",
    "r": 33,
    "preis": 12.25,
    "statt": 18.5,
    "flasche": true,
    "wine": 1,
    "k": [
-    "schaumwein"
+    "weisswein",
+    "fendant"
    ]
   },
   {
    "s": "Denner",
-   "p": "Leopardo Spumante Extra Dry",
+   "p": "Col del Sol Extra Dry Prosecco Superiore Valdobbiadene DOCG",
    "r": 32,
    "preis": 11.95,
    "statt": 17.75,
@@ -124,14 +112,38 @@
   },
   {
    "s": "Denner",
-   "p": "Aalto DO Ribera del Duero",
+   "p": "Mauler Cordon Rosé Demi-sec",
+   "r": 31,
+   "preis": 21.95,
+   "statt": 31.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rosé"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Pinot Noir de Salquenen AOC Valais",
+   "r": 31,
+   "preis": 4.1,
+   "statt": 5.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Epicuro Rosato Puglia IGP",
    "r": 30,
    "preis": 6.8,
    "statt": 9.75,
    "flasche": true,
    "wine": 1,
    "k": [
-    "rotwein"
+    "rosé"
    ]
   },
   {
@@ -160,26 +172,14 @@
   },
   {
    "s": "Denner",
-   "p": "* Konkurrenzvergleich",
+   "p": "Porta Leone Extra Dry Prosecco Superiore Valdobbiadene DOCG",
    "r": 26,
    "preis": 7.1,
    "statt": 9.6,
    "flasche": true,
    "wine": 1,
    "k": [
-    "rotwein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "L’abeille Aigle AOC Chablais",
-   "r": 26,
-   "preis": 18.95,
-   "statt": 25.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rotwein"
+    "schaumwein"
    ]
   },
   {
@@ -204,6 +204,18 @@
    "wine": 1,
    "k": [
     "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Mateus Rosé",
+   "r": 25,
+   "preis": 34.95,
+   "statt": 46.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rosé"
    ]
   }
  ]

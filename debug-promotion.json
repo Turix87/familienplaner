@@ -8,13 +8,13 @@
    "type": "SINGLE"
   },
   {
-   "count": 98,
+   "count": 100,
    "id": "product_bio",
    "label": "Bio",
    "type": "SINGLE"
   },
   {
-   "count": 279,
+   "count": 281,
    "id": "product_of_switzerland",
    "label": "Schweizer Produkt",
    "type": "SINGLE"
@@ -62,7 +62,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 2735,
+   "count": 2253,
    "id": "brand",
    "label": "Marke",
    "options": [
@@ -71,12 +71,6 @@
      "id": "brand",
      "label": "Migros Kitchen & Co.",
      "value": "migros-kitchen-co"
-    },
-    {
-     "count": 333,
-     "id": "brand",
-     "label": "L'Oréal Paris",
-     "value": "loreal-paris"
     },
     {
      "count": 179,
@@ -97,19 +91,19 @@
      "value": "migros-essentials"
     },
     {
-     "count": 69,
+     "count": 68,
      "id": "brand",
      "label": "Mio Star",
      "value": "mio-star"
     },
     {
-     "count": 62,
+     "count": 63,
      "id": "brand",
      "label": "Lindt",
      "value": "lindt"
     },
     {
-     "count": 59,
+     "count": 61,
      "id": "brand",
      "label": "Migros Bio",
      "value": "migros-bio"
@@ -127,13 +121,7 @@
      "value": "migros-kids-co"
     },
     {
-     "count": 52,
-     "id": "brand",
-     "label": "L'Oréal",
-     "value": "loreal"
-    },
-    {
-     "count": 52,
+     "count": 53,
      "id": "brand",
      "label": "Migros",
      "value": "migros"
@@ -167,12 +155,6 @@
      "id": "brand",
      "label": "Axe",
      "value": "axe"
-    },
-    {
-     "count": 40,
-     "id": "brand",
-     "label": "Elseve",
-     "value": "elseve"
     },
     {
      "count": 34,
@@ -235,12 +217,6 @@
      "value": "disney"
     },
     {
-     "count": 19,
-     "id": "brand",
-     "label": "M-Classic",
-     "value": "m-classic"
-    },
-    {
      "count": 18,
      "id": "brand",
      "label": "Candida",
@@ -249,14 +225,14 @@
     {
      "count": 18,
      "id": "brand",
-     "label": "Twist",
-     "value": "twist"
+     "label": "M-Classic",
+     "value": "m-classic"
     },
     {
-     "count": 17,
+     "count": 18,
      "id": "brand",
-     "label": "Simba",
-     "value": "simba"
+     "label": "Twist",
+     "value": "twist"
     },
     {
      "count": 16,
@@ -273,14 +249,14 @@
     {
      "count": 15,
      "id": "brand",
-     "label": "Casting Crème Gloss",
-     "value": "casting-creme-gloss"
-    },
-    {
-     "count": 15,
-     "id": "brand",
      "label": "Heless",
      "value": "heless"
+    },
+    {
+     "count": 14,
+     "id": "brand",
+     "label": "Simba",
+     "value": "simba"
     },
     {
      "count": 14,
@@ -293,12 +269,6 @@
      "id": "brand",
      "label": "Monini",
      "value": "monini"
-    },
-    {
-     "count": 12,
-     "id": "brand",
-     "label": "Excellence Col.",
-     "value": "excellence-col"
     },
     {
      "count": 12,
@@ -393,12 +363,6 @@
     {
      "count": 8,
      "id": "brand",
-     "label": "Magic Retouch",
-     "value": "magic-retouch"
-    },
-    {
-     "count": 8,
-     "id": "brand",
      "label": "Raccard",
      "value": "raccard"
     },
@@ -417,12 +381,6 @@
     {
      "count": 7,
      "id": "brand",
-     "label": "Christmas Bakery",
-     "value": "christmas-bakery"
-    },
-    {
-     "count": 7,
-     "id": "brand",
      "label": "Elan",
      "value": "elan"
     },
@@ -437,12 +395,6 @@
      "id": "brand",
      "label": "Perwoll",
      "value": "perwoll"
-    },
-    {
-     "count": 7,
-     "id": "brand",
-     "label": "Starbucks",
-     "value": "starbucks"
     },
     {
      "count": 7,
@@ -473,12 +425,6 @@
      "id": "brand",
      "label": "Eichhof",
      "value": "eichhof"
-    },
-    {
-     "count": 6,
-     "id": "brand",
-     "label": "Elnett",
-     "value": "elnett"
     },
     {
      "count": 6,
@@ -531,14 +477,14 @@
     {
      "count": 5,
      "id": "brand",
-     "label": "SmartStore",
-     "value": "smartstore"
+     "label": "M-Plast",
+     "value": "m-plast"
     },
     {
      "count": 5,
      "id": "brand",
-     "label": "Studio Line",
-     "value": "studio-line"
+     "label": "SmartStore",
+     "value": "smartstore"
     },
     {
      "count": 4,
@@ -687,12 +633,6 @@
     {
      "count": 3,
      "id": "brand",
-     "label": "M-Plast",
-     "value": "m-plast"
-    },
-    {
-     "count": 3,
-     "id": "brand",
      "label": "Mattel",
      "value": "mattel"
     },
@@ -713,6 +653,12 @@
      "id": "brand",
      "label": "Appenzeller-Käse",
      "value": "appenzeller-kase"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Christmas Bakery",
+     "value": "christmas-bakery"
     },
     {
      "count": 2,
@@ -1006,7 +952,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 2843,
+   "count": 2364,
    "id": "category",
    "label": "Kategorien",
    "options": [
@@ -1017,7 +963,7 @@
      "value": "7494732"
     },
     {
-     "count": 56,
+     "count": 55,
      "id": "category",
      "label": "Fleisch & Fisch",
      "value": "7494730"
@@ -1029,7 +975,7 @@
      "value": "7494731"
     },
     {
-     "count": 106,
+     "count": 109,
      "id": "category",
      "label": "Brot, Backwaren & Frühstück",
      "value": "7494733"
@@ -1041,7 +987,7 @@
      "value": "7494735"
     },
     {
-     "count": 222,
+     "count": 219,
      "id": "category",
      "label": "Snacks & Süssigkeiten",
      "value": "7494736"
@@ -1053,7 +999,7 @@
      "value": "7494738"
     },
     {
-     "count": 51,
+     "count": 44,
      "id": "category",
      "label": "Getränke, Kaffee & Tee",
      "value": "7494734"
@@ -1071,13 +1017,13 @@
      "value": "7494739"
     },
     {
-     "count": 390,
+     "count": 387,
      "id": "category",
      "label": "Baby & Kind",
      "value": "30009000"
     },
     {
-     "count": 816,
+     "count": 349,
      "id": "category",
      "label": "Beauty & Gesundheit",
      "value": "30009136"
@@ -1089,7 +1035,7 @@
      "value": "30009301"
     },
     {
-     "count": 453,
+     "count": 452,
      "id": "category",
      "label": "Küche & Wohnbereich",
      "value": "30009386"
@@ -1145,3 +1091,76 @@
    "type": "GROUP_PROMOTION"
   },
   {
+   "id": 100216572,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100031669,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100023384,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100184324,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494732",
+   "id": "2379818",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "id": 100126877,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100216593,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100039632,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100190905,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100202065,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100046361,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100041490,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100038448,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100093169,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100184512,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100093433,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100183525,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494730",
+   "id": "2378359",
+   "type": "GROUP_PROMOTION"
+ 
