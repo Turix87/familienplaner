@@ -1,5 +1,5 @@
 {
- "stand": "16.12.2026",
+ "stand": "17.12.2026",
  "quelle": "Migros",
  "items": [
   {
@@ -16,62 +16,88 @@
   },
   {
    "s": "Migros",
-   "p": "Rindshackfleisch",
-   "r": 21,
-   "l": "",
-   "preis": 2.4,
-   "menge": "100 g",
-   "bis": "2026-12-16",
+   "p": "Migros Rindshackfleisch",
+   "r": 0,
+   "l": "Hit",
+   "preis": 9.75,
+   "menge": "700g",
+   "bis": "2026-12-31",
    "k": [
     "hackfleisch"
    ]
   },
   {
    "s": "Migros",
-   "p": "Spécialité Suisse Kalbsbratwurst IGP",
-   "r": 18,
+   "p": "Bratspeck",
+   "r": 23,
    "l": "",
-   "preis": 2.95,
-   "menge": "260g",
-   "bis": "2026-12-16",
+   "preis": 1.8,
+   "menge": "100 g",
+   "bis": "2026-12-24",
    "k": [
-    "bratwurst"
+    "speck",
+    "guanciale"
    ]
   },
   {
    "s": "Migros",
-   "p": "Galbani Mozzarella",
-   "r": 25,
-   "l": "",
-   "preis": 7.5,
-   "menge": "4 x 150g",
-   "bis": "2026-12-16",
+   "p": "Die Butter Butter",
+   "r": 8,
+   "l": "1.30",
+   "preis": 14.5,
+   "menge": "4 x 250g",
+   "bis": "2026-12-24",
    "k": [
-    "mozzarella"
+    "butter"
    ]
   },
   {
    "s": "Migros",
-   "p": "M-Classic Mozzarella gerieben",
+   "p": "Migros Eier 53+, Import, Freilandhaltung",
+   "r": 21,
+   "l": "",
+   "preis": 5.95,
+   "menge": "18 Stück",
+   "bis": "2026-12-24",
+   "k": [
+    "eier"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Da Emilio Grana Padano DOP gerieben",
    "r": 20,
    "l": "",
-   "preis": 4.8,
-   "menge": "500g",
-   "bis": "2026-12-16",
+   "preis": 7.2,
+   "menge": "3 x 120g",
+   "bis": "2026-12-24",
    "k": [
-    "mozzarella"
+    "parmigiano",
+    "parmesan"
    ]
   },
   {
    "s": "Migros",
-   "p": "Longobardi Triturati pomodori pelati",
-   "r": 30,
+   "p": "M-Classic Original Rösti",
+   "r": 33,
    "l": "",
-   "preis": 6.3,
-   "menge": "6 x 400g",
-   "bis": "2026-12-16",
+   "preis": 7,
+   "menge": "3 x 750g",
+   "bis": "2026-12-24",
    "k": [
-    "tomaten dose"
+    "rösti"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Don Pollo Chicken Nuggets",
+   "r": 50,
+   "l": "",
+   "preis": 13.5,
+   "menge": "1.5kg",
+   "bis": "2026-12-24",
+   "k": [
+    "nuggets"
    ]
   }
  ]

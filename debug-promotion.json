@@ -1,136 +1,130 @@
 {
- "endDate": "2026-12-16",
+ "endDate": "2026-12-23",
  "filters": [
   {
-   "count": 10,
-   "id": "new",
-   "label": "Neuheiten",
-   "type": "SINGLE"
-  },
-  {
-   "count": 100,
+   "count": 172,
    "id": "product_bio",
    "label": "Bio",
    "type": "SINGLE"
   },
   {
-   "count": 281,
+   "count": 274,
    "id": "product_of_switzerland",
    "label": "Schweizer Produkt",
    "type": "SINGLE"
   },
   {
-   "count": 184,
+   "count": 154,
    "id": "product_special_nutrition",
    "label": "Spezifische Ernährung",
    "options": [
     {
+     "count": 70,
+     "id": "product_special_nutrition",
+     "label": "Ohne Zuckerzusatz",
+     "value": "ohne-zuckerzusatz"
+    },
+    {
      "canonicalId": "VEGAN",
-     "count": 130,
+     "count": 63,
      "id": "product_special_nutrition",
      "label": "Vegan",
      "value": "vegan"
     },
     {
-     "canonicalId": "VEGETARIAN",
-     "count": 80,
-     "id": "product_special_nutrition",
-     "label": "Vegetarisch",
-     "value": "vegetarisch"
-    },
-    {
      "canonicalId": "GLUTEN_FREE",
-     "count": 36,
+     "count": 59,
      "id": "product_special_nutrition",
      "label": "Glutenfrei",
      "value": "glutenfrei"
     },
     {
+     "canonicalId": "VEGETARIAN",
+     "count": 49,
+     "id": "product_special_nutrition",
+     "label": "Vegetarisch",
+     "value": "vegetarisch"
+    },
+    {
      "canonicalId": "LACTOSE_FREE",
-     "count": 24,
+     "count": 10,
      "id": "product_special_nutrition",
      "label": "Laktosefrei",
      "value": "laktosefrei"
-    },
-    {
-     "count": 23,
-     "id": "product_special_nutrition",
-     "label": "Ohne Zuckerzusatz",
-     "value": "ohne-zuckerzusatz"
     }
    ],
    "type": "GROUP_MULTI"
   },
   {
-   "count": 2253,
+   "count": 3158,
    "id": "brand",
    "label": "Marke",
    "options": [
     {
-     "count": 409,
+     "count": 698,
      "id": "brand",
      "label": "Migros Kitchen & Co.",
      "value": "migros-kitchen-co"
     },
     {
-     "count": 179,
-     "id": "brand",
-     "label": "Migros Sélection",
-     "value": "migros-selection"
-    },
-    {
-     "count": 121,
-     "id": "brand",
-     "label": "Kneipp",
-     "value": "kneipp"
-    },
-    {
-     "count": 98,
+     "count": 280,
      "id": "brand",
      "label": "Migros Essentials",
      "value": "migros-essentials"
     },
     {
-     "count": 68,
+     "count": 206,
      "id": "brand",
-     "label": "Mio Star",
-     "value": "mio-star"
+     "label": "Lego",
+     "value": "lego"
     },
     {
-     "count": 63,
+     "count": 168,
      "id": "brand",
-     "label": "Lindt",
-     "value": "lindt"
+     "label": "Migros Sélection",
+     "value": "migros-selection"
     },
     {
-     "count": 61,
+     "count": 123,
      "id": "brand",
-     "label": "Migros Bio",
-     "value": "migros-bio"
+     "label": "Hipp",
+     "value": "hipp"
     },
     {
-     "count": 58,
+     "count": 115,
      "id": "brand",
-     "label": "Knorr",
-     "value": "knorr"
+     "label": "Ravensburger",
+     "value": "ravensburger"
     },
     {
-     "count": 54,
+     "count": 105,
+     "id": "brand",
+     "label": "Playmobil",
+     "value": "playmobil"
+    },
+    {
+     "count": 97,
+     "id": "brand",
+     "label": "Frey",
+     "value": "frey"
+    },
+    {
+     "count": 78,
+     "id": "brand",
+     "label": "Migros Home",
+     "value": "migros-home"
+    },
+    {
+     "count": 53,
      "id": "brand",
      "label": "Migros Kids & Co.",
      "value": "migros-kids-co"
     },
     {
-     "count": 53,
+     "count": 47,
      "id": "brand",
-     "label": "Migros",
-     "value": "migros"
-    },
-    {
-     "count": 48,
-     "id": "brand",
-     "label": "Actilife",
-     "value": "actilife"
+     "label": "Sun Queen",
+     "value": "sun-queen"
     },
     {
      "count": 45,
@@ -139,37 +133,43 @@
      "value": "rexona"
     },
     {
-     "count": 44,
-     "id": "brand",
-     "label": "Frey",
-     "value": "frey"
-    },
-    {
-     "count": 44,
-     "id": "brand",
-     "label": "Potz",
-     "value": "potz"
-    },
-    {
      "count": 42,
      "id": "brand",
      "label": "Axe",
      "value": "axe"
     },
     {
-     "count": 34,
+     "count": 41,
      "id": "brand",
-     "label": "Migros Home",
-     "value": "migros-home"
+     "label": "Dim",
+     "value": "dim"
+    },
+    {
+     "count": 39,
+     "id": "brand",
+     "label": "Vital Balance",
+     "value": "vital-balance"
+    },
+    {
+     "count": 38,
+     "id": "brand",
+     "label": "Hasbro Gaming",
+     "value": "hasbro-gaming"
+    },
+    {
+     "count": 37,
+     "id": "brand",
+     "label": "Kneipp",
+     "value": "kneipp"
     },
     {
      "count": 34,
      "id": "brand",
-     "label": "Nature Clean",
-     "value": "nature-clean"
+     "label": "Migros",
+     "value": "migros"
     },
     {
-     "count": 33,
+     "count": 32,
      "id": "brand",
      "label": "Migros Baby",
      "value": "migros-baby"
@@ -177,26 +177,50 @@
     {
      "count": 32,
      "id": "brand",
+     "label": "Nivea",
+     "value": "nivea"
+    },
+    {
+     "count": 31,
+     "id": "brand",
+     "label": "Lindt",
+     "value": "lindt"
+    },
+    {
+     "count": 31,
+     "id": "brand",
      "label": "Migros Paper & Co.",
      "value": "migros-paper-co"
     },
     {
-     "count": 28,
+     "count": 29,
      "id": "brand",
-     "label": "Nestlé",
-     "value": "nestle"
+     "label": "Mattel Games",
+     "value": "mattel-games"
     },
     {
-     "count": 26,
+     "count": 29,
      "id": "brand",
-     "label": "Sirup",
-     "value": "sirup"
+     "label": "Milette",
+     "value": "milette"
     },
     {
      "count": 25,
      "id": "brand",
-     "label": "Barbie",
-     "value": "barbie"
+     "label": "Agnesi",
+     "value": "agnesi"
+    },
+    {
+     "count": 24,
+     "id": "brand",
+     "label": "I am",
+     "value": "i-am"
+    },
+    {
+     "count": 24,
+     "id": "brand",
+     "label": "Ricola",
+     "value": "ricola"
     },
     {
      "count": 23,
@@ -207,56 +231,68 @@
     {
      "count": 22,
      "id": "brand",
-     "label": "Anna's Best",
-     "value": "annas-best"
+     "label": "Kosmos",
+     "value": "kosmos"
     },
     {
      "count": 21,
      "id": "brand",
-     "label": "Disney",
-     "value": "disney"
+     "label": "Felix",
+     "value": "felix"
+    },
+    {
+     "count": 19,
+     "id": "brand",
+     "label": "Crème d'or",
+     "value": "creme-dor"
     },
     {
      "count": 18,
      "id": "brand",
-     "label": "Candida",
-     "value": "candida"
+     "label": "Listerine",
+     "value": "listerine"
     },
     {
-     "count": 18,
+     "count": 17,
      "id": "brand",
-     "label": "M-Classic",
-     "value": "m-classic"
+     "label": "AGM",
+     "value": "agm"
     },
     {
-     "count": 18,
+     "count": 17,
      "id": "brand",
-     "label": "Twist",
-     "value": "twist"
+     "label": "Garofalo",
+     "value": "garofalo"
     },
     {
      "count": 16,
      "id": "brand",
-     "label": "Nivea",
-     "value": "nivea"
+     "label": "Anna's Best",
+     "value": "annas-best"
     },
     {
      "count": 16,
      "id": "brand",
-     "label": "Non",
-     "value": "non"
-    },
-    {
-     "count": 15,
-     "id": "brand",
-     "label": "Heless",
-     "value": "heless"
+     "label": "Rohner",
+     "value": "rohner"
     },
     {
      "count": 14,
      "id": "brand",
-     "label": "Simba",
-     "value": "simba"
+     "label": "Aproz",
+     "value": "aproz"
+    },
+    {
+     "count": 14,
+     "id": "brand",
+     "label": "Jumbo",
+     "value": "jumbo"
+    },
+    {
+     "count": 14,
+     "id": "brand",
+     "label": "Tena",
+     "value": "tena"
     },
     {
      "count": 14,
@@ -265,22 +301,28 @@
      "value": "victorinox"
     },
     {
-     "count": 13,
+     "count": 12,
      "id": "brand",
-     "label": "Monini",
-     "value": "monini"
+     "label": "Carlit",
+     "value": "carlit"
     },
     {
      "count": 12,
      "id": "brand",
-     "label": "Feldschlösschen",
-     "value": "feldschlosschen"
+     "label": "Elmex",
+     "value": "elmex"
     },
     {
      "count": 12,
      "id": "brand",
-     "label": "Fever Tree",
-     "value": "fever-tree"
+     "label": "Farmer",
+     "value": "farmer"
+    },
+    {
+     "count": 12,
+     "id": "brand",
+     "label": "M-Classic",
+     "value": "m-classic"
     },
     {
      "count": 12,
@@ -291,14 +333,14 @@
     {
      "count": 12,
      "id": "brand",
-     "label": "Schützengarten",
-     "value": "schutzengarten"
+     "label": "iello",
+     "value": "iello"
     },
     {
      "count": 11,
      "id": "brand",
-     "label": "Alnatura",
-     "value": "alnatura"
+     "label": "Elseve",
+     "value": "elseve"
     },
     {
      "count": 11,
@@ -307,22 +349,16 @@
      "value": "rascals"
     },
     {
-     "count": 10,
+     "count": 11,
      "id": "brand",
-     "label": "Calanda",
-     "value": "calanda"
+     "label": "Spinmaster",
+     "value": "spinmaster"
     },
     {
-     "count": 10,
+     "count": 9,
      "id": "brand",
-     "label": "Glacetta",
-     "value": "glacetta"
-    },
-    {
-     "count": 10,
-     "id": "brand",
-     "label": "Petit Bonheur",
-     "value": "petit-bonheur"
+     "label": "Game Factory",
+     "value": "game-factory"
     },
     {
      "count": 9,
@@ -333,116 +369,80 @@
     {
      "count": 9,
      "id": "brand",
-     "label": "Le Petit Marseillais",
-     "value": "le-petit-marseillais"
-    },
-    {
-     "count": 9,
-     "id": "brand",
-     "label": "ZURU Sparkle Girlz",
-     "value": "zuru-sparkle-girlz"
-    },
-    {
-     "count": 9,
-     "id": "brand",
-     "label": "Zapf",
-     "value": "zapf"
+     "label": "Schmidt Spiele",
+     "value": "schmidt-spiele"
     },
     {
      "count": 8,
      "id": "brand",
-     "label": "Bilz",
-     "value": "bilz"
+     "label": "Amigo",
+     "value": "amigo"
     },
     {
      "count": 8,
      "id": "brand",
-     "label": "Excellence",
-     "value": "excellence"
+     "label": "Extra",
+     "value": "extra"
     },
     {
      "count": 8,
      "id": "brand",
-     "label": "Raccard",
-     "value": "raccard"
+     "label": "Neutrogena",
+     "value": "neutrogena"
+    },
+    {
+     "count": 8,
+     "id": "brand",
+     "label": "Valais",
+     "value": "valais"
     },
     {
      "count": 7,
      "id": "brand",
-     "label": "Appenzeller Bier",
-     "value": "appenzeller-bier"
+     "label": "Clementoni",
+     "value": "clementoni"
     },
     {
      "count": 7,
      "id": "brand",
-     "label": "Bayer",
-     "value": "bayer"
+     "label": "Delizio",
+     "value": "delizio"
     },
     {
      "count": 7,
      "id": "brand",
-     "label": "Elan",
-     "value": "elan"
+     "label": "Durgol",
+     "value": "durgol"
     },
     {
      "count": 7,
      "id": "brand",
-     "label": "Molfina",
-     "value": "molfina"
+     "label": "Kinder",
+     "value": "kinder"
     },
     {
      "count": 7,
      "id": "brand",
-     "label": "Perwoll",
-     "value": "perwoll"
+     "label": "Petit Bonheur",
+     "value": "petit-bonheur"
     },
     {
      "count": 7,
      "id": "brand",
-     "label": "Sterillium",
-     "value": "sterillium"
-    },
-    {
-     "count": 7,
-     "id": "brand",
-     "label": "Ultra Doux",
-     "value": "ultra-doux"
-    },
-    {
-     "count": 7,
-     "id": "brand",
-     "label": "V-Love",
-     "value": "v-love"
+     "label": "Tartare",
+     "value": "tartare"
     },
     {
      "count": 6,
      "id": "brand",
-     "label": "Da Emilio",
-     "value": "da-emilio"
+     "label": "Energizer",
+     "value": "energizer"
     },
     {
      "count": 6,
      "id": "brand",
-     "label": "Eichhof",
-     "value": "eichhof"
-    },
-    {
-     "count": 6,
-     "id": "brand",
-     "label": "Mosterei Möhl",
-     "value": "mosterei-mohl"
-    },
-    {
-     "count": 6,
-     "id": "brand",
-     "label": "Optigal",
-     "value": "optigal"
-    },
-    {
-     "count": 6,
-     "id": "brand",
-     "label": "RAINBOW HIGH",
-     "value": "rainbow-high"
+     "label": "Pokémon",
+     "value": "pokemon"
     },
     {
      "count": 6,
@@ -451,22 +451,10 @@
      "value": "soft"
     },
     {
-     "count": 6,
-     "id": "brand",
-     "label": "Spinmaster",
-     "value": "spinmaster"
-    },
-    {
      "count": 5,
      "id": "brand",
-     "label": "Dettol",
-     "value": "dettol"
-    },
-    {
-     "count": 5,
-     "id": "brand",
-     "label": "Emmi I'm Your Meal",
-     "value": "emmi-im-your-meal"
+     "label": "Bialetti",
+     "value": "bialetti"
     },
     {
      "count": 5,
@@ -477,218 +465,218 @@
     {
      "count": 5,
      "id": "brand",
-     "label": "M-Plast",
-     "value": "m-plast"
+     "label": "Grand-Mère",
+     "value": "grand-mere"
     },
     {
      "count": 5,
      "id": "brand",
-     "label": "SmartStore",
-     "value": "smartstore"
+     "label": "Lacroix",
+     "value": "lacroix"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Nissin",
+     "value": "nissin"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Optigal",
+     "value": "optigal"
+    },
+    {
+     "count": 5,
+     "id": "brand",
+     "label": "Rotho",
+     "value": "rotho"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Baarer Bier",
-     "value": "baarer-bier"
+     "label": "Belherbal",
+     "value": "belherbal"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Bandai",
-     "value": "bandai"
+     "label": "Freixenet",
+     "value": "freixenet"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Birra Moretti",
-     "value": "birra-moretti"
+     "label": "Jeanne en Provence",
+     "value": "jeanne-en-provence"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Bon Chef",
-     "value": "bon-chef"
+     "label": "LC1",
+     "value": "lc1"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Corona",
-     "value": "corona"
+     "label": "Manella",
+     "value": "manella"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Fructis",
-     "value": "fructis"
+     "label": "Migros Bio",
+     "value": "migros-bio"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Lissi",
-     "value": "lissi"
+     "label": "Non",
+     "value": "non"
     },
     {
      "count": 4,
      "id": "brand",
-     "label": "Party",
-     "value": "party"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Regina",
-     "value": "regina"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Rohner",
-     "value": "rohner"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Rugenbräu",
-     "value": "rugenbrau"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Squishmallows",
-     "value": "squishmallows"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Tourtel",
-     "value": "tourtel"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Ty",
-     "value": "ty"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Zuru",
-     "value": "zuru"
-    },
-    {
-     "count": 4,
-     "id": "brand",
-     "label": "Zweifel",
-     "value": "zweifel"
+     "label": "Puma",
+     "value": "puma"
     },
     {
      "count": 3,
      "id": "brand",
-     "label": "Chupa Chups",
-     "value": "chupa-chups"
+     "label": "Capri Sun",
+     "value": "capri-sun"
     },
     {
      "count": 3,
+     "id": "brand",
+     "label": "Citterio",
+     "value": "citterio"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Cornatur",
+     "value": "cornatur"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Doppio Passo",
+     "value": "doppio-passo"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Drei Magier",
+     "value": "drei-magier"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Emmi Benecol ",
+     "value": "emmi-benecol"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Herbs",
+     "value": "herbs"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "JP. Chenet",
+     "value": "jp-chenet"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Le Petit Marseillais",
+     "value": "le-petit-marseillais"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Perldor",
+     "value": "perldor"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Salomon",
+     "value": "salomon"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Smart Games",
+     "value": "smart-games"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Tomy",
+     "value": "tomy"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Twist",
+     "value": "twist"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Valflora",
+     "value": "valflora"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "bubble world",
+     "value": "bubble-world"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "good mood",
+     "value": "good-mood"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Arad",
+     "value": "arad"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Atrix",
+     "value": "atrix"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Boncampo",
+     "value": "boncampo"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Buitoni",
+     "value": "buitoni"
+    },
+    {
+     "count": 2,
      "id": "brand",
      "label": "Coca-Cola",
      "value": "coca-cola"
     },
     {
-     "count": 3,
-     "id": "brand",
-     "label": "Demeter",
-     "value": "demeter"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Garofalo",
-     "value": "garofalo"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Kult Ice Tea",
-     "value": "kult-ice-tea"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "LOL",
-     "value": "lol"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "La Nébuleuse",
-     "value": "la-nebuleuse"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Lowlander",
-     "value": "lowlander"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Mattel",
-     "value": "mattel"
-    },
-    {
-     "count": 3,
-     "id": "brand",
-     "label": "Pokémon",
-     "value": "pokemon"
-    },
-    {
      "count": 2,
      "id": "brand",
-     "label": "1664",
-     "value": "1664"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Appenzeller-Käse",
-     "value": "appenzeller-kase"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Christmas Bakery",
-     "value": "christmas-bakery"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Emmentaler",
-     "value": "emmentaler"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Energizer",
-     "value": "energizer"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Erdinger",
-     "value": "erdinger"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Eve",
-     "value": "eve"
-    },
-    {
-     "count": 2,
-     "id": "brand",
-     "label": "Grimbergen",
-     "value": "grimbergen"
+     "label": "Goliath",
+     "value": "goliath"
     },
     {
      "count": 2,
@@ -699,32 +687,80 @@
     {
      "count": 2,
      "id": "brand",
-     "label": "Heineken",
-     "value": "heineken"
+     "label": "Haba",
+     "value": "haba"
     },
     {
      "count": 2,
      "id": "brand",
-     "label": "Kétec",
-     "value": "ketec"
+     "label": "Happy People",
+     "value": "happy-people"
     },
     {
      "count": 2,
      "id": "brand",
-     "label": "Lola",
-     "value": "lola"
+     "label": "J.Bank's",
+     "value": "jbanks"
     },
     {
      "count": 2,
      "id": "brand",
-     "label": "Polly Pocket",
-     "value": "polly-pocket"
+     "label": "Janod",
+     "value": "janod"
     },
     {
      "count": 2,
      "id": "brand",
-     "label": "Ramseier",
-     "value": "ramseier"
+     "label": "La Trattoria",
+     "value": "la-trattoria"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Lavera",
+     "value": "lavera"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Noris",
+     "value": "noris"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Party",
+     "value": "party"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Pelican",
+     "value": "pelican"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Raccard",
+     "value": "raccard"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Rapelli",
+     "value": "rapelli"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Recenttoys",
+     "value": "recenttoys"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Sante",
+     "value": "sante"
     },
     {
      "count": 2,
@@ -735,20 +771,32 @@
     {
      "count": 2,
      "id": "brand",
-     "label": "Unser Bier",
-     "value": "unser-bier"
+     "label": "Tempo",
+     "value": "tempo"
     },
     {
      "count": 2,
      "id": "brand",
-     "label": "Valaisanne",
-     "value": "valaisanne"
+     "label": "Urtekram",
+     "value": "urtekram"
     },
     {
      "count": 2,
      "id": "brand",
-     "label": "il Molino Chiavazza",
-     "value": "il-molino-chiavazza"
+     "label": "Walkers",
+     "value": "walkers"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "Zweifel",
+     "value": "zweifel"
+    },
+    {
+     "count": 2,
+     "id": "brand",
+     "label": "pH balance",
+     "value": "ph-balance"
     },
     {
      "count": 1,
@@ -759,20 +807,56 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Appenzeller",
-     "value": "appenzeller"
+     "label": "Alviana",
+     "value": "alviana"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Barter",
-     "value": "barter"
+     "label": "Androni",
+     "value": "androni"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Brooklyn",
-     "value": "brooklyn"
+     "label": "Axanova",
+     "value": "axanova"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Bandai",
+     "value": "bandai"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Boral",
+     "value": "boral"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Brio",
+     "value": "brio"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Brändi",
+     "value": "brandi"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Café de Paris",
+     "value": "cafe-de-paris"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Crodino",
+     "value": "crodino"
     },
     {
      "count": 1,
@@ -783,20 +867,20 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Delizio",
-     "value": "delizio"
+     "label": "Da Emilio",
+     "value": "da-emilio"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Der starke Maxx",
-     "value": "der-starke-maxx"
+     "label": "Die Butter",
+     "value": "die-butter"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Desperados",
-     "value": "desperados"
+     "label": "Djeco",
+     "value": "djeco"
     },
     {
      "count": 1,
@@ -807,44 +891,14 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Dr. Bronner",
-     "value": "dr-bronner"
+     "label": "Emmi beleaf",
+     "value": "emmi-beleaf"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Dr. Gab's",
-     "value": "dr-gabs"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Extra",
-     "value": "extra"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Fisher Price",
-     "value": "fisher-price"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Fur Real",
-     "value": "fur-real"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Galbani",
-     "value": "galbani"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Guinness",
-     "value": "guinness"
+     "label": "Garnier",
+     "value": "garnier"
     },
     {
      "count": 1,
@@ -855,50 +909,68 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Landskroner",
-     "value": "landskroner"
+     "label": "Hausbäckerei",
+     "value": "hausbackerei"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Longobardi",
-     "value": "longobardi"
+     "label": "Kobenhavn",
+     "value": "kobenhavn"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Länderspezialität",
-     "value": "landerspezialitat"
+     "label": "Lovea",
+     "value": "lovea"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Mash'ems",
-     "value": "mashems"
+     "label": "Migros Travel & Co.",
+     "value": "migros-travel-co"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Migros Clean",
-     "value": "migros-clean"
+     "label": "Mionetto",
+     "value": "mionetto"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Pelican",
-     "value": "pelican"
+     "label": "Mixa",
+     "value": "mixa"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Poggio del Farro",
-     "value": "poggio-del-farro"
+     "label": "Natural Cosmetics",
+     "value": "natural-cosmetics"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Sbrinz",
-     "value": "sbrinz"
+     "label": "Neutro Roberts",
+     "value": "neutro-roberts"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Nutella",
+     "value": "nutella"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Ramazzotti",
+     "value": "ramazzotti"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Rubik's",
+     "value": "rubiks"
     },
     {
      "count": 1,
@@ -915,85 +987,79 @@
     {
      "count": 1,
      "id": "brand",
+     "label": "Sobio Etic",
+     "value": "sobio-etic"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Steinofen",
+     "value": "steinofen"
+    },
+    {
+     "count": 1,
+     "id": "brand",
+     "label": "Thomy",
+     "value": "thomy"
+    },
+    {
+     "count": 1,
+     "id": "brand",
      "label": "Tommy Hilfiger",
      "value": "tommy-hilfiger"
     },
     {
      "count": 1,
      "id": "brand",
-     "label": "Tomy",
-     "value": "tomy"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Valflora",
-     "value": "valflora"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "YuMe",
-     "value": "yume"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Zespri",
-     "value": "zespri"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "jakks",
-     "value": "jakks"
+     "label": "Tête de moine",
+     "value": "tete-de-moine"
     }
    ],
    "type": "GROUP_MULTI"
   },
   {
-   "count": 2364,
+   "count": 3165,
    "id": "category",
    "label": "Kategorien",
    "options": [
     {
-     "count": 30,
+     "count": 23,
      "id": "category",
      "label": "Früchte & Gemüse",
      "value": "7494732"
     },
     {
-     "count": 55,
+     "count": 68,
      "id": "category",
      "label": "Fleisch & Fisch",
      "value": "7494730"
     },
     {
-     "count": 91,
+     "count": 89,
      "id": "category",
      "label": "Milchprodukte, Eier & frische Fertiggerichte",
      "value": "7494731"
     },
     {
-     "count": 109,
+     "count": 34,
      "id": "category",
      "label": "Brot, Backwaren & Frühstück",
      "value": "7494733"
     },
     {
-     "count": 118,
+     "count": 73,
      "id": "category",
      "label": "Pasta, Würzmittel & Konserven",
      "value": "7494735"
     },
     {
-     "count": 219,
+     "count": 271,
      "id": "category",
      "label": "Snacks & Süssigkeiten",
      "value": "7494736"
     },
     {
-     "count": 40,
+     "count": 62,
      "id": "category",
      "label": "Tiefkühlprodukte",
      "value": "7494738"
@@ -1005,61 +1071,61 @@
      "value": "7494734"
     },
     {
-     "count": 138,
+     "count": 24,
      "id": "category",
      "label": "Wein, Bier & Spirituosen",
      "value": "7494737"
     },
     {
-     "count": 4,
+     "count": 60,
      "id": "category",
      "label": "Tierbedarf",
      "value": "7494739"
     },
     {
-     "count": 387,
+     "count": 700,
      "id": "category",
      "label": "Baby & Kind",
      "value": "30009000"
     },
     {
-     "count": 349,
+     "count": 277,
      "id": "category",
      "label": "Beauty & Gesundheit",
      "value": "30009136"
     },
     {
-     "count": 162,
+     "count": 50,
      "id": "category",
      "label": "Reinigung, Wäschepflege & Haushalt",
      "value": "30009301"
     },
     {
-     "count": 452,
+     "count": 754,
      "id": "category",
      "label": "Küche & Wohnbereich",
      "value": "30009386"
     },
     {
-     "count": 13,
+     "count": 2,
      "id": "category",
      "label": "Papeterie, Büro & Elektronikzubehör",
      "value": "30009509"
     },
     {
-     "count": 9,
+     "count": 5,
      "id": "category",
      "label": "Garten & Aussenbereich",
      "value": "30009561"
     },
     {
-     "count": 36,
+     "count": 329,
      "id": "category",
      "label": "Spiele, Hobbys & Partybedarf",
      "value": "30009595"
     },
     {
-     "count": 108,
+     "count": 300,
      "id": "category",
      "label": "Bekleidung und Accessoires",
      "value": "30009644"
@@ -1070,97 +1136,22 @@
  ],
  "items": [
   {
-   "id": 100000844,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100023046,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100048491,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100179651,
+   "id": 100068039,
    "type": "PRODUCT"
   },
   {
    "categoryId": "7494732",
-   "id": "2379774",
+   "id": "2435652",
    "type": "GROUP_PROMOTION"
   },
   {
-   "id": 100216572,
+   "id": 100183551,
    "type": "PRODUCT"
   },
   {
-   "id": 100031669,
+   "id": 100205236,
    "type": "PRODUCT"
   },
   {
-   "id": 100023384,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100184324,
-   "type": "PRODUCT"
-  },
-  {
-   "categoryId": "7494732",
-   "id": "2379818",
-   "type": "GROUP_PROMOTION"
-  },
-  {
-   "id": 100126877,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100216593,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100039632,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100190905,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100202065,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100046361,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100041490,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100038448,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100093169,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100184512,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100093433,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100183525,
-   "type": "PRODUCT"
-  },
-  {
-   "categoryId": "7494730",
-   "id": "2378359",
-   "type": "GROUP_PROMOTION"
- 
+   "id": 100052878,
+   "type": "PRODUC

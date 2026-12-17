@@ -1,6 +1,5 @@
 [
  {
-  "brand": "Zespri",
   "breadcrumb": [
    {
     "id": "7494732",
@@ -10,62 +9,49 @@
     ]
    },
    {
-    "id": "7494756",
-    "name": "Früchte",
+    "id": "7494759",
+    "name": "Salat",
     "slugs": [
      "fruchte-gemuse",
-     "fruchte"
+     "salat"
     ]
    },
    {
-    "id": "7494899",
-    "name": "Exotische Früchte",
+    "id": "7494912",
+    "name": "Salate",
     "slugs": [
      "fruchte-gemuse",
-     "fruchte",
-     "exotische-fruchte"
-    ]
-   },
-   {
-    "id": "7495380",
-    "name": "Kiwis",
-    "slugs": [
-     "fruchte-gemuse",
-     "fruchte",
-     "exotische-fruchte",
-     "kiwis"
+     "salat",
+     "salate"
     ]
    }
   ],
-  "description": "Zespri · Kiwi · Gold",
+  "description": "Kopfsalat · XL",
   "gtins": [
-   "5415191852706",
-   "5415191828473",
-   "7610632000847",
-   "5415191144399"
+   "7613404569139",
+   "7623186753909"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/1dd8f04c650f1bf9b7b1f4e17463b66f38f58fb4/zespri-kiwi-gold.png"
+   "url": "https://image.migros.ch/d/{stack}/08101c5b06139a3e5eca1079946d0fdc0bf950ea/kopfsalat-xl.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/1dd8f04c650f1bf9b7b1f4e17463b66f38f58fb4/zespri-kiwi-gold.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/08101c5b06139a3e5eca1079946d0fdc0bf950ea/kopfsalat-xl.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "264400902200",
-  "migrosOnlineId": "6561686",
-  "name": "Kiwi",
+  "migrosId": "131043300000",
+  "name": "Kopfsalat",
   "offer": {
    "badges": [
     {
-     "description": "23%",
-     "enrichedDescription": "23%",
-     "rawDescription": "23%",
-     "type": "PERCENTAGE_PROMOTION"
+     "description": "Hit",
+     "enrichedDescription": "Hit",
+     "rawDescription": "Hit",
+     "type": "HIT_PROMOTION"
     }
    ],
    "channel": {
@@ -78,156 +64,47 @@
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
    "price": {
-    "advertisedDisplayValue": "2.55",
-    "advertisedValue": 2.55,
-    "displayUnitPrice": false,
-    "effectiveDisplayValue": "2.55",
-    "effectiveValue": 2.55,
+    "advertisedDisplayValue": "2.95",
+    "advertisedValue": 2.95,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "2.95",
+    "effectiveValue": 2.95,
     "multiplier": 1,
     "unitPrice": {
-     "unit": "piece",
-     "value": 0.86
+     "unit": "100g",
+     "value": 0.84
     }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-16",
-    "startDate": "2026-12-10"
+    "endDate": "2026-12-24",
+    "startDate": "2026-12-17"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "1.95",
-    "advertisedValue": 1.95,
+    "advertisedDisplayValue": "2.95",
+    "advertisedValue": 2.95,
     "displayUnitPrice": true,
-    "effectiveDisplayValue": "1.95",
-    "effectiveValue": 1.95,
+    "effectiveDisplayValue": "2.95",
+    "effectiveValue": 2.95,
     "multiplier": 1,
     "unitPrice": {
-     "unit": "piece",
-     "value": 0.65
+     "unit": "100g",
+     "value": 0.84
     }
    },
-   "quantity": "3 Stück",
-   "quantityPrice": "0.65/Stück",
+   "quantity": "350g",
+   "quantityPrice": "0.84/100g",
    "type": "STANDARD"
   },
-  "productAvailability": "ONLINE_AND_INSTORE",
+  "productAvailability": "INSTORE_ONLY",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/264400902200",
-  "title": "Zespri · Kiwi · Gold",
-  "uid": 100000844,
-  "versioning": "Gold"
+  "productUrls": "https://www.migros.ch/de/product/131043300000",
+  "title": "Kopfsalat · XL",
+  "uid": 100068039,
+  "versioning": "XL"
  },
  {
-  "brand": "Migros",
-  "breadcrumb": [
-   {
-    "id": "7494732",
-    "name": "Früchte & Gemüse",
-    "slugs": [
-     "fruchte-gemuse"
-    ]
-   },
-   {
-    "id": "7494757",
-    "name": "Gemüse",
-    "slugs": [
-     "fruchte-gemuse",
-     "gemuse"
-    ]
-   },
-   {
-    "id": "7494905",
-    "name": "Blumenkohl, Broccoli & Kohl",
-    "slugs": [
-     "fruchte-gemuse",
-     "gemuse",
-     "blumenkohl-broccoli-kohl"
-    ]
-   }
-  ],
-  "description": "Migros · Blumenkohl & Broccoli",
-  "gtins": [
-   "7613404760277",
-   "7610632985397"
-  ],
-  "imageTransparent": {
-   "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/85c991513b630835904074e08d746caa98d3e8a3/migros-blumenkohl-broccoli.png"
-  },
-  "images": [
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/85c991513b630835904074e08d746caa98d3e8a3/migros-blumenkohl-broccoli.jpg"
-   },
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/50c71b5b9875cf9efe259b02595071a9eead4965.jpg"
-   }
-  ],
-  "isConsignmentProduct": false,
-  "isMgbCompatible": true,
-  "migrosId": "275701302200",
-  "migrosOnlineId": "125199",
-  "name": "Blumenkohl & Broccoli",
-  "offer": {
-   "badges": [
-    {
-     "description": "25%",
-     "enrichedDescription": "25%",
-     "rawDescription": "25%",
-     "type": "PERCENTAGE_PROMOTION"
-    }
-   ],
-   "channel": {
-    "offerType": "OFFLINE",
-    "region": "national"
-   },
-   "displayPrice": true,
-   "isNewOffer": false,
-   "isNotMorningDeliverable": false,
-   "isVariableWeight": false,
-   "maxOrderableQuantityV2": 96,
-   "price": {
-    "advertisedDisplayValue": "3.75",
-    "advertisedValue": 3.75,
-    "displayUnitPrice": false,
-    "effectiveDisplayValue": "3.75",
-    "effectiveValue": 3.75,
-    "multiplier": 1,
-    "unitPrice": {
-     "unit": "piece",
-     "value": 1.88
-    }
-   },
-   "priceInsteadOfLabel": "statt",
-   "promotionDateRange": {
-    "endDate": "2026-12-16",
-    "startDate": "2026-12-10"
-   },
-   "promotionPrice": {
-    "advertisedDisplayValue": "2.80",
-    "advertisedValue": 2.8,
-    "displayUnitPrice": true,
-    "effectiveDisplayValue": "2.80",
-    "effectiveValue": 2.8,
-    "multiplier": 1,
-    "unitPrice": {
-     "unit": "piece",
-     "value": 1.4
-    }
-   },
-   "quantity": "2 Stück",
-   "quantityPrice": "1.40/Stück",
-   "type": "STANDARD"
-  },
-  "productAvailability": "ONLINE_AND_INSTORE",
-  "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/275701302200",
-  "title": "Migros · Blumenkohl & Broccoli",
-  "uid": 100023046
- },
- {
-  "brand": "Migros",
+  "brand": "Extra",
   "breadcrumb": [
    {
     "id": "7494732",
@@ -254,46 +131,44 @@
     ]
    },
    {
-    "id": "7495376",
-    "name": "Orangen",
+    "id": "7495377",
+    "name": "Mandarinen & Clementinen",
     "slugs": [
      "fruchte-gemuse",
      "fruchte",
      "zitrusfruchte",
-     "orangen"
+     "mandarinen-clementinen"
     ]
    }
   ],
-  "description": "Migros · Blondorangen",
+  "description": "Extra · Clementinen · mit Blatt",
   "gtins": [
-   "7610632180020",
-   "7610200501363"
+   "7623186580888"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/b417d98aeeb52ee03664227ba6782dc561df232a/migros-blondorangen.png"
+   "url": "https://image.migros.ch/d/{stack}/b89cd8f1c44c33a47ad02e5cacb5dbe40fb8f1f3/extra-clementinen-mit-blatt.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/b417d98aeeb52ee03664227ba6782dc561df232a/migros-blondorangen.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/b89cd8f1c44c33a47ad02e5cacb5dbe40fb8f1f3/extra-clementinen-mit-blatt.jpg"
    },
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/62b608d1de1bcb5fbd2c99cc1935844f111d5142.jpg"
+    "url": "https://image.migros.ch/d/{stack}/32a816fcace58f3aad92766e3f30a3faefc98ac5.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "263330108400",
-  "migrosOnlineId": "6015614",
-  "name": "Blondorangen",
+  "migrosId": "263406106600",
+  "name": "Clementinen",
   "offer": {
    "badges": [
     {
-     "description": "21%",
-     "enrichedDescription": "21%",
-     "rawDescription": "21%",
+     "description": "37%",
+     "enrichedDescription": "37%",
+     "rawDescription": "37%",
      "type": "PERCENTAGE_PROMOTION"
     }
    ],
@@ -307,42 +182,157 @@
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
    "price": {
-    "advertisedDisplayValue": "2.80",
-    "advertisedValue": 2.8,
+    "advertisedDisplayValue": "7.90",
+    "advertisedValue": 7.9,
     "displayUnitPrice": false,
-    "effectiveDisplayValue": "2.80",
-    "effectiveValue": 2.8,
+    "effectiveDisplayValue": "7.90",
+    "effectiveValue": 7.9,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.14
+     "value": 0.4
     }
    },
    "priceInsteadOfLabel": "statt",
    "promotionDateRange": {
-    "endDate": "2026-12-16",
-    "startDate": "2026-12-10"
+    "endDate": "2026-12-24",
+    "startDate": "2026-12-17"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "2.20",
-    "advertisedValue": 2.2,
+    "advertisedDisplayValue": "4.95",
+    "advertisedValue": 4.95,
     "displayUnitPrice": true,
-    "effectiveDisplayValue": "2.20",
-    "effectiveValue": 2.2,
+    "effectiveDisplayValue": "4.95",
+    "effectiveValue": 4.95,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.11
+     "value": 0.25
     }
    },
    "quantity": "2kg",
-   "quantityPrice": "0.11/100g",
+   "quantityPrice": "0.25/100g",
+   "type": "STANDARD"
+  },
+  "productAvailability": "INSTORE_ONLY",
+  "productRange": "STANDARD",
+  "productUrls": "https://www.migros.ch/de/product/263406106600",
+  "title": "Extra · Clementinen · mit Blatt",
+  "uid": 100183551,
+  "versioning": "mit Blatt"
+ },
+ {
+  "brand": "Migros",
+  "breadcrumb": [
+   {
+    "id": "7494732",
+    "name": "Früchte & Gemüse",
+    "slugs": [
+     "fruchte-gemuse"
+    ]
+   },
+   {
+    "id": "7494756",
+    "name": "Früchte",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte"
+    ]
+   },
+   {
+    "id": "7494899",
+    "name": "Exotische Früchte",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte",
+     "exotische-fruchte"
+    ]
+   },
+   {
+    "id": "7495383",
+    "name": "Andere exotische Früchte",
+    "slugs": [
+     "fruchte-gemuse",
+     "fruchte",
+     "exotische-fruchte",
+     "andere-exotische-fruchte"
+    ]
+   }
+  ],
+  "description": "Migros · Litschis",
+  "gtins": [
+   "7613404906460"
+  ],
+  "imageTransparent": {
+   "cdn": "rokka",
+   "url": "https://image.migros.ch/d/{stack}/6b98a39e0cfe384bff7159daac78ba6ba018840a/migros-litschis.png"
+  },
+  "images": [
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/6b98a39e0cfe384bff7159daac78ba6ba018840a/migros-litschis.jpg"
+   }
+  ],
+  "isConsignmentProduct": false,
+  "isMgbCompatible": true,
+  "migrosId": "264616602400",
+  "migrosOnlineId": "15816637",
+  "name": "Litschis",
+  "offer": {
+   "badges": [
+    {
+     "description": "26%",
+     "enrichedDescription": "26%",
+     "rawDescription": "26%",
+     "type": "PERCENTAGE_PROMOTION"
+    }
+   ],
+   "channel": {
+    "offerType": "OFFLINE",
+    "region": "national"
+   },
+   "displayPrice": true,
+   "isNewOffer": false,
+   "isNotMorningDeliverable": false,
+   "isVariableWeight": false,
+   "maxOrderableQuantityV2": 96,
+   "price": {
+    "advertisedDisplayValue": "4.50",
+    "advertisedValue": 4.5,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "4.50",
+    "effectiveValue": 4.5,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.9
+    }
+   },
+   "priceInsteadOfLabel": "statt",
+   "promotionDateRange": {
+    "endDate": "2026-12-24",
+    "startDate": "2026-12-17"
+   },
+   "promotionPrice": {
+    "advertisedDisplayValue": "3.30",
+    "advertisedValue": 3.3,
+    "displayUnitPrice": true,
+    "effectiveDisplayValue": "3.30",
+    "effectiveValue": 3.3,
+    "multiplier": 1,
+    "unitPrice": {
+     "unit": "100g",
+     "value": 0.66
+    }
+   },
+   "quantity": "500g",
+   "quantityPrice": "0.66/100g",
    "type": "STANDARD"
   },
   "productAvailability": "ONLINE_AND_INSTORE",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/263330108400",
-  "title": "Migros · Blondorangen",
-  "uid": 100048491
+  "productUrls": "https://www.migros.ch/de/product/264616602400",
+  "title": "Migros · Litschis",
+  "uid": 100205236
  }
 ]
