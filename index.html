@@ -87,7 +87,7 @@ header{display:flex;align-items:center;gap:16px;padding:14px 20px 10px}
 .rlist{overflow-y:auto;display:grid;gap:8px;align-content:start}
 .task{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 10px 8px 14px;border-radius:16px;text-align:left;font-weight:800;font-size:16px}
 .task .t{flex:1}
-.task .ic{font-size:38px;line-height:1;width:48px;text-align:center;flex:none}
+.task .ic{font-size:38px;line-height:1;width:88px;text-align:center;flex:none;white-space:nowrap}
 .task .t.wi{display:flex;align-items:center;gap:12px}
 .task .t small{display:block;font-size:12px;font-weight:700;opacity:.65}
 .ck{width:40px;height:40px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;flex:none;background:var(--card)}
@@ -383,11 +383,11 @@ let events=load('events',null);
 if(!events){const t=today();events=seed.map(([o,s,e,ti,w])=>({d:key(addD(t,o)),s,e,t:ti,w}));save('events',events)}
 
 let routines=load('routines',{
- kind:['🦷 Zähne putzen','👕 Anziehen','🛏️ Bett machen','🧸 Spielzeug aufräumen','🌱 Blumen giessen','🛁 Baden','🌙 Pyjama anziehen','📖 Gute-Nacht-Geschichte'],
+ kind:['🦷 Zähne putzen','👕 Anziehen','🛏️ Bett machen','🧸 Spielzeug aufräumen','🌱 Blumen giessen','🛁 Baden','🌙👚 Pyjama anziehen','📖 Gute-Nacht-Geschichte'],
  mama:['🥣 Znüni packen','🧺 Wäsche waschen','📬 Post holen','🍽️ Geschirrspüler'],
  papa:['🗑️ Abfall raus','🌿 Rasen/Garten','🚗 Auto tanken','🔒 Haustür abschliessen','🏋️ Training']});
-for(const w of ['papa','mama','kind']){const v=routines[w];if(!Array.isArray(v))routines[w]=v?[...new Set(Object.values(v).flat())]:[];routines[w]=routines[w].map(t=>t.replace('🪥','🦷'))}
-if(!load('mig_pyjama',false)){const k=routines.kind||(routines.kind=[]);if(!k.some(t=>/pyjama/i.test(t))){const i=k.findIndex(t=>/gute-nacht/i.test(t));k.splice(i<0?k.length:i,0,'🌙 Pyjama anziehen')}save('mig_pyjama',true)}
+for(const w of ['papa','mama','kind']){const v=routines[w];if(!Array.isArray(v))routines[w]=v?[...new Set(Object.values(v).flat())]:[];routines[w]=routines[w].map(t=>t.replace('🪥','🦷').replace(/^🌙 Pyjama/,'🌙👚 Pyjama'))}
+if(!load('mig_pyjama',false)){const k=routines.kind||(routines.kind=[]);if(!k.some(t=>/pyjama/i.test(t))){const i=k.findIndex(t=>/gute-nacht/i.test(t));k.splice(i<0?k.length:i,0,'🌙👚 Pyjama anziehen')}save('mig_pyjama',true)}
 save('routines',routines);
 let done=load('done_'+key(today()),{}),doneDay=key(today());
 
@@ -440,7 +440,7 @@ async function loadBring(){if(!useBring())return;try{await bringCall();bErr=''}c
 
 /* Navigation */
 const ICON={kal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',rou:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',ess:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',lis:'<path d="M3 4h2.5l2.2 11h10.6l2-8H6.6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',fp:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/>',reload:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'};
-const APP_VERSION='2026-12-20-3';
+const APP_VERSION='2026-12-20-4';
 const NAV=[['kal','Kalender'],['rou','Routinen'],['ess','Essen'],['lis','Einkauf'],['fp','Fahrplan']];
 function renderNav(){$('nav').innerHTML=NAV.map(([k,n])=>`<button data-v="${k}" class="${view==k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${n}</button>`).join('')+`<span class="sp"></span><button data-v="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.reload}</svg>Neu laden</button><button data-v="saver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.img}</svg>Fotos</button>`;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+view))}
