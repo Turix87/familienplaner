@@ -1,5 +1,5 @@
 {
- "stand": "17.12.2026",
+ "stand": "22.12.2026",
  "items": [
   {
    "s": "Denner",
@@ -15,14 +15,38 @@
   },
   {
    "s": "Denner",
-   "p": "Carpineto Vino Nobile di Montepulciano DOCG Riserva",
+   "p": "Masca del Tacco Susumaniello Puglia IGP",
+   "r": 50,
+   "preis": 8.75,
+   "statt": 17.5,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "* Konkurrenzvergleich",
+   "r": 44,
+   "preis": 9.95,
+   "statt": 17.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rotwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Leopardo Vino Frizzante Prosecco DOC",
    "r": 41,
    "preis": 35.95,
    "statt": 61.5,
    "flasche": false,
    "wine": 1,
    "k": [
-    "rotwein"
+    "schaumwein"
    ]
   },
   {
@@ -39,34 +63,10 @@
   },
   {
    "s": "Denner",
-   "p": "* Konkurrenzvergleich",
-   "r": 38,
-   "preis": 10.95,
-   "statt": 17.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rotwein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Colligny Rosé Brut Champagne AOC",
-   "r": 35,
-   "preis": 6.45,
-   "statt": 9.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "schaumwein"
-   ]
-  },
-  {
-   "s": "Denner",
    "p": "Moët & Chandon Impérial Brut Champagne AOC",
-   "r": 33,
-   "preis": 12.25,
-   "statt": 18.5,
+   "r": 40,
+   "preis": 11.95,
+   "statt": 19.95,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -75,7 +75,19 @@
   },
   {
    "s": "Denner",
-   "p": "Freixenet 0.0% Alkoholfrei",
+   "p": "Mauler Cordon Rosé Demi-sec",
+   "r": 34,
+   "preis": 12.95,
+   "statt": 19.8,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "rosé"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Château Ste Michelle Merlot Columbia Valley",
    "r": 33,
    "preis": 9.95,
    "statt": 14.95,
@@ -87,26 +99,26 @@
   },
   {
    "s": "Denner",
-   "p": "Carmelin Petite Arvine du Valais AOC",
+   "p": "Colligny Demi-sec Champagne AOC",
+   "r": 33,
+   "preis": 7.95,
+   "statt": 11.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Freixenet Cordon Negro Seco Cava DO",
    "r": 33,
    "preis": 9.95,
    "statt": 14.95,
    "flasche": true,
    "wine": 1,
    "k": [
-    "weisswein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Venta Mazarrón Tempranillo Vino de la Tierra de Castilla y León",
-   "r": 33,
-   "preis": 10.95,
-   "statt": 16.45,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rotwein"
+    "schaumwein"
    ]
   },
   {
@@ -123,10 +135,10 @@
   },
   {
    "s": "Denner",
-   "p": "Monte del Castello Pinot Grigio",
-   "r": 32,
-   "preis": 18.95,
-   "statt": 27.95,
+   "p": "Carmelin Petite Arvine du Valais AOC",
+   "r": 30,
+   "preis": 6.8,
+   "statt": 9.75,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -135,14 +147,14 @@
   },
   {
    "s": "Denner",
-   "p": "Pol Caston Brut Champagne AOC",
-   "r": 30,
-   "preis": 6.8,
-   "statt": 9.75,
+   "p": "Jean-René Germanier Gally Assemblage Rouge AOC Valais",
+   "r": 28,
+   "preis": 8.95,
+   "statt": 12.5,
    "flasche": true,
    "wine": 1,
    "k": [
-    "schaumwein"
+    "rotwein"
    ]
   },
   {
@@ -159,7 +171,7 @@
   },
   {
    "s": "Denner",
-   "p": "Cantina Vallebelbo Moscato d’Asti DOCG",
+   "p": "Château Bonnet Réserve Bordeaux AOC",
    "r": 26,
    "preis": 3.35,
    "statt": 4.5,
@@ -171,10 +183,34 @@
   },
   {
    "s": "Denner",
-   "p": "Fetzer Chardonnay",
-   "r": 25,
-   "preis": 8.95,
-   "statt": 11.95,
+   "p": "Colligny Rosé Brut Champagne AOC",
+   "r": 26,
+   "preis": 18.95,
+   "statt": 25.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Pol Caston Brut Champagne AOC",
+   "r": 24,
+   "preis": 3.75,
+   "statt": 4.95,
+   "flasche": true,
+   "wine": 1,
+   "k": [
+    "schaumwein"
+   ]
+  },
+  {
+   "s": "Denner",
+   "p": "Monte del Castello Pinot Grigio",
+   "r": 24,
+   "preis": 22.5,
+   "statt": 29.95,
    "flasche": true,
    "wine": 1,
    "k": [
@@ -183,38 +219,14 @@
   },
   {
    "s": "Denner",
-   "p": "Mauler Cordon Rosé Demi-sec",
-   "r": 24,
-   "preis": 3.75,
-   "statt": 4.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "rosé"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Colligny Demi-sec Champagne AOC",
-   "r": 24,
-   "preis": 22.5,
-   "statt": 29.95,
-   "flasche": true,
-   "wine": 1,
-   "k": [
-    "schaumwein"
-   ]
-  },
-  {
-   "s": "Denner",
-   "p": "Leopardo Vino Frizzante Prosecco DOC",
+   "p": "Fetzer Chardonnay",
    "r": 20,
    "preis": 15.9,
    "statt": 19.9,
    "flasche": true,
    "wine": 1,
    "k": [
-    "schaumwein"
+    "weisswein"
    ]
   },
   {

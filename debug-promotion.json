@@ -1,5 +1,5 @@
 {
- "endDate": "2026-12-23",
+ "endDate": "2026-12-24",
  "filters": [
   {
    "count": 172,
@@ -8,7 +8,7 @@
    "type": "SINGLE"
   },
   {
-   "count": 274,
+   "count": 277,
    "id": "product_of_switzerland",
    "label": "Schweizer Produkt",
    "type": "SINGLE"
@@ -56,30 +56,30 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 3158,
+   "count": 3124,
    "id": "brand",
    "label": "Marke",
    "options": [
     {
-     "count": 698,
+     "count": 697,
      "id": "brand",
      "label": "Migros Kitchen & Co.",
      "value": "migros-kitchen-co"
     },
     {
-     "count": 280,
+     "count": 274,
      "id": "brand",
      "label": "Migros Essentials",
      "value": "migros-essentials"
     },
     {
-     "count": 206,
+     "count": 207,
      "id": "brand",
      "label": "Lego",
      "value": "lego"
     },
     {
-     "count": 168,
+     "count": 164,
      "id": "brand",
      "label": "Migros Sélection",
      "value": "migros-selection"
@@ -91,7 +91,7 @@
      "value": "hipp"
     },
     {
-     "count": 115,
+     "count": 118,
      "id": "brand",
      "label": "Ravensburger",
      "value": "ravensburger"
@@ -109,7 +109,7 @@
      "value": "frey"
     },
     {
-     "count": 78,
+     "count": 79,
      "id": "brand",
      "label": "Migros Home",
      "value": "migros-home"
@@ -163,7 +163,7 @@
      "value": "kneipp"
     },
     {
-     "count": 34,
+     "count": 35,
      "id": "brand",
      "label": "Migros",
      "value": "migros"
@@ -193,34 +193,28 @@
      "value": "migros-paper-co"
     },
     {
+     "count": 31,
+     "id": "brand",
+     "label": "Milette",
+     "value": "milette"
+    },
+    {
      "count": 29,
      "id": "brand",
      "label": "Mattel Games",
      "value": "mattel-games"
     },
     {
-     "count": 29,
-     "id": "brand",
-     "label": "Milette",
-     "value": "milette"
-    },
-    {
-     "count": 25,
-     "id": "brand",
-     "label": "Agnesi",
-     "value": "agnesi"
-    },
-    {
-     "count": 24,
-     "id": "brand",
-     "label": "I am",
-     "value": "i-am"
-    },
-    {
      "count": 24,
      "id": "brand",
      "label": "Ricola",
      "value": "ricola"
+    },
+    {
+     "count": 23,
+     "id": "brand",
+     "label": "I am",
+     "value": "i-am"
     },
     {
      "count": 23,
@@ -277,10 +271,16 @@
      "value": "rohner"
     },
     {
-     "count": 14,
+     "count": 15,
      "id": "brand",
      "label": "Aproz",
      "value": "aproz"
+    },
+    {
+     "count": 14,
+     "id": "brand",
+     "label": "Carlit",
+     "value": "carlit"
     },
     {
      "count": 14,
@@ -301,10 +301,10 @@
      "value": "victorinox"
     },
     {
-     "count": 12,
+     "count": 13,
      "id": "brand",
-     "label": "Carlit",
-     "value": "carlit"
+     "label": "iello",
+     "value": "iello"
     },
     {
      "count": 12,
@@ -329,12 +329,6 @@
      "id": "brand",
      "label": "Philips",
      "value": "philips"
-    },
-    {
-     "count": 12,
-     "id": "brand",
-     "label": "iello",
-     "value": "iello"
     },
     {
      "count": 11,
@@ -381,6 +375,12 @@
     {
      "count": 8,
      "id": "brand",
+     "label": "Clementoni",
+     "value": "clementoni"
+    },
+    {
+     "count": 8,
+     "id": "brand",
      "label": "Extra",
      "value": "extra"
     },
@@ -395,18 +395,6 @@
      "id": "brand",
      "label": "Valais",
      "value": "valais"
-    },
-    {
-     "count": 7,
-     "id": "brand",
-     "label": "Clementoni",
-     "value": "clementoni"
-    },
-    {
-     "count": 7,
-     "id": "brand",
-     "label": "Delizio",
-     "value": "delizio"
     },
     {
      "count": 7,
@@ -461,12 +449,6 @@
      "id": "brand",
      "label": "Gillette",
      "value": "gillette"
-    },
-    {
-     "count": 5,
-     "id": "brand",
-     "label": "Grand-Mère",
-     "value": "grand-mere"
     },
     {
      "count": 5,
@@ -575,6 +557,12 @@
      "id": "brand",
      "label": "Emmi Benecol ",
      "value": "emmi-benecol"
+    },
+    {
+     "count": 3,
+     "id": "brand",
+     "label": "Grand-Mère",
+     "value": "grand-mere"
     },
     {
      "count": 3,
@@ -873,6 +861,12 @@
     {
      "count": 1,
      "id": "brand",
+     "label": "Delizio",
+     "value": "delizio"
+    },
+    {
+     "count": 1,
+     "id": "brand",
      "label": "Die Butter",
      "value": "die-butter"
     },
@@ -957,18 +951,6 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Nutella",
-     "value": "nutella"
-    },
-    {
-     "count": 1,
-     "id": "brand",
-     "label": "Ramazzotti",
-     "value": "ramazzotti"
-    },
-    {
-     "count": 1,
-     "id": "brand",
      "label": "Rubik's",
      "value": "rubiks"
     },
@@ -1018,7 +1000,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 3165,
+   "count": 3168,
    "id": "category",
    "label": "Kategorien",
    "options": [
@@ -1029,13 +1011,13 @@
      "value": "7494732"
     },
     {
-     "count": 68,
+     "count": 65,
      "id": "category",
      "label": "Fleisch & Fisch",
      "value": "7494730"
     },
     {
-     "count": 89,
+     "count": 88,
      "id": "category",
      "label": "Milchprodukte, Eier & frische Fertiggerichte",
      "value": "7494731"
@@ -1047,31 +1029,31 @@
      "value": "7494733"
     },
     {
-     "count": 73,
+     "count": 48,
      "id": "category",
      "label": "Pasta, Würzmittel & Konserven",
      "value": "7494735"
     },
     {
-     "count": 271,
+     "count": 270,
      "id": "category",
      "label": "Snacks & Süssigkeiten",
      "value": "7494736"
     },
     {
-     "count": 62,
+     "count": 63,
      "id": "category",
      "label": "Tiefkühlprodukte",
      "value": "7494738"
     },
     {
-     "count": 44,
+     "count": 39,
      "id": "category",
      "label": "Getränke, Kaffee & Tee",
      "value": "7494734"
     },
     {
-     "count": 24,
+     "count": 23,
      "id": "category",
      "label": "Wein, Bier & Spirituosen",
      "value": "7494737"
@@ -1083,25 +1065,25 @@
      "value": "7494739"
     },
     {
-     "count": 700,
+     "count": 709,
      "id": "category",
      "label": "Baby & Kind",
      "value": "30009000"
     },
     {
-     "count": 277,
+     "count": 283,
      "id": "category",
      "label": "Beauty & Gesundheit",
      "value": "30009136"
     },
     {
-     "count": 50,
+     "count": 53,
      "id": "category",
      "label": "Reinigung, Wäschepflege & Haushalt",
      "value": "30009301"
     },
     {
-     "count": 754,
+     "count": 765,
      "id": "category",
      "label": "Küche & Wohnbereich",
      "value": "30009386"
@@ -1119,13 +1101,13 @@
      "value": "30009561"
     },
     {
-     "count": 329,
+     "count": 344,
      "id": "category",
      "label": "Spiele, Hobbys & Partybedarf",
      "value": "30009595"
     },
     {
-     "count": 300,
+     "count": 294,
      "id": "category",
      "label": "Bekleidung und Accessoires",
      "value": "30009644"
@@ -1154,4 +1136,28 @@
   },
   {
    "id": 100052878,
-   "type": "PRODUC
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100022187,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100042923,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100095798,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100132000,
+   "type": "PRODUCT"
+  },
+  {
+   "categoryId": "7494730",
+   "id": "2558004",
+   "type": "GROUP_PROMOTION"
+  },
+  {
+   "
