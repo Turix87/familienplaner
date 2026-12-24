@@ -8,7 +8,7 @@
    "type": "SINGLE"
   },
   {
-   "count": 277,
+   "count": 278,
    "id": "product_of_switzerland",
    "label": "Schweizer Produkt",
    "type": "SINGLE"
@@ -56,7 +56,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 3124,
+   "count": 3041,
    "id": "brand",
    "label": "Marke",
    "options": [
@@ -67,7 +67,7 @@
      "value": "migros-kitchen-co"
     },
     {
-     "count": 274,
+     "count": 253,
      "id": "brand",
      "label": "Migros Essentials",
      "value": "migros-essentials"
@@ -79,7 +79,7 @@
      "value": "lego"
     },
     {
-     "count": 164,
+     "count": 163,
      "id": "brand",
      "label": "Migros Sélection",
      "value": "migros-selection"
@@ -113,12 +113,6 @@
      "id": "brand",
      "label": "Migros Home",
      "value": "migros-home"
-    },
-    {
-     "count": 53,
-     "id": "brand",
-     "label": "Migros Kids & Co.",
-     "value": "migros-kids-co"
     },
     {
      "count": 47,
@@ -167,12 +161,6 @@
      "id": "brand",
      "label": "Migros",
      "value": "migros"
-    },
-    {
-     "count": 32,
-     "id": "brand",
-     "label": "Migros Baby",
-     "value": "migros-baby"
     },
     {
      "count": 32,
@@ -235,6 +223,12 @@
      "value": "felix"
     },
     {
+     "count": 20,
+     "id": "brand",
+     "label": "Migros Kids & Co.",
+     "value": "migros-kids-co"
+    },
+    {
      "count": 19,
      "id": "brand",
      "label": "Crème d'or",
@@ -263,12 +257,6 @@
      "id": "brand",
      "label": "Anna's Best",
      "value": "annas-best"
-    },
-    {
-     "count": 16,
-     "id": "brand",
-     "label": "Rohner",
-     "value": "rohner"
     },
     {
      "count": 15,
@@ -331,6 +319,12 @@
      "value": "philips"
     },
     {
+     "count": 12,
+     "id": "brand",
+     "label": "Rohner",
+     "value": "rohner"
+    },
+    {
      "count": 11,
      "id": "brand",
      "label": "Elseve",
@@ -347,6 +341,12 @@
      "id": "brand",
      "label": "Spinmaster",
      "value": "spinmaster"
+    },
+    {
+     "count": 10,
+     "id": "brand",
+     "label": "Migros Baby",
+     "value": "migros-baby"
     },
     {
      "count": 9,
@@ -789,12 +789,6 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Adidas",
-     "value": "adidas"
-    },
-    {
-     "count": 1,
-     "id": "brand",
      "label": "Alviana",
      "value": "alviana"
     },
@@ -987,12 +981,6 @@
     {
      "count": 1,
      "id": "brand",
-     "label": "Tommy Hilfiger",
-     "value": "tommy-hilfiger"
-    },
-    {
-     "count": 1,
-     "id": "brand",
      "label": "Tête de moine",
      "value": "tete-de-moine"
     }
@@ -1000,7 +988,7 @@
    "type": "GROUP_MULTI"
   },
   {
-   "count": 3168,
+   "count": 3086,
    "id": "category",
    "label": "Kategorien",
    "options": [
@@ -1011,7 +999,7 @@
      "value": "7494732"
     },
     {
-     "count": 65,
+     "count": 66,
      "id": "category",
      "label": "Fleisch & Fisch",
      "value": "7494730"
@@ -1023,7 +1011,7 @@
      "value": "7494731"
     },
     {
-     "count": 34,
+     "count": 33,
      "id": "category",
      "label": "Brot, Backwaren & Frühstück",
      "value": "7494733"
@@ -1065,7 +1053,7 @@
      "value": "7494739"
     },
     {
-     "count": 709,
+     "count": 654,
      "id": "category",
      "label": "Baby & Kind",
      "value": "30009000"
@@ -1107,7 +1095,7 @@
      "value": "30009595"
     },
     {
-     "count": 294,
+     "count": 267,
      "id": "category",
      "label": "Bekleidung und Accessoires",
      "value": "30009644"
@@ -1122,21 +1110,13 @@
    "type": "PRODUCT"
   },
   {
+   "id": 100052878,
+   "type": "PRODUCT"
+  },
+  {
    "categoryId": "7494732",
    "id": "2435652",
    "type": "GROUP_PROMOTION"
-  },
-  {
-   "id": 100183551,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100205236,
-   "type": "PRODUCT"
-  },
-  {
-   "id": 100052878,
-   "type": "PRODUCT"
   },
   {
    "id": 100022187,
@@ -1151,6 +1131,18 @@
    "type": "PRODUCT"
   },
   {
+   "id": 100183551,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100205236,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100003248,
+   "type": "PRODUCT"
+  },
+  {
    "id": 100132000,
    "type": "PRODUCT"
   },
@@ -1160,4 +1152,16 @@
    "type": "GROUP_PROMOTION"
   },
   {
-   "
+   "id": 100042536,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100193405,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 100137068,
+   "type": "PRODUCT"
+  },
+  {
+   "id": 10006

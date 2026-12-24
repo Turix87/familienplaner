@@ -1,19 +1,7 @@
 {
- "stand": "22.12.2026",
+ "stand": "24.12.2026",
  "quelle": "Migros",
  "items": [
-  {
-   "s": "Migros",
-   "p": "Migros Lammnierstück",
-   "r": 20,
-   "l": "",
-   "preis": 2.95,
-   "menge": "100 g",
-   "bis": "2026-12-30",
-   "k": [
-    "lamm"
-   ]
-  },
   {
    "s": "Migros",
    "p": "Migros Rindshackfleisch",
@@ -37,6 +25,18 @@
    "k": [
     "speck",
     "guanciale"
+   ]
+  },
+  {
+   "s": "Migros",
+   "p": "Migros Lammnierstück",
+   "r": 20,
+   "l": "",
+   "preis": 2.95,
+   "menge": "100 g",
+   "bis": "2026-12-30",
+   "k": [
+    "lamm"
    ]
   },
   {

@@ -104,124 +104,6 @@
   "versioning": "XL"
  },
  {
-  "brand": "Extra",
-  "breadcrumb": [
-   {
-    "id": "7494732",
-    "name": "Früchte & Gemüse",
-    "slugs": [
-     "fruchte-gemuse"
-    ]
-   },
-   {
-    "id": "7494756",
-    "name": "Früchte",
-    "slugs": [
-     "fruchte-gemuse",
-     "fruchte"
-    ]
-   },
-   {
-    "id": "7494894",
-    "name": "Zitrusfrüchte",
-    "slugs": [
-     "fruchte-gemuse",
-     "fruchte",
-     "zitrusfruchte"
-    ]
-   },
-   {
-    "id": "7495377",
-    "name": "Mandarinen & Clementinen",
-    "slugs": [
-     "fruchte-gemuse",
-     "fruchte",
-     "zitrusfruchte",
-     "mandarinen-clementinen"
-    ]
-   }
-  ],
-  "description": "Extra · Clementinen · mit Blatt",
-  "gtins": [
-   "7623186580888"
-  ],
-  "imageTransparent": {
-   "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/b89cd8f1c44c33a47ad02e5cacb5dbe40fb8f1f3/extra-clementinen-mit-blatt.png"
-  },
-  "images": [
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/b89cd8f1c44c33a47ad02e5cacb5dbe40fb8f1f3/extra-clementinen-mit-blatt.jpg"
-   },
-   {
-    "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/32a816fcace58f3aad92766e3f30a3faefc98ac5.jpg"
-   }
-  ],
-  "isConsignmentProduct": false,
-  "isMgbCompatible": true,
-  "migrosId": "263406106600",
-  "name": "Clementinen",
-  "offer": {
-   "badges": [
-    {
-     "description": "37%",
-     "enrichedDescription": "37%",
-     "rawDescription": "37%",
-     "type": "PERCENTAGE_PROMOTION"
-    }
-   ],
-   "channel": {
-    "offerType": "OFFLINE",
-    "region": "national"
-   },
-   "displayPrice": true,
-   "isNewOffer": false,
-   "isNotMorningDeliverable": false,
-   "isVariableWeight": false,
-   "maxOrderableQuantityV2": 96,
-   "price": {
-    "advertisedDisplayValue": "7.90",
-    "advertisedValue": 7.9,
-    "displayUnitPrice": false,
-    "effectiveDisplayValue": "7.90",
-    "effectiveValue": 7.9,
-    "multiplier": 1,
-    "unitPrice": {
-     "unit": "100g",
-     "value": 0.4
-    }
-   },
-   "priceInsteadOfLabel": "statt",
-   "promotionDateRange": {
-    "endDate": "2026-12-24",
-    "startDate": "2026-12-17"
-   },
-   "promotionPrice": {
-    "advertisedDisplayValue": "4.95",
-    "advertisedValue": 4.95,
-    "displayUnitPrice": true,
-    "effectiveDisplayValue": "4.95",
-    "effectiveValue": 4.95,
-    "multiplier": 1,
-    "unitPrice": {
-     "unit": "100g",
-     "value": 0.25
-    }
-   },
-   "quantity": "2kg",
-   "quantityPrice": "0.25/100g",
-   "type": "STANDARD"
-  },
-  "productAvailability": "INSTORE_ONLY",
-  "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/263406106600",
-  "title": "Extra · Clementinen · mit Blatt",
-  "uid": 100183551,
-  "versioning": "mit Blatt"
- },
- {
   "brand": "Migros",
   "breadcrumb": [
    {
@@ -232,58 +114,49 @@
     ]
    },
    {
-    "id": "7494756",
-    "name": "Früchte",
+    "id": "7494758",
+    "name": "Wurzelgemüse",
     "slugs": [
      "fruchte-gemuse",
-     "fruchte"
+     "wurzelgemuse"
     ]
    },
    {
-    "id": "7494899",
-    "name": "Exotische Früchte",
+    "id": "7494910",
+    "name": "Radiesli & Fenchel",
     "slugs": [
      "fruchte-gemuse",
-     "fruchte",
-     "exotische-fruchte"
-    ]
-   },
-   {
-    "id": "7495383",
-    "name": "Andere exotische Früchte",
-    "slugs": [
-     "fruchte-gemuse",
-     "fruchte",
-     "exotische-fruchte",
-     "andere-exotische-fruchte"
+     "wurzelgemuse",
+     "radiesli-fenchel"
     ]
    }
   ],
-  "description": "Migros · Litschis",
+  "description": "Migros · Fenchel",
   "gtins": [
-   "7613404906460"
+   "2124240000007",
+   "358040",
+   "7617027556590"
   ],
   "imageTransparent": {
    "cdn": "rokka",
-   "url": "https://image.migros.ch/d/{stack}/6b98a39e0cfe384bff7159daac78ba6ba018840a/migros-litschis.png"
+   "url": "https://image.migros.ch/d/{stack}/de12d546287a68be08e3ba203d54274c1d65c4ea/migros-fenchel.png"
   },
   "images": [
    {
     "cdn": "rokka",
-    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/6b98a39e0cfe384bff7159daac78ba6ba018840a/migros-litschis.jpg"
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/de12d546287a68be08e3ba203d54274c1d65c4ea/migros-fenchel.jpg"
    }
   ],
   "isConsignmentProduct": false,
   "isMgbCompatible": true,
-  "migrosId": "264616602400",
-  "migrosOnlineId": "15816637",
-  "name": "Litschis",
+  "migrosId": "274800501000",
+  "name": "Fenchel",
   "offer": {
    "badges": [
     {
-     "description": "26%",
-     "enrichedDescription": "26%",
-     "rawDescription": "26%",
+     "description": "15%",
+     "enrichedDescription": "15%",
+     "rawDescription": "15%",
      "type": "PERCENTAGE_PROMOTION"
     }
    ],
@@ -297,15 +170,116 @@
    "isVariableWeight": false,
    "maxOrderableQuantityV2": 96,
    "price": {
-    "advertisedDisplayValue": "4.50",
-    "advertisedValue": 4.5,
+    "advertisedDisplayValue": "2.–",
+    "advertisedValue": 2,
     "displayUnitPrice": false,
-    "effectiveDisplayValue": "4.50",
-    "effectiveValue": 4.5,
+    "effectiveDisplayValue": "2.–",
+    "effectiveValue": 2,
+    "multiplier": 1
+   },
+   "priceInsteadOfLabel": "statt",
+   "promotionDateRange": {
+    "endDate": "2026-12-24",
+    "startDate": "2026-12-17"
+   },
+   "promotionPrice": {
+    "advertisedDisplayValue": "1.70",
+    "advertisedValue": 1.7,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "1.70",
+    "effectiveValue": 1.7,
+    "multiplier": 1
+   },
+   "quantity": "1 kg",
+   "type": "STANDARD"
+  },
+  "productAvailability": "INSTORE_ONLY",
+  "productRange": "STANDARD",
+  "productUrls": "https://www.migros.ch/de/product/274800501000",
+  "title": "Migros · Fenchel",
+  "uid": 100052878
+ },
+ {
+  "breadcrumb": [
+   {
+    "id": "7494732",
+    "name": "Früchte & Gemüse",
+    "slugs": [
+     "fruchte-gemuse"
+    ]
+   },
+   {
+    "id": "7494757",
+    "name": "Gemüse",
+    "slugs": [
+     "fruchte-gemuse",
+     "gemuse"
+    ]
+   },
+   {
+    "id": "7494901",
+    "name": "Tomaten",
+    "slugs": [
+     "fruchte-gemuse",
+     "gemuse",
+     "tomaten"
+    ]
+   }
+  ],
+  "description": "Datteltomaten · Bio",
+  "gtins": [
+   "7613269894452"
+  ],
+  "imageTransparent": {
+   "cdn": "rokka",
+   "url": "https://image.migros.ch/d/{stack}/848ec26d034af7a7129abcc17c2fec3391b20514/datteltomaten.png"
+  },
+  "images": [
+   {
+    "cdn": "rokka",
+    "url": "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/848ec26d034af7a7129abcc17c2fec3391b20514/datteltomaten.jpg"
+   }
+  ],
+  "isConsignmentProduct": false,
+  "isMgbCompatible": true,
+  "migrosId": "271480802400",
+  "migrosOnlineId": "6933127",
+  "name": "Datteltomaten",
+  "offer": {
+   "badges": [
+    {
+     "description": "30%",
+     "enrichedDescription": "30%",
+     "rawDescription": "30%",
+     "type": "PERCENTAGE_PROMOTION"
+    }
+   ],
+   "channel": {
+    "offerType": "OFFLINE",
+    "region": "national"
+   },
+   "displayPrice": true,
+   "isNewOffer": false,
+   "isNotMorningDeliverable": false,
+   "isVariableWeight": false,
+   "maxOrderableQuantityV2": 96,
+   "pictos": [
+    {
+     "description": "Bio",
+     "imagePath": "https://media.www.migros.ch/product-display/media/,/pictures/pictos/PRODUCT_BIO?v=1793295600",
+     "type": "BIO"
+    }
+   ],
+   "price": {
+    "advertisedDisplayValue": "4.15",
+    "advertisedValue": 4.15,
+    "displayUnitPrice": false,
+    "effectiveDisplayValue": "4.15",
+    "effectiveValue": 4.15,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.9
+     "value": 0.83
     }
    },
    "priceInsteadOfLabel": "statt",
@@ -314,25 +288,28 @@
     "startDate": "2026-12-17"
    },
    "promotionPrice": {
-    "advertisedDisplayValue": "3.30",
-    "advertisedValue": 3.3,
+    "advertisedDisplayValue": "2.90",
+    "advertisedValue": 2.9,
     "displayUnitPrice": true,
-    "effectiveDisplayValue": "3.30",
-    "effectiveValue": 3.3,
+    "effectiveDisplayValue": "2.90",
+    "effectiveValue": 2.9,
     "multiplier": 1,
     "unitPrice": {
      "unit": "100g",
-     "value": 0.66
+     "value": 0.58
     }
    },
    "quantity": "500g",
-   "quantityPrice": "0.66/100g",
+   "quantityPrice": "0.58/100g",
    "type": "STANDARD"
   },
   "productAvailability": "ONLINE_AND_INSTORE",
   "productRange": "STANDARD",
-  "productUrls": "https://www.migros.ch/de/product/264616602400",
-  "title": "Migros · Litschis",
-  "uid": 100205236
+  "productSpecificAttributes": [
+   "PRODUCT_BIO"
+  ],
+  "productUrls": "https://www.migros.ch/de/product/271480802400",
+  "title": "Datteltomaten · Bio",
+  "uid": 100022187
  }
 ]
